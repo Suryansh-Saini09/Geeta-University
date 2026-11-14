@@ -85,7 +85,6 @@ export const computerScienceSchool: ProgramPageData = {
     paragraphs: [
       "Geeta University has emerged as the best CSE University in Panipat, Haryana, offering cutting-edge programs and balancing innovation with industry relevance. Our B.Tech. CSE curriculum is designed to equip students with in-demand and future-ready skills in AI, cybersecurity, cloud computing, and more.",
       "Our expert faculty and world-class infrastructure have contributed greatly to helping us become the top B.Tech. CSE University in Delhi NCR. In addition to providing hands-on learning, our strong industry collaborations and placement support provide our students with a much-needed competitive edge in the tech world.",
-      "We are the preferred choice for students looking for the best university to study in Delhi NCR. We help open the doorways to professional success and growth in the ever-evolving digital landscape. Enroll now and shape your future with skill and excellence!",
     ],
     badgeText: "Centre of Excellence in Computing",
     closingText:
@@ -106,11 +105,11 @@ export const computerScienceSchool: ProgramPageData = {
 
   dean: {
     name: "Dr. Meenu Gupta",
-    designation: "Dean, School of Computer Science & Engineering",
+    designation: "Head, School of Computer Science & Engineering",
     image: "/programs/computer-science/faculty/meenu-gupta.webp",
     schoolName: "School of Computer Science & Engineering",
     message:
-      "Dr. Meenu Gupta (Stanford/Elsevier’s Top 2% Scientist 2025) is a Professor, Associate Dean Research & Outreach, and Head of the School of Computer Science & Engineering, Geeta University, Panipat, India. She has completed her Postdoctoral Fellowship from MIR Labs, USA, and holds a Ph.D. in Computer Science and Engineering from Ansal University, Gurgaon (2020). She has also been recognized among the Top 5% Scientists in the Global Scientific Index and received the IEEE Luminary of Discovery Award – Best Research for her research contributions. With more than 17 years of teaching and research experience, her areas of expertise include Artificial Intelligence, Machine Learning, Intelligent Systems, Data Mining, Image Processing, Smart Cities, Data Analytics, and Brain–Machine Interaction (BMI). Dr. Gupta has edited 22+ books, authored four engineering books, and published over 250 research papers in reputed international journals and conferences, along with 45+ book chapters. She actively serves as a reviewer for several high-impact journals and holds leadership roles in IEEE and ISTE. She has successfully organized numerous IEEE technically sponsored international conferences, contributing to global research outreach, innovation, and academic collaborations.",
+      "I welcome you to the School of Computer Science & Engineering at Geeta University! Students aiming for a strong career in tech are bound to thrive at Geeta University. Gain practical skills in AI, cybersecurity, cloud computing, and more with our industry-aligned programs. You not only gain in-depth theoretical knowledge but also master in-demand technologies to become job-ready. Our experienced faculty ensures your overall growth by supporting your learning endeavours. We also offer the benefit of strong industry collaborations, skill certifications, and assured placement support. Join us to pave your path to all-around development and career success in the world of tech.",
   },
 
   faculty: [
