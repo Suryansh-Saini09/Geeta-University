@@ -26,7 +26,7 @@ export async function getContactSubmissions({ query, status, page }: {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     skip: (currentPage - 1) * PAGE_SIZE,
     take: PAGE_SIZE,
-    select: { id: true, type: true, status: true, name: true, email: true, phone: true, subject: true, sourcePath: true, createdAt: true },
+    select: { id: true, type: true, status: true, name: true, email: true, phone: true, subject: true, payload: true, sourcePath: true, createdAt: true },
   });
   return { submissions, totalCount, totalPages, page: currentPage };
 }

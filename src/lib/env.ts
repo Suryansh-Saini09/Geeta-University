@@ -23,6 +23,14 @@ const envSchema = z.object({
     emptyStringToUndefined,
     z.string().optional()
   ),
+  GEETA_PHD_LEAD_API_URL: z.preprocess(
+    emptyStringToUndefined,
+    z.string().url().optional()
+  ),
+  GEETA_PHD_LEAD_API_KEY: z.preprocess(
+    emptyStringToUndefined,
+    z.string().optional()
+  ),
   MEDIA_STORAGE_DIR: z.preprocess(
     emptyStringToUndefined,
     z.string().optional()
@@ -83,6 +91,8 @@ export const env = envSchema.parse({
   ADMIN_SESSION_DAYS: process.env.ADMIN_SESSION_DAYS,
   GEETA_LEAD_API_URL: process.env.GEETA_LEAD_API_URL,
   GEETA_LEAD_API_KEY: process.env.GEETA_LEAD_API_KEY,
+  GEETA_PHD_LEAD_API_URL: process.env.GEETA_PHD_LEAD_API_URL,
+  GEETA_PHD_LEAD_API_KEY: process.env.GEETA_PHD_LEAD_API_KEY,
   MEDIA_STORAGE_DIR: process.env.MEDIA_STORAGE_DIR,
   MEDIA_STORAGE_ROOT: process.env.MEDIA_STORAGE_ROOT || process.env.MEDIA_STORAGE_DIR,
   MEDIA_STORAGE_DRIVER: process.env.MEDIA_STORAGE_DRIVER,

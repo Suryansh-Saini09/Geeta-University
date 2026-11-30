@@ -5,6 +5,14 @@ import { notFound } from "next/navigation";
 import { hasPermission } from "@/server/auth/permissions";
 import { requireAdminSession } from "@/server/auth/session";
 import { getContactSubmissions } from "@/server/services/contactSubmissions";
+import { readCrmDeliveryFromPayload } from "@/lib/crm/crmDelivery";
+
+const CRM_BADGE_STYLES: Record<string, string> = {
+  SENT: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  FAILED: "bg-rose-50 text-rose-700 border-rose-200",
+  PENDING: "bg-amber-50 text-amber-700 border-amber-200",
+  SKIPPED_UNCONFIGURED: "bg-slate-100 text-slate-600 border-slate-200",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -71,12 +79,15 @@ export default async function SubmissionsPage({ searchParams }: { searchParams: 
                   <th className="px-4 py-3">Contact</th>
                   <th className="px-4 py-3">Type</th>
                   <th className="px-4 py-3">Subject</th>
+                  <th className="px-4 py-3">CRM</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {result.submissions.map((item) => (
+                {result.submissions.map((item) => {
+                  const crmDelivery = readCrmDeliveryFromPayload(item.payload);
+                  return (
                   <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
                     <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">
                       {item.createdAt.toLocaleString("en-IN")}
@@ -88,6 +99,19 @@ export default async function SubmissionsPage({ searchParams }: { searchParams: 
                     <td className="px-4 py-3 text-xs text-slate-700">{item.type}</td>
                     <td className="px-4 py-3 text-xs text-slate-700">{item.subject ?? "-"}</td>
                     <td className="px-4 py-3">
+                      {crmDelivery ? (
+                        <span
+                          className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                            CRM_BADGE_STYLES[crmDelivery.status] ?? "bg-slate-100 text-slate-700 border-slate-200"
+                          }`}
+                        >
+                          {crmDelivery.status.replaceAll("_", " ")}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-400">-</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
                       <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 border border-blue-200">
                         {item.status.replaceAll("_", " ")}
                       </span>
@@ -98,7 +122,8 @@ export default async function SubmissionsPage({ searchParams }: { searchParams: 
                       </Link>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
