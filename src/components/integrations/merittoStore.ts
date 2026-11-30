@@ -2,10 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 
-type MerittoSlot = "inline" | "drawer";
+export type MerittoSlot = "inline" | "modal" | "drawer";
 
 let activeSlot: MerittoSlot = "inline";
-let isDrawerOpen = false;
+let isModalOpen = false;
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -14,16 +14,23 @@ function notify() {
 
 export const merittoStore = {
   getSlot: () => activeSlot,
-  isOpen: () => isDrawerOpen,
-  openDrawer: () => {
-    isDrawerOpen = true;
-    activeSlot = "drawer";
+  isOpen: () => isModalOpen,
+  openModal: () => {
+    isModalOpen = true;
+    activeSlot = "modal";
     notify();
   },
-  closeDrawer: () => {
-    isDrawerOpen = false;
+  closeModal: () => {
+    isModalOpen = false;
     activeSlot = "inline";
     notify();
+  },
+  // Backwards compatibility aliases for existing code
+  openDrawer: () => {
+    merittoStore.openModal();
+  },
+  closeDrawer: () => {
+    merittoStore.closeModal();
   },
   subscribe: (listener: () => void) => {
     listeners.add(listener);
@@ -34,7 +41,7 @@ export const merittoStore = {
 };
 
 export function useMerittoStore() {
-  const isDrawerOpen = useSyncExternalStore(
+  const isModalOpen = useSyncExternalStore(
     merittoStore.subscribe,
     merittoStore.isOpen,
     () => false
@@ -46,10 +53,12 @@ export function useMerittoStore() {
   );
 
   return {
-    isDrawerOpen,
+    isModalOpen,
+    isDrawerOpen: isModalOpen, // Backwards compatibility alias
     activeSlot,
-    openDrawer: merittoStore.openDrawer,
-    closeDrawer: merittoStore.closeDrawer,
+    openModal: merittoStore.openModal,
+    closeModal: merittoStore.closeModal,
+    openDrawer: merittoStore.openModal, // Backwards compatibility alias
+    closeDrawer: merittoStore.closeModal, // Backwards compatibility alias
   };
 }
-

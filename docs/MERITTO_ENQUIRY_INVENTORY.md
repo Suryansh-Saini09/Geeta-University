@@ -19,7 +19,7 @@ Key architectural updates in this version:
 4. **Ready Detection:** Upgraded detection to check for `childElementCount > 0`, `.student-widget`, Shadow DOM, mounted dataset flag (`data-student-widget-mounted`), and iframes.
 5. **Scroll & Sizing:** Adopted the exact Blade configuration (`max-h-[600px] overflow-y-auto overflow-x-hidden touch-pan-y`) ensuring no horizontal overflow or clipped form controls.
 6. **Card & Brand Styling:** Applied scoped CSS brand overrides in `globals.css` (`--student-widget-accent: #E8871A`) matching the official university theme.
-7. **Global Availability:** Integrated in `SiteChrome` so the floating vertical orange **"Enquire Now"** button and slide-in drawer are active on **every single public page** of the website.
+7. **Global Availability & Centered Auto-Popup:** Integrated in `SiteChrome` so the floating vertical orange **"Enquire Now!"** button is active across **every single public page** of the website. In addition, an auto-open timer triggers the enquiry popup in the **exact center of the viewport** after 20-30 seconds (default 25s), matching the legacy website (`popup.blade.php`), with session storage dismissal to prevent repeated interruptions.
 
 ---
 

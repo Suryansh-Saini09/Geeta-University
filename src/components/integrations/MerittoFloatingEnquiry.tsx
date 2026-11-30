@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -9,105 +9,84 @@ import { useMerittoStore } from "./merittoStore";
 
 export interface MerittoFloatingEnquiryProps {
   tabLabel?: string;
+  autoOpenDelaySeconds?: number;
   className?: string;
 }
 
-const DESKTOP_WIDTH = 460;
-const VIEWPORT_PADDING = 32; // 16px top & bottom (p-4)
-const MIN_DESKTOP_SCALE = 0.72; // Keeps text/inputs readable on very short screens
+const POPUP_STORAGE_KEY = "gu_enquiry_popup_dismissed";
 
 export default function MerittoFloatingEnquiry({
-  tabLabel = "Enquire Now",
+  tabLabel = "Enquire Now!",
+  autoOpenDelaySeconds = 25,
   className = "",
 }: MerittoFloatingEnquiryProps) {
-  const { isDrawerOpen, openDrawer, closeDrawer } = useMerittoStore();
+  const { isModalOpen, openModal, closeModal } = useMerittoStore();
   const pathname = usePathname();
-  const contentRef = useRef<HTMLDivElement>(null);
 
-  const [layout, setLayout] = useState({
-    scale: 1,
-    baseWidth: DESKTOP_WIDTH,
-    scaledWidth: 0,
-    scaledHeight: 0,
-  });
-
-  // Close popup on client route change
-  useEffect(() => {
-    closeDrawer();
-  }, [pathname, closeDrawer]);
-
-  // Close popup on Escape key press
+  // Close modal on Escape key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isDrawerOpen) {
-        closeDrawer();
+      if (e.key === "Escape" && isModalOpen) {
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem(POPUP_STORAGE_KEY, "1");
+        }
+        closeModal();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isDrawerOpen, closeDrawer]);
+  }, [isModalOpen, closeModal]);
 
-  // Lock body scroll when popup is open
+  // Lock body scroll when modal is open
   useEffect(() => {
-    if (isDrawerOpen) {
+    if (isModalOpen) {
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       return () => {
         document.body.style.overflow = originalOverflow;
       };
     }
-  }, [isDrawerOpen]);
+  }, [isModalOpen]);
 
-  // Auto-fit form height to viewport on desktop/laptop screens
+  // Close modal on client route transition
   useEffect(() => {
-    if (!isDrawerOpen) return;
+    closeModal();
+  }, [pathname, closeModal]);
 
-    const updateLayout = () => {
-      const el = contentRef.current;
-      if (!el) return;
+  // Automatic Viewport-Centered Popup Timer (20 to 30 seconds, default 25s)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const isDesktop = vw >= 640;
-      const baseWidth = isDesktop ? DESKTOP_WIDTH : Math.max(280, vw - VIEWPORT_PADDING);
-      const availableHeight = vh - VIEWPORT_PADDING;
-      const naturalHeight = el.offsetHeight;
+    // Do not auto-open if the user already interacted with or dismissed the modal in this session
+    const hasDismissed = sessionStorage.getItem(POPUP_STORAGE_KEY);
+    if (hasDismissed === "1") return;
 
-      if (!naturalHeight) return;
+    const timer = setTimeout(() => {
+      const isAlreadyDismissed = sessionStorage.getItem(POPUP_STORAGE_KEY);
+      if (!isAlreadyDismissed) {
+        openModal();
+      }
+    }, autoOpenDelaySeconds * 1000);
 
-      const scale = isDesktop
-        ? Math.min(1, Math.max(MIN_DESKTOP_SCALE, availableHeight / naturalHeight))
-        : 1;
+    return () => clearTimeout(timer);
+  }, [autoOpenDelaySeconds, openModal]);
 
-      setLayout({
-        scale,
-        baseWidth,
-        scaledWidth: Math.round(baseWidth * scale),
-        scaledHeight: Math.round(naturalHeight * scale),
-      });
-    };
-
-    updateLayout();
-
-    const observer = new ResizeObserver(updateLayout);
-    if (contentRef.current) {
-      observer.observe(contentRef.current);
+  const handleDismiss = useCallback(() => {
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem(POPUP_STORAGE_KEY, "1");
     }
-
-    window.addEventListener("resize", updateLayout);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateLayout);
-    };
-  }, [isDrawerOpen]);
+    closeModal();
+  }, [closeModal]);
 
   return (
     <>
       {/* 1. Slim Vertical Floating Tab Pinned Flush to Right Edge */}
       <button
         type="button"
-        onClick={openDrawer}
+        onClick={() => openModal()}
         aria-label="Open Admissions Enquiry Form"
+        aria-haspopup="dialog"
+        aria-expanded={isModalOpen}
         className={`fixed right-0 top-[55%] -translate-y-1/2 z-[9990] flex items-center justify-center rounded-l-lg bg-gradient-to-b from-[#E8871A] to-[#F04F23] px-1.5 py-2.5 sm:px-2 sm:py-3 text-white opacity-95 shadow-[-2px_0_12px_rgba(232,135,26,0.32)] transition-all duration-200 hover:pr-2.5 hover:opacity-100 hover:shadow-[-4px_0_16px_rgba(232,135,26,0.45)] focus:outline-none focus:ring-2 focus:ring-[#E8871A] focus:ring-offset-1 cursor-pointer select-none ${className}`}
       >
         <span
@@ -125,66 +104,47 @@ export default function MerittoFloatingEnquiry({
         </span>
       </button>
 
-      {/* 2. Centered Modal Popup with Backdrop */}
+      {/* 2. Viewport-Centered Modal Dialog (Matching Old GU Website & Image 2) */}
       <AnimatePresence>
-        {isDrawerOpen && (
-          <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4">
-            {/* Backdrop */}
+        {isModalOpen && (
+          <div
+            className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Geeta University Admissions Enquiry Form"
+          >
+            {/* Backdrop with Blur */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={closeDrawer}
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              transition={{ duration: 0.22 }}
+              onClick={handleDismiss}
+              className="fixed inset-0 bg-[#061124]/75 backdrop-blur-md"
               aria-hidden="true"
             />
 
-            {/* Centered Modal Container (Hidden scrollbar, direct wheel/touch scroll fallback) */}
+            {/* Centered Modal Card */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              data-lenis-prevent
-              onWheel={(e) => e.stopPropagation()}
-              className="relative z-[9999] max-h-[calc(100dvh-2rem)] max-w-full overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y rounded-2xl shadow-2xl [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-              style={{ WebkitOverflowScrolling: "touch" }}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Admissions Enquiry Form"
+              exit={{ opacity: 0, scale: 0.94, y: 16 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-[440px] my-auto bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-[0_24px_60px_-18px_rgba(16,32,58,0.36),0_2px_6px_rgba(16,32,58,0.08)]"
             >
-              {/* Layout spacer matching the scaled dimensions */}
-              <div
-                className="relative"
-                style={{
-                  width: layout.scaledWidth ? `${layout.scaledWidth}px` : "100%",
-                  height: layout.scaledHeight ? `${layout.scaledHeight}px` : "auto",
-                }}
+              {/* Circular Close Button (Top Right over Header) */}
+              <button
+                type="button"
+                onClick={handleDismiss}
+                aria-label="Close enquiry popup"
+                className="absolute top-3.5 right-3.5 z-20 flex h-7.5 w-7.5 items-center justify-center rounded-full bg-black/25 text-white hover:bg-black/45 hover:rotate-90 transition-all duration-200 backdrop-blur-xs cursor-pointer border border-white/30 focus:outline-none focus:ring-2 focus:ring-white"
               >
-                {/* Unscaled measurement & transform target */}
-                <div
-                  ref={contentRef}
-                  className="relative overflow-hidden rounded-2xl bg-white"
-                  style={{
-                    width: `${layout.baseWidth}px`,
-                    transform: layout.scale < 1 ? `scale(${layout.scale})` : undefined,
-                    transformOrigin: "top left",
-                  }}
-                >
-                  {/* Floating Close Button */}
-                  <button
-                    type="button"
-                    onClick={closeDrawer}
-                    aria-label="Close Enquiry Form"
-                    className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-md transition-colors hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E8871A] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+                <X className="h-4 w-4" />
+              </button>
 
-                  {/* Form Content Only */}
-                  <MerittoEnquiryWidget maxHeight="none" />
-                </div>
+              {/* Official Enrolyx Student Widget */}
+              <div className="w-full bg-white">
+                <MerittoEnquiryWidget maxHeight="750px" />
               </div>
             </motion.div>
           </div>
