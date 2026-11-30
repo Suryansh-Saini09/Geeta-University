@@ -328,16 +328,16 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
             className="w-full lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end"
           >
             <div className="w-full max-w-[430px] rounded-3xl border border-white/80 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.36),0_2px_6px_rgba(16,32,58,0.08)] overflow-hidden transition-all duration-300">
-              {activeSlot === "drawer" ? (
+              {activeSlot !== "inline" ? (
                 <div className="px-6 py-16 flex flex-col items-center justify-center text-center">
                   <div className="h-12 w-12 rounded-full bg-[#E8871A]/10 text-[#E8871A] flex items-center justify-center mb-3">
                     <Sparkles className="h-6 w-6 text-[#E8871A]" />
                   </div>
                   <h3 className="font-serif text-lg font-bold text-[#0A1F44]">
-                    Application Form Open in Drawer
+                    Application Form Active
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 max-w-[220px] leading-relaxed">
-                    The admissions portal is active in the sidebar panel.
+                    The admissions portal is currently open in the center popup.
                   </p>
                   <button
                     type="button"

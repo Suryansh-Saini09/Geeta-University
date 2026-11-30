@@ -110,7 +110,10 @@ export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {
         setStatusMsg({
           type: "success",
           text:
-            "Thank you! Your enquiry has been submitted successfully. The Ph.D. cell will contact you shortly.",
+            data.crmDelivered === false
+              ? data.message ||
+                "Your enquiry has been received. Our admissions team will process it shortly."
+              : "Your Ph.D. application inquiry has been registered. Our admissions counselor will contact you shortly.",
         });
         setSubmitted(true);
       } else {
@@ -187,7 +190,8 @@ export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#10B981] mb-3" />
                   <h4 className="font-bold text-[18px]">Form Submitted!</h4>
                   <p className="text-[14px] mt-1 text-[#047857]">
-                    Your Ph.D. application inquiry has been registered. Our admissions counselor will contact you shortly.
+                    {statusMsg?.text ||
+                      "Your Ph.D. application inquiry has been registered. Our admissions counselor will contact you shortly."}
                   </p>
                   <button
                     onClick={() => {

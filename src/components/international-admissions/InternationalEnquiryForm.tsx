@@ -37,16 +37,16 @@ export default function InternationalEnquiryForm({ data }: InternationalEnquiryF
 
         {/* Standardized Official Enquiry Widget Card */}
         <div className="w-full max-w-[440px] mx-auto rounded-3xl border border-white/60 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.25)] overflow-hidden transition-all duration-300">
-          {activeSlot === "drawer" ? (
+          {activeSlot !== "inline" ? (
             <div className="px-6 py-16 flex flex-col items-center justify-center text-center">
               <div className="h-12 w-12 rounded-full bg-[#E8871A]/10 text-[#E8871A] flex items-center justify-center mb-3">
                 <Sparkles className="h-6 w-6 text-[#E8871A]" />
               </div>
               <h4 className="font-serif text-lg font-bold text-[#0A1F44]">
-                Application Form Open in Drawer
+                Application Form Active
               </h4>
               <p className="text-xs text-slate-500 mt-1 max-w-[220px] leading-relaxed">
-                The admissions desk is currently open in the sidebar panel.
+                The admissions desk is currently open in the center popup.
               </p>
               <button
                 type="button"
