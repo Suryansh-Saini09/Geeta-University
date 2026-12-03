@@ -29,8 +29,7 @@ const scholarshipPageData = {
     ],
     canonical: "/scholarship",
     ogTitle: "Scholarships at Geeta University | Study with Support",
-    ogImage:
-      "https://mediumspringgreen-buffalo-633359.hostingersite.com/uploads/cms/media/library/scholarship-gu.webp",
+    ogImage: "/uploads/cms/media/library/scholarship-gu.webp",
   },
   sections: [
     {

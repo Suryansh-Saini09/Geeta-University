@@ -26,6 +26,8 @@
 *.pem
 !prisma/ca.pem
 scratch/
+reports/wordpress-*.json
+reports/wordpress-*.csv
 
 # debug
 npm-debug.log*

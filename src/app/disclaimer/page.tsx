@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedDisclaimerPage } from "@/server/services/pages";
+import { resolveSafeCanonicalUrl } from "@/lib/seo/urlSafety";
 import {
   defaultDisclaimerHero,
   defaultDisclaimerStatement,
@@ -39,10 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     seo?.description ||
     "Read the official disclaimer, policies, and legal notices for Geeta University. Learn about terms of use and site guidelines";
-  const canonical =
-    seo?.canonical && !seo.canonical.includes("geetauniversity.edu.in")
-      ? seo.canonical
-      : "/disclaimer";
+  const canonical = resolveSafeCanonicalUrl(seo?.canonical, "/disclaimer");
   const ogImage =
     seo?.ogImage ||
     hero?.heroImage ||

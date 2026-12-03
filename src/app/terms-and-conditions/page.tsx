@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedTermsAndConditionsPage } from "@/server/services/pages";
+import { resolveSafeCanonicalUrl } from "@/lib/seo/urlSafety";
 import {
   defaultTermsHero,
   defaultTermsAcceptanceAndWebsite,
@@ -45,10 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     seo?.description ||
     "Read the terms and conditions for using Geeta University's website, alumni portals, and services.";
-  const canonical =
-    seo?.canonical && !seo.canonical.includes("geetauniversity.edu.in")
-      ? seo.canonical
-      : "/terms-and-conditions";
+  const canonical = resolveSafeCanonicalUrl(seo?.canonical, "/terms-and-conditions");
   const ogImage =
     seo?.ogImage ||
     hero?.heroImage ||

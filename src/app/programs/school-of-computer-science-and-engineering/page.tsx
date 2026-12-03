@@ -14,10 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const program = await getProgramBySlug(departmentSlug, locale);
   const data = program || computerScienceSchool;
 
-  const canonical =
-    locale === "en"
-      ? `https://geetauniversity.edu.in/programs/${departmentSlug}`
-      : `https://geetauniversity.edu.in/${locale}/programs/${departmentSlug}`;
+  const canonical = `https://geetauniversity.edu.in/programs/${departmentSlug}`;
 
   return {
     title: data.seo?.title || data.name,
@@ -25,12 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: data.seo?.keywords,
     alternates: {
       canonical,
-      languages: {
-        en: `https://geetauniversity.edu.in/programs/${departmentSlug}`,
-        hi: `https://geetauniversity.edu.in/hi/programs/${departmentSlug}`,
-        fr: `https://geetauniversity.edu.in/fr/programs/${departmentSlug}`,
-        "x-default": `https://geetauniversity.edu.in/programs/${departmentSlug}`,
-      },
     },
     openGraph: {
       title: data.seo?.title || data.name,

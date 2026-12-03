@@ -31,6 +31,7 @@ export interface EnquirySubmissionDependencies {
     email: string | null;
     phone: string;
     subject: string;
+    message?: string | null;
     payload: Prisma.InputJsonValue;
     sourcePath: string | null;
     ipAddress: string | null;
@@ -86,12 +87,36 @@ export async function processEnquirySubmission(
     });
 
   const basePayload: Record<string, unknown> = {
-    state: fields.state,
-    city: fields.city,
+    state: fields.state || null,
+    city: fields.city || null,
     discipline: fields.discipline || null,
-    course: fields.course,
+    course: fields.course || null,
     consent: fields.agree ?? true,
   };
+
+  if (resolvedType === "CONTACT_US") {
+    const submission = await createSubmission({
+      type: resolvedType,
+      name: fields.name,
+      email: fields.email || null,
+      phone: fields.mobile,
+      subject: fields.course || "General Contact Enquiry",
+      message: fields.message || null,
+      payload: {
+        program: fields.course || null,
+        message: fields.message || null,
+        consent: fields.agree ?? true,
+      } as Prisma.InputJsonValue,
+      sourcePath: context.sourcePath || "/contact-us",
+      ipAddress: context.ipAddress,
+      userAgent: context.userAgent,
+    });
+
+    return {
+      leadId: submission.id,
+      message: "Your enquiry has been received. Our team will get back to you shortly.",
+    };
+  }
 
   if (resolvedType === "PHD_ENQUIRY") {
     const initialCrmDelivery: CrmDeliveryMetadata = {
@@ -125,9 +150,9 @@ export async function processEnquirySubmission(
       {
         name: fields.name,
         mobile: fields.mobile,
-        state: fields.state,
-        city: fields.city,
-        course: fields.course,
+        state: fields.state || "",
+        city: fields.city || "",
+        course: fields.course || "",
         discipline: fields.discipline,
       },
       { submissionId: submission.id }
@@ -190,8 +215,8 @@ export async function processEnquirySubmission(
         api_key: genericConfig.key,
         name: fields.name,
         mobile_number: fields.mobile,
-        state: fields.state,
-        city: fields.city,
+        state: fields.state || "",
+        city: fields.city || "",
         program: fields.course || fields.discipline || "Admission Enquiry",
       });
 

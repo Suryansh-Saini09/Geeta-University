@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -11,7 +10,12 @@ import {
   ChevronRight,
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+import ScholarshipHeroBanner from "@/components/scholarship/ScholarshipHeroBanner";
 import { getPublishedScholarshipPage } from "@/server/services/pages";
+import {
+  normalizeLegacyTempMediaUrl,
+  resolveSafeCanonicalUrl,
+} from "@/lib/seo/urlSafety";
 import {
   type ScholarshipCategoryItem,
   type ScholarshipSlab,
@@ -35,13 +39,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     seo?.description ||
     "Geeta University scholarships provide merit-based and need-based financial assistance to support students pursuing quality higher education. Apply Now!";
-  const canonical =
-    seo?.canonical && !seo.canonical.includes("geetauniversity.edu.in")
-      ? seo.canonical
-      : "/scholarship";
+  const canonical = resolveSafeCanonicalUrl(seo?.canonical, "/scholarship");
   const ogImage =
-    seo?.ogImage ||
-    hero.bannerImage ||
+    normalizeLegacyTempMediaUrl(seo?.ogImage) ||
+    normalizeLegacyTempMediaUrl(hero.bannerImage) ||
     "/uploads/cms/media/library/scholarship-gu.webp";
 
   return {
@@ -187,17 +188,12 @@ export default async function ScholarshipPage() {
         ========================================================= */}
         <section className="w-full bg-[#0A1F44] overflow-hidden">
           <div className="relative w-full">
-            <Image
+            <ScholarshipHeroBanner
               src={
-                hero.bannerImage ||
-                "https://mediumspringgreen-buffalo-633359.hostingersite.com/uploads/cms/media/library/scholarship-gu.webp"
+                normalizeLegacyTempMediaUrl(hero.bannerImage) ||
+                "/uploads/cms/media/library/scholarship-gu.webp"
               }
               alt={hero.bannerImageAlt || "Geeta University Scholarships"}
-              width={1920}
-              height={620}
-              priority
-              sizes="100vw"
-              className="w-full h-auto block"
             />
           </div>
         </section>

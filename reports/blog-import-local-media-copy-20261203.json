@@ -1,0 +1,538 @@
+{
+  "generatedAt": "2026-12-03T03:31:25.699Z",
+  "mode": "apply",
+  "source": {
+    "label": "wordpress-blog-a",
+    "tablePrefix": "jnub_",
+    "detectedTablesCount": 11
+  },
+  "destinationSchema": {
+    "checkedSuccessfully": true,
+    "databaseConfigured": true,
+    "databaseName": "u232028417_Geeta_Next",
+    "destinationBlogTablesDeployed": true,
+    "requiredBlogTableCount": 14,
+    "existingBlogTables": [
+      "BlogAuthor",
+      "BlogMedia",
+      "BlogPost",
+      "BlogTaxonomy",
+      "BlogTerm",
+      "BlogTermMeta",
+      "BlogTermTaxonomy",
+      "BlogPostTaxonomy",
+      "BlogPostMeta",
+      "BlogPostRevision",
+      "BlogComment",
+      "BlogCommentMeta",
+      "BlogSettings",
+      "BlogMigrationRun"
+    ],
+    "missingBlogTables": [],
+    "nonBlogTableCount": 0,
+    "unrelatedDriftNotes": [
+      "Notice: CmsSectionVisibility (unrelated migration 20261101) is absent; Blog importer will not run prisma migrate deploy."
+    ],
+    "uniqueConstraintsVerified": true,
+    "missingUniqueConstraints": []
+  },
+  "expectedCounts": {
+    "blogAuthors": 1,
+    "blogMedia": 439,
+    "blogPosts": 411,
+    "blogPostsPublished": 405,
+    "blogPostsDraft": 6,
+    "blogTaxonomies": 2,
+    "blogTerms": 123,
+    "blogTermMeta": 36,
+    "blogTermTaxonomies": 123,
+    "blogPostTaxonomies": 545,
+    "blogPostTaxonomiesPrimary": 342,
+    "blogPostMeta": 8531,
+    "blogPostRevisions": 2150,
+    "blogComments": 9,
+    "blogCommentsApproved": 8,
+    "blogCommentsPending": 1,
+    "blogCommentMeta": 0,
+    "blogSettings": 1,
+    "blogMigrationRun": 1
+  },
+  "exclusions": {
+    "autoDraftsExcluded": 1,
+    "autoDraftIds": [
+      3225
+    ],
+    "pagesExcluded": 4,
+    "customPostTypesExcluded": 25,
+    "customPostTypeCounts": {
+      "wp_navigation": 1,
+      "acf-field-group": 1,
+      "acf-field": 1,
+      "is_search_form": 4,
+      "nav_menu_item": 10,
+      "wpcf7_contact_form": 1,
+      "custom_css": 1,
+      "wpcode": 3,
+      "wp_global_styles": 1,
+      "saswp": 2
+    },
+    "nonEditorialPostStatusesExcluded": {},
+    "nonPublicTaxonomiesExcluded": {},
+    "commentsExcluded": {
+      "totalExcluded": 1435,
+      "byReason": {
+        "status:trash": 1142,
+        "type:pingback": 291,
+        "type:trackback": 2
+      }
+    }
+  },
+  "mediaResolution": {
+    "totalAttachments": 439,
+    "resolvedInstallationA": 428,
+    "recoveredInstallationB": 8,
+    "missingAttachments": 3,
+    "securityBlocked": 0,
+    "scaledPrimaryCount": 3,
+    "originalImageCount": 3,
+    "derivativeExpectedCount": 1661,
+    "derivativeResolvedCount": 1644,
+    "derivativeMissingCount": 17,
+    "totalPrimaryBytes": 48164291,
+    "totalResolvedBytes": 160461819,
+    "missingAttachmentIds": [
+      2386,
+      2387,
+      2388
+    ],
+    "recoveredInstallationBPaths": [
+      "2026/01/MBA.webp.webp",
+      "2026/01/WhatsApp-Image-2026-01-09-at-12.53.52-PM.jpeg",
+      "2026/01/WhatsApp-Image-2026-01-10-at-12.36.21-PM.jpeg",
+      "2026/01/WhatsApp-Image-2026-01-10-at-2.38.13-PM.jpeg",
+      "2026/01/indian-graduate-graduation-robe-with-diploma-university-campus-copy-space-1.jpg",
+      "2026/01/businesswomen-with-laptop-outdoor-cafe-1.jpg",
+      "2026/01/WhatsApp-Image-2026-01-12-at-4.08.54-PM.jpeg",
+      "2026/01/WhatsApp-Image-2026-01-12-at-4.18.05-PM.jpeg"
+    ],
+    "uploadsADirExists": true,
+    "uploadsBDirExists": true
+  },
+  "dataQualityAndFallbacks": {
+    "fallbackPostsGenerated": [
+      {
+        "wpPostId": 2062,
+        "wpOriginalSlug": "",
+        "resolvedSlug": "draft-wp-2062",
+        "resolvedTitle": "Untitled Draft (WP #2062)",
+        "reason": "empty_title_and_slug"
+      },
+      {
+        "wpPostId": 2661,
+        "wpOriginalSlug": "",
+        "resolvedSlug": "cybersecurity-courses-in-delhi-your-path-to-a-high-paying-it-career-wp-2661",
+        "resolvedTitle": "Cybersecurity Courses in Delhi: Your Path to a High-Paying IT Career",
+        "reason": "empty_slug"
+      },
+      {
+        "wpPostId": 2812,
+        "wpOriginalSlug": "",
+        "resolvedSlug": "phd-in-hr-management-the-complete-guide-to-phd-in-human-resource-management-at-geeta-university-wp-2812",
+        "resolvedTitle": "PhD in HR Management: The Complete Guide to PhD in Human Resource Management at Geeta University",
+        "reason": "empty_slug"
+      },
+      {
+        "wpPostId": 2970,
+        "wpOriginalSlug": "",
+        "resolvedSlug": "bsc-agriculture-top-colleges-how-to-choose-the-right-university-for-your-farming-career-wp-2970",
+        "resolvedTitle": "BSc Agriculture Top Colleges: How to Choose the Right University for Your Farming Career",
+        "reason": "empty_slug"
+      }
+    ],
+    "zeroDatePostIds": [
+      2062,
+      2611,
+      2661,
+      2688
+    ],
+    "stalePrimaryCategoryWarningsCount": 11,
+    "stalePrimaryCategoryWarnings": [
+      {
+        "wpPostId": 186,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          33
+        ]
+      },
+      {
+        "wpPostId": 213,
+        "referencedWpTermId": 34,
+        "assignedCategoryTermIds": [
+          35
+        ]
+      },
+      {
+        "wpPostId": 215,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          34
+        ]
+      },
+      {
+        "wpPostId": 266,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          36
+        ]
+      },
+      {
+        "wpPostId": 284,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          42
+        ]
+      },
+      {
+        "wpPostId": 294,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          40
+        ]
+      },
+      {
+        "wpPostId": 344,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          39
+        ]
+      },
+      {
+        "wpPostId": 352,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          38
+        ]
+      },
+      {
+        "wpPostId": 421,
+        "referencedWpTermId": 24,
+        "assignedCategoryTermIds": [
+          37
+        ]
+      },
+      {
+        "wpPostId": 1360,
+        "referencedWpTermId": 1,
+        "assignedCategoryTermIds": [
+          7
+        ]
+      },
+      {
+        "wpPostId": 1370,
+        "referencedWpTermId": 1,
+        "assignedCategoryTermIds": [
+          7
+        ]
+      }
+    ],
+    "missingThumbnailTargets": [],
+    "faqPostsCount": 196,
+    "faqItemsCount": 1153,
+    "rejectedPhpObjectCount": 0,
+    "htmlSecurityFindingsCount": 1,
+    "htmlSecurityFindings": [
+      {
+        "wpPostId": 682,
+        "slug": "what-does-llm-degree-stand-for",
+        "flags": [
+          "iframe_tag"
+        ],
+        "matchesCount": 1
+      }
+    ],
+    "postsPerPageSetting": 12,
+    "wpPostsPerPage": 120
+  },
+  "warnings": [
+    {
+      "code": "MEDIA_WARNING",
+      "wpId": 2386,
+      "message": "Attachment #2386 primary file missing on Disk A: 2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.webp"
+    },
+    {
+      "code": "MEDIA_WARNING",
+      "wpId": 2387,
+      "message": "Attachment #2387 primary file missing on Disk A: 2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.png"
+    },
+    {
+      "code": "MEDIA_WARNING",
+      "wpId": 2388,
+      "message": "Attachment #2388 primary file missing on Disk A: 2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM.png"
+    },
+    {
+      "code": "HTML_SECURITY_HAZARD_DETECTED",
+      "wpId": 682,
+      "message": "Post #682 (what-does-llm-degree-stand-for) contains potentially unsafe HTML patterns (iframe_tag); preserved raw HTML for explicit render-time sanitization."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 186,
+      "message": "Post #186 rank_math_primary_category=24 is not among assigned categories [33]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 213,
+      "message": "Post #213 rank_math_primary_category=34 is not among assigned categories [35]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 215,
+      "message": "Post #215 rank_math_primary_category=24 is not among assigned categories [34]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 266,
+      "message": "Post #266 rank_math_primary_category=24 is not among assigned categories [36]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 284,
+      "message": "Post #284 rank_math_primary_category=24 is not among assigned categories [42]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 294,
+      "message": "Post #294 rank_math_primary_category=24 is not among assigned categories [40]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 344,
+      "message": "Post #344 rank_math_primary_category=24 is not among assigned categories [39]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 352,
+      "message": "Post #352 rank_math_primary_category=24 is not among assigned categories [38]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 421,
+      "message": "Post #421 rank_math_primary_category=24 is not among assigned categories [37]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 1360,
+      "message": "Post #1360 rank_math_primary_category=1 is not among assigned categories [7]; leaving isPrimary=false."
+    },
+    {
+      "code": "STALE_RANK_MATH_PRIMARY_CATEGORY",
+      "wpId": 1370,
+      "message": "Post #1370 rank_math_primary_category=1 is not among assigned categories [7]; leaving isPrimary=false."
+    },
+    {
+      "code": "POSTS_PER_PAGE_OVERRIDDEN",
+      "message": "WordPress posts_per_page=120; using safe Next.js pagination default postsPerPage=12."
+    }
+  ],
+  "applyResult": {
+    "runId": "cmx6zwvpa0000ureg3j2iq0dv",
+    "status": "COMPLETED",
+    "counts": {
+      "recordsExamined": 12371,
+      "recordsImported": 0,
+      "recordsUpdated": 12371,
+      "recordsSkipped": 0,
+      "recordsFailed": 0
+    },
+    "errors": [],
+    "mediaCopy": {
+      "attemptedFiles": 2103,
+      "copiedFiles": 2076,
+      "verifiedExistingFiles": 7,
+      "missingSourceFiles": 20,
+      "failedFiles": 0,
+      "failedOrMissingItems": [
+        {
+          "wpAttachmentId": 2376,
+          "relativePath": "2026/06/jobs-for-journalism-and-mass-communication-300x151.webp",
+          "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-300x151.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2376,
+          "relativePath": "2026/06/jobs-for-journalism-and-mass-communication-1024x517.webp",
+          "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-1024x517.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2376,
+          "relativePath": "2026/06/jobs-for-journalism-and-mass-communication-768x388.webp",
+          "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-768x388.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2386,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.webp",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2386,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.webp",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2386,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.webp",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2386,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.webp",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2386,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.webp",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.webp",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2387,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.png",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2387,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.png",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2387,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.png",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2387,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.png",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2387,
+          "relativePath": "2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.png",
+          "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-300x157.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-300x157.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1024x536.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1024x536.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-150x150.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-150x150.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-768x402.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-768x402.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1536x803.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1536x803.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        },
+        {
+          "wpAttachmentId": 2388,
+          "relativePath": "2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1568x820.png",
+          "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1568x820.png",
+          "status": "MISSING_SOURCE",
+          "sha256": null,
+          "sizeBytes": null,
+          "reason": "Resolved staging source file not found on disk."
+        }
+      ]
+    }
+  }
+}

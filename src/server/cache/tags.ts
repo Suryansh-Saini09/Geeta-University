@@ -53,10 +53,19 @@ export const CACHE_TAGS = {
   cuet: "page:cuet",
   programsAfter12th: "page:programs-after-12th",
   postGraduatePrograms: "page:post-graduate-programs",
+  // Scholarships & Admissions Sub-Entities
   feeSchedules: "fee-schedules",
   scholarshipRules: "scholarship-rules",
   scholarshipFAQs: "scholarship-faqs",
   scholarshipCharges: "scholarship-charges",
+
+  // University Blog Entities
+  blogSettings: "blog:settings",
+  blogPostsList: "blog:posts:list",
+  blogPost: (slug: string) => `blog:post:${slug}`,
+  blogCategories: "blog:categories",
+  blogCategory: (slug: string) => `blog:category:${slug}`,
+  blogTag: (slug: string) => `blog:tag:${slug}`,
 } as const;
 
 /**

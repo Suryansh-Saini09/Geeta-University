@@ -109,6 +109,10 @@ const nextConfig: NextConfig = {
         search: "",
       },
       {
+        pathname: "/blog/wp-content/uploads/**",
+        search: "",
+      },
+      {
         pathname: "/images/**",
         search: "",
       },
@@ -181,11 +185,7 @@ const nextConfig: NextConfig = {
         search: "",
       },
       {
-        pathname: "/spbsb-**/**",
-        search: "",
-      },
-      {
-        pathname: "/spbsp/**",
+        pathname: "/spbs{b-*,p}/**",
         search: "",
       },
       {

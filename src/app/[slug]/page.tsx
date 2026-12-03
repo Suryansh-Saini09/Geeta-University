@@ -52,10 +52,7 @@ export async function generateMetadata({
 
   const course = await getCourseByDirectSlug(slug);
   if (course) {
-    const canonical =
-      locale === "en"
-        ? `https://geetauniversity.edu.in/${course.slug}`
-        : `https://geetauniversity.edu.in/${locale}/${course.slug}`;
+    const canonical = `https://geetauniversity.edu.in/${course.slug}`;
 
     return {
       title: course.seo.title,
@@ -63,12 +60,6 @@ export async function generateMetadata({
       keywords: course.seo.keywords,
       alternates: {
         canonical,
-        languages: {
-          en: `https://geetauniversity.edu.in/${course.slug}`,
-          hi: `https://geetauniversity.edu.in/hi/${course.slug}`,
-          fr: `https://geetauniversity.edu.in/fr/${course.slug}`,
-          "x-default": `https://geetauniversity.edu.in/${course.slug}`,
-        },
       },
       openGraph: {
         title: course.seo.title,
@@ -80,10 +71,7 @@ export async function generateMetadata({
 
   const school = await getProgramBySlug(slug, locale);
   if (school) {
-    const canonical =
-      locale === "en"
-        ? `https://geetauniversity.edu.in/${slug}`
-        : `https://geetauniversity.edu.in/${locale}/${slug}`;
+    const canonical = `https://geetauniversity.edu.in/${slug}`;
 
     return {
       title: school.seo?.title || school.name,
@@ -91,12 +79,6 @@ export async function generateMetadata({
       keywords: school.seo?.keywords,
       alternates: {
         canonical,
-        languages: {
-          en: `https://geetauniversity.edu.in/${slug}`,
-          hi: `https://geetauniversity.edu.in/hi/${slug}`,
-          fr: `https://geetauniversity.edu.in/fr/${slug}`,
-          "x-default": `https://geetauniversity.edu.in/${slug}`,
-        },
       },
       openGraph: {
         title: school.seo?.title || school.name,

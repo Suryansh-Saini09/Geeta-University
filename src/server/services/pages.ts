@@ -3,7 +3,23 @@ import { unstable_cache } from "next/cache";
 import { CACHE_TAGS, DEFAULT_CACHE_TTL } from "@/server/cache/tags";
 import { prisma, ContentStatus, type Prisma } from "@/server/db/client";
 import { getLocalizedBody, getLocalizedField, DEFAULT_LOCALE } from "@/lib/i18n/localization";
+import { normalizeLegacyTempMediaUrl } from "@/lib/seo/urlSafety";
 import { serverLogger } from "@/lib/security/logger";
+
+function normalizeInstitutionalSectionMedia(sectionMap: Record<string, any>) {
+  if (sectionMap.hero && typeof sectionMap.hero === "object") {
+    const hero = { ...sectionMap.hero };
+    if (hero.bannerImage) hero.bannerImage = normalizeLegacyTempMediaUrl(hero.bannerImage);
+    if (hero.heroImage) hero.heroImage = normalizeLegacyTempMediaUrl(hero.heroImage);
+    sectionMap.hero = hero;
+  }
+  if (sectionMap.legacy_ecosystem && typeof sectionMap.legacy_ecosystem === "object" && sectionMap.legacy_ecosystem.image) {
+    sectionMap.legacy_ecosystem = {
+      ...sectionMap.legacy_ecosystem,
+      image: normalizeLegacyTempMediaUrl(sectionMap.legacy_ecosystem.image),
+    };
+  }
+}
 
 export const getPublishedHomePage = cache(async function getPublishedHomePage(locale: string = DEFAULT_LOCALE) {
   return unstable_cache(
@@ -1264,12 +1280,15 @@ export const getPublishedPrivacyPolicyPage = cache(async function getPublishedPr
           sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
         });
 
+        normalizeInstitutionalSectionMedia(sectionMap);
+
         const localizedSeo = pageRecord?.seo
           ? {
               ...pageRecord.seo,
               title: getLocalizedField(pageRecord.seo, "title", locale),
               description: getLocalizedField(pageRecord.seo, "description", locale),
               ogTitle: getLocalizedField(pageRecord.seo, "ogTitle", locale),
+              ogImage: normalizeLegacyTempMediaUrl(pageRecord.seo.ogImage) ?? null,
             }
           : null;
 
@@ -1329,12 +1348,15 @@ export const getPublishedTermsAndConditionsPage = cache(async function getPublis
           sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
         });
 
+        normalizeInstitutionalSectionMedia(sectionMap);
+
         const localizedSeo = pageRecord?.seo
           ? {
               ...pageRecord.seo,
               title: getLocalizedField(pageRecord.seo, "title", locale),
               description: getLocalizedField(pageRecord.seo, "description", locale),
               ogTitle: getLocalizedField(pageRecord.seo, "ogTitle", locale),
+              ogImage: normalizeLegacyTempMediaUrl(pageRecord.seo.ogImage) ?? null,
             }
           : null;
 
@@ -1394,12 +1416,15 @@ export const getPublishedDisclaimerPage = cache(async function getPublishedDiscl
           sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
         });
 
+        normalizeInstitutionalSectionMedia(sectionMap);
+
         const localizedSeo = pageRecord?.seo
           ? {
               ...pageRecord.seo,
               title: getLocalizedField(pageRecord.seo, "title", locale),
               description: getLocalizedField(pageRecord.seo, "description", locale),
               ogTitle: getLocalizedField(pageRecord.seo, "ogTitle", locale),
+              ogImage: normalizeLegacyTempMediaUrl(pageRecord.seo.ogImage) ?? null,
             }
           : null;
 
@@ -1453,12 +1478,15 @@ export const getPublishedScholarshipPage = cache(async function getPublishedScho
           sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
         });
 
+        normalizeInstitutionalSectionMedia(sectionMap);
+
         const localizedSeo = pageRecord?.seo
           ? {
               ...pageRecord.seo,
               title: getLocalizedField(pageRecord.seo, "title", locale),
               description: getLocalizedField(pageRecord.seo, "description", locale),
               ogTitle: getLocalizedField(pageRecord.seo, "ogTitle", locale),
+              ogImage: normalizeLegacyTempMediaUrl(pageRecord.seo.ogImage) ?? null,
             }
           : null;
 

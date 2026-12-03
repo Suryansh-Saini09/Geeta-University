@@ -4,6 +4,7 @@ import {
   deleteSearchDocument,
   invalidateSearchCache,
 } from "@/lib/search/searchRepository";
+import { resolveCanonicalUrl } from "@/lib/search/urlResolver";
 
 export const dynamic = "force-dynamic";
 
@@ -93,11 +94,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
       const title = data.title || data.name || data.heroTitle;
       const slug = data.slug || "";
-      const href =
+      const rawHref =
         data.href ||
         (slug ? (slug.startsWith("/") ? slug : `/${slug}`) : undefined);
 
-      if (!title || !href) {
+      if (!title || !rawHref) {
         return NextResponse.json(
           {
             error: "Bad Request",
@@ -109,6 +110,24 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
       const category = data.category || body.model || "General";
       const subcategory = data.subcategory || data.type || undefined;
+      const resolution = resolveCanonicalUrl(rawHref, {
+        category,
+        subcategory,
+        title,
+        id: data.id,
+      });
+
+      if (!resolution.valid) {
+        return NextResponse.json(
+          {
+            error: "Bad Request",
+            message: resolution.reason || "Invalid destination href for search document.",
+          },
+          { status: 400 }
+        );
+      }
+
+      const href = resolution.canonicalUrl;
       const description =
         data.description || data.excerpt || data.summary || data.seoDescription || "";
       const content =

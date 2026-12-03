@@ -1,0 +1,549 @@
+{
+  "generatedAt": "2026-12-03T04:12:12.985Z",
+  "verdict": "CONDITIONAL",
+  "verdictSummary": "CONDITIONAL: All 2076 physical files across 2076 unique COPIED/VERIFIED storage keys verified cleanly with 0 SHA-256/size/path/security failures; 3 unreferenced source attachment(s) (17 files) and 3 stale replaced derivative(s) account for all 20 source absences.",
+  "target": {
+    "databaseHost": "127.0.0.1",
+    "databasePort": 3307,
+    "databaseName": "u232028417_Geeta_Next",
+    "mediaRoot": "D:\\Geeta Edu\\staging\\db-rehearsal\\media-storage",
+    "readOnlyModeEnforced": true
+  },
+  "latestMigrationRun": {
+    "id": "cmx6zwvpa0000ureg3j2iq0dv",
+    "status": "COMPLETED",
+    "sourceIdentifier": "wordpress-blog-a",
+    "recordsExamined": 12371,
+    "recordsImported": 0,
+    "recordsUpdated": 12371,
+    "recordsSkipped": 0,
+    "recordsFailed": 0,
+    "startedAt": "2026-12-02T21:59:04.894Z",
+    "completedAt": "2026-12-02T22:01:25.684Z"
+  },
+  "postFeaturedMediaCheck": {
+    "totalPosts": 411,
+    "postsWithFeaturedMedia": 406,
+    "sampleSharedPosts": [
+      {
+        "wpPostId": 2375,
+        "slug": "jobs-for-journalism-and-mass-communication",
+        "featuredMediaId": "cmx6zbibl009gur8ofvpn2gmo",
+        "mediaWpAttachmentId": 2460,
+        "mediaStorageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication.webp"
+      },
+      {
+        "wpPostId": 3101,
+        "slug": "top-hotel-management-colleges-in-delhi-haryana",
+        "featuredMediaId": "cmx6zbj1l00byur8o0lpe0d2r",
+        "mediaWpAttachmentId": 3125,
+        "mediaStorageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana.webp"
+      }
+    ]
+  },
+  "databaseSummary": {
+    "totalBlogMediaRows": 439,
+    "copyStatusCounts": {
+      "COPIED": 434,
+      "MISSING_SOURCE": 3,
+      "VERIFIED": 2
+    },
+    "nullStorageKeyRows": 0,
+    "nullSha256Rows": 3,
+    "copiedOrVerifiedMissingMetadataCount": 0,
+    "expectedReferenceTotals": {
+      "totalReferences": 2103,
+      "primaryReferences": 439,
+      "originalImageReferences": 3,
+      "derivativeReferences": 1661,
+      "uniqueStorageKeysExpected": 2096,
+      "uniquePresentExpectedKeys": 2076,
+      "uniqueMissingExpectedKeys": 20
+    }
+  },
+  "filesystemSummary": {
+    "totalDirectories": 24,
+    "totalFiles": 2076,
+    "totalBytes": 160129429,
+    "totalMegabytes": 152.71,
+    "symlinksOrReparsePointsCount": 0,
+    "containmentViolationsCount": 0,
+    "forbiddenOrScriptFilesCount": 0,
+    "zeroByteFilesCount": 0,
+    "unexpectedFilesOnDiskCount": 0
+  },
+  "integrityChecks": {
+    "pathSafetyViolationsCount": 0,
+    "sha256MismatchesCount": 0,
+    "sizeMismatchesCount": 0,
+    "metadataConflictsCount": 0,
+    "unexpectedMissingFilesCount": 0,
+    "copiedOrVerifiedAttachmentsMissingPrimaryOnDisk": 0,
+    "failedOrPendingVariantsCount": 0
+  },
+  "sharedStorageKeyGroups": {
+    "totalSharedKeyGroups": 7,
+    "conflictingGroupsCount": 0,
+    "groups": [
+      {
+        "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-150x150.webp",
+        "attachmentIds": [
+          2376,
+          2460
+        ],
+        "kinds": [
+          "derivative"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "4bcc0f793c5ca5840d9f47b083d9ceb07568ea44464c942c17e1be47dd88783e",
+        "expectedSizeBytes": 5696,
+        "physicalPresent": true,
+        "physicalSha256": "4bcc0f793c5ca5840d9f47b083d9ceb07568ea44464c942c17e1be47dd88783e",
+        "physicalSizeBytes": 5696,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication.webp",
+        "attachmentIds": [
+          2376,
+          2460
+        ],
+        "kinds": [
+          "primary"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "8f16e4b813c072029510bca15786567f37d699e4113bf9e63e3eb555498ca1f6",
+        "expectedSizeBytes": 94502,
+        "physicalPresent": true,
+        "physicalSha256": "8f16e4b813c072029510bca15786567f37d699e4113bf9e63e3eb555498ca1f6",
+        "physicalSizeBytes": 94502,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana-1024x536.webp",
+        "attachmentIds": [
+          3107,
+          3125
+        ],
+        "kinds": [
+          "derivative"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "3d27c8700b398ba649fff3aaae4544fee645c448f0555a886a8e70d0358367cf",
+        "expectedSizeBytes": 77388,
+        "physicalPresent": true,
+        "physicalSha256": "3d27c8700b398ba649fff3aaae4544fee645c448f0555a886a8e70d0358367cf",
+        "physicalSizeBytes": 77388,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana-150x150.webp",
+        "attachmentIds": [
+          3107,
+          3125
+        ],
+        "kinds": [
+          "derivative"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "6ac21c2d47884f1757cc51941452bc31afda32ce71cc41297f7363c92a43b89c",
+        "expectedSizeBytes": 8688,
+        "physicalPresent": true,
+        "physicalSha256": "6ac21c2d47884f1757cc51941452bc31afda32ce71cc41297f7363c92a43b89c",
+        "physicalSizeBytes": 8688,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana-300x157.webp",
+        "attachmentIds": [
+          3107,
+          3125
+        ],
+        "kinds": [
+          "derivative"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "a11002a5e526769ab907f94d9bbdb5850769e79d82661ec07a6aa07c2ae2df48",
+        "expectedSizeBytes": 16624,
+        "physicalPresent": true,
+        "physicalSha256": "a11002a5e526769ab907f94d9bbdb5850769e79d82661ec07a6aa07c2ae2df48",
+        "physicalSizeBytes": 16624,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana-768x402.webp",
+        "attachmentIds": [
+          3107,
+          3125
+        ],
+        "kinds": [
+          "derivative"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "c30f298d19cec35f31603abe17eb2567e8da8cca23977bbb8cfacd982d6b2af9",
+        "expectedSizeBytes": 54962,
+        "physicalPresent": true,
+        "physicalSha256": "c30f298d19cec35f31603abe17eb2567e8da8cca23977bbb8cfacd982d6b2af9",
+        "physicalSizeBytes": 54962,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      },
+      {
+        "storageKey": "blog-uploads/2026/09/Top-Hotel-Management-Colleges-in-Delhi-NCR-Haryana.webp",
+        "attachmentIds": [
+          3107,
+          3125
+        ],
+        "kinds": [
+          "primary"
+        ],
+        "rowCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "variantCopyStatuses": [
+          "COPIED",
+          "VERIFIED"
+        ],
+        "expectedSha256": "087eafcaafd6e6fbef5d167b00b21a2efae4529133006badeff897ff99f09a7e",
+        "expectedSizeBytes": 74530,
+        "physicalPresent": true,
+        "physicalSha256": "087eafcaafd6e6fbef5d167b00b21a2efae4529133006badeff897ff99f09a7e",
+        "physicalSizeBytes": 74530,
+        "sha256Matches": true,
+        "sizeMatches": true,
+        "hasConflict": false,
+        "conflictDetails": []
+      }
+    ]
+  },
+  "missingSourceBreakdown": {
+    "totalMissingReferences": 20,
+    "uniqueMissingStorageKeys": 20,
+    "missingAttachmentIds": [
+      2386,
+      2387,
+      2388
+    ],
+    "wholeAttachmentMissingFilesCount": 17,
+    "staleReplacedDerivativeFilesCount": 3,
+    "staleAttachments": [
+      {
+        "wpAttachmentId": 2376,
+        "rowCopyStatus": "COPIED",
+        "sharedWithAttachmentId": 2460,
+        "staleMissingCount": 3,
+        "staleFiles": [
+          "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-1024x517.webp",
+          "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-300x151.webp",
+          "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-768x388.webp"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "wpAttachmentId": 2387,
+        "rowId": "cmx6kjbh80096urskbsukx07u",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "large",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2387 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2386,
+        "rowId": "cmx6kjbgz0095ursksddy92xz",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "large",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-1024x536.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2386 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2387,
+        "rowId": "cmx6kjbh80096urskbsukx07u",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "thumbnail",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2387 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2386,
+        "rowId": "cmx6kjbgz0095ursksddy92xz",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "thumbnail",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-150x150.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2386 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2387,
+        "rowId": "cmx6kjbh80096urskbsukx07u",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2387 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2386,
+        "rowId": "cmx6kjbgz0095ursksddy92xz",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-300x157.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2386 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2387,
+        "rowId": "cmx6kjbh80096urskbsukx07u",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium_large",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2387 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2386,
+        "rowId": "cmx6kjbgz0095ursksddy92xz",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium_large",
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1-768x402.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2386 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2387,
+        "rowId": "cmx6kjbh80096urskbsukx07u",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "primary",
+        "sizeKey": null,
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2387 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2386,
+        "rowId": "cmx6kjbgz0095ursksddy92xz",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "primary",
+        "sizeKey": null,
+        "storageKey": "blog-uploads/2026/06/Best-Quantum-Computing-degree-in-Delhi-NCR-Benefits-Career-Options-1.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2386 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "large",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1024x536.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "thumbnail",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-150x150.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "1536x1536",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1536x803.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "post-thumbnail",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-1568x820.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-300x157.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "derivative",
+        "sizeKey": "medium_large",
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM-768x402.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2388,
+        "rowId": "cmx6kjbhh0097ursku2j117ge",
+        "rowCopyStatus": "MISSING_SOURCE",
+        "kind": "primary",
+        "sizeKey": null,
+        "storageKey": "blog-uploads/2026/06/ChatGPT-Image-Jun-13-2026-09_49_13-AM.png",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "expected_missing_attachment",
+        "reason": "Whole WP attachment #2388 has copyStatus=MISSING_SOURCE on source disks A & B."
+      },
+      {
+        "wpAttachmentId": 2376,
+        "rowId": "cmx6kjbgq0094urskjt0wapox",
+        "rowCopyStatus": "COPIED",
+        "kind": "derivative",
+        "sizeKey": "large",
+        "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-1024x517.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "stale_replaced_derivative",
+        "reason": "Attachment #2376 shares primary key \"blog-uploads/2026/06/jobs-for-journalism-and-mass-communication.webp\" with later WP attachment #2460, which replaced the image dimensions and left this historical derivative absent on source disk."
+      },
+      {
+        "wpAttachmentId": 2376,
+        "rowId": "cmx6kjbgq0094urskjt0wapox",
+        "rowCopyStatus": "COPIED",
+        "kind": "derivative",
+        "sizeKey": "medium",
+        "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-300x151.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "stale_replaced_derivative",
+        "reason": "Attachment #2376 shares primary key \"blog-uploads/2026/06/jobs-for-journalism-and-mass-communication.webp\" with later WP attachment #2460, which replaced the image dimensions and left this historical derivative absent on source disk."
+      },
+      {
+        "wpAttachmentId": 2376,
+        "rowId": "cmx6kjbgq0094urskjt0wapox",
+        "rowCopyStatus": "COPIED",
+        "kind": "derivative",
+        "sizeKey": "medium_large",
+        "storageKey": "blog-uploads/2026/06/jobs-for-journalism-and-mass-communication-768x388.webp",
+        "variantCopyStatus": "MISSING_SOURCE",
+        "classification": "stale_replaced_derivative",
+        "reason": "Attachment #2376 shares primary key \"blog-uploads/2026/06/jobs-for-journalism-and-mass-communication.webp\" with later WP attachment #2460, which replaced the image dimensions and left this historical derivative absent on source disk."
+      }
+    ]
+  },
+  "applyReportCrossCheck": {
+    "applyReportChecked": true,
+    "applyReportPath": "D:\\Geeta Edu\\projects\\Geeta-University\\reports\\blog-import-local-media-copy-20261203.json",
+    "applyCopiedPlusVerifiedClaimed": 2083,
+    "applyMissingSourceClaimed": 20,
+    "applyFailedClaimed": 0,
+    "matchesPhysicalFileCount": true,
+    "matchesMissingCount": true,
+    "notes": [
+      "Reconciled 2083 per-reference apply operations against 2076 unique physical files (7 shared-key deduplicated references)."
+    ]
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "code": "EXPECTED_MISSING_SOURCE_ATTACHMENTS",
+      "message": "3 attachment(s) (#2386, #2387, #2388) accounting for 17 files remain MISSING_SOURCE from WordPress source disks."
+    },
+    {
+      "code": "STALE_REPLACED_ATTACHMENT_DERIVATIVES",
+      "message": "3 historical derivative file(s) on attachment(s) #2376 are absent on disk because a later shared-path attachment replaced the underlying file dimensions."
+    }
+  ],
+  "unexpectedFilesOnDisk": []
+}
