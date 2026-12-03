@@ -1,0 +1,393 @@
+import sanitizeHtml from "sanitize-html";
+
+export interface BlogHeadingItem {
+  id: string;
+  text: string;
+  level: 2 | 3 | 4;
+}
+
+export interface SanitizedBlogHtmlResult {
+  sanitizedHtml: string;
+  headings: BlogHeadingItem[];
+}
+
+const TRUSTED_LEGACY_BLOG_HOSTS = new Set([
+  "geetauniversity.edu.in",
+  "www.geetauniversity.edu.in",
+  "blog.geetauniversity.edu.in",
+]);
+
+const EZ_TOC_SHORTCODE_REGEX = /\[ez-toc(?:\s+[^\]]*)?\]/gi;
+const HEADING_TAG_REGEX = /<(h([2-4]))([^>]*)>([\s\S]*?)<\/\1>/gi;
+
+/**
+ * Removes legacy WordPress `[ez-toc]` shortcodes before rendering while leaving
+ * ordinary editorial square brackets (`[VERIFY]`, `[Company Name]`, etc.) intact.
+ */
+export function stripEzTocShortcodes(rawHtml: string): string {
+  if (!rawHtml) return "";
+  return rawHtml.replace(EZ_TOC_SHORTCODE_REGEX, "");
+}
+
+/**
+ * Normalizes and validates image URLs inside imported WordPress blog HTML.
+ * Converts trusted geetauniversity.edu.in / blog.geetauniversity.edu.in blog upload
+ * URLs to the same-origin `/blog/wp-content/uploads/...` compatibility path, and
+ * rejects arbitrary remote domains or unsafe URL schemes.
+ */
+export function normalizeTrustedBlogImageUrl(rawSrc: string | null | undefined): string | null {
+  if (!rawSrc || typeof rawSrc !== "string") return null;
+  const trimmed = rawSrc.trim();
+  if (!trimmed || /[\x00-\x1f\x7f\\]/.test(trimmed) || trimmed.startsWith("//")) {
+    return null;
+  }
+
+  const lower = trimmed.toLowerCase();
+  if (
+    lower.startsWith("javascript:") ||
+    lower.startsWith("vbscript:") ||
+    lower.startsWith("data:") ||
+    lower.startsWith("blob:")
+  ) {
+    return null;
+  }
+
+  if (trimmed.startsWith("/")) {
+    let pathname: string;
+    try {
+      const parsed = new URL(trimmed, "https://geetauniversity.edu.in");
+      pathname = parsed.pathname;
+    } catch {
+      return null;
+    }
+    if (pathname.includes("..")) return null;
+    if (
+      pathname.startsWith("/blog/wp-content/uploads/") ||
+      pathname.startsWith("/uploads/")
+    ) {
+      return pathname;
+    }
+    return null;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (!TRUSTED_LEGACY_BLOG_HOSTS.has(host)) {
+      return null;
+    }
+    if (parsed.pathname.includes("..")) {
+      return null;
+    }
+    if (parsed.pathname.startsWith("/blog/wp-content/uploads/")) {
+      return parsed.pathname;
+    }
+    if (host === "blog.geetauniversity.edu.in" && parsed.pathname.startsWith("/wp-content/uploads/")) {
+      return `/blog${parsed.pathname}`;
+    }
+    if (
+      (host === "geetauniversity.edu.in" || host === "www.geetauniversity.edu.in") &&
+      parsed.pathname.startsWith("/uploads/")
+    ) {
+      return parsed.pathname;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function sanitizeImageSrcset(rawSrcset: string | undefined): string | undefined {
+  if (!rawSrcset || typeof rawSrcset !== "string") return undefined;
+  const cleanedCandidates: string[] = [];
+
+  for (const candidate of rawSrcset.split(",")) {
+    const parts = candidate.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) continue;
+    const normalizedSrc = normalizeTrustedBlogImageUrl(parts[0]);
+    if (!normalizedSrc) continue;
+    const descriptor = parts[1] && /^(\d+w|\d+(?:\.\d+)?x)$/.test(parts[1]) ? ` ${parts[1]}` : "";
+    cleanedCandidates.push(`${normalizedSrc}${descriptor}`);
+  }
+
+  return cleanedCandidates.length > 0 ? cleanedCandidates.join(", ") : undefined;
+}
+
+function sanitizeNumericDimension(val: string | undefined): string | undefined {
+  if (!val) return undefined;
+  const trimmed = val.trim();
+  if (!/^\d{1,5}$/.test(trimmed)) return undefined;
+  const num = Number.parseInt(trimmed, 10);
+  return num > 0 ? String(num) : undefined;
+}
+
+function isSafeLinkHref(href: string | undefined): string | null {
+  if (!href || typeof href !== "string") return null;
+  const trimmed = href.trim();
+  if (!trimmed || /[\x00-\x1f\x7f\\]/.test(trimmed) || trimmed.startsWith("//")) {
+    return null;
+  }
+  if (trimmed.startsWith("#")) {
+    return /^#[a-zA-Z0-9_\-:.]+$/.test(trimmed) ? trimmed : null;
+  }
+  if (trimmed.startsWith("/")) {
+    return trimmed.includes("..") ? null : trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    const proto = parsed.protocol.toLowerCase();
+    if (proto === "http:" || proto === "https:" || proto === "mailto:" || proto === "tel:") {
+      return trimmed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const BLOG_NAMED_HTML_ENTITIES: Record<string, string> = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  rsquo: "\u2019",
+  lsquo: "\u2018",
+  rdquo: "\u201D",
+  ldquo: "\u201C",
+  ndash: "\u2013",
+  mdash: "\u2014",
+  hellip: "\u2026",
+};
+
+/**
+ * Decodes WordPress HTML entities stored in plain-text fields (titles, taxonomy names, SEO tags)
+ * in a single pass so React/Next metadata rendering never double-escapes `&amp;` into `&amp;amp;`.
+ */
+export function decodeBlogHtmlEntities(input: string): string {
+  if (!input || !input.includes("&")) return input;
+  return input.replace(/&([a-z]+|#\d+|#x[0-9a-f]+);/gi, (match, token: string) => {
+    if (token.startsWith("#x") || token.startsWith("#X")) {
+      const code = Number.parseInt(token.slice(2), 16);
+      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)) {
+        return String.fromCodePoint(code);
+      }
+      return match;
+    }
+    if (token.startsWith("#")) {
+      const code = Number.parseInt(token.slice(1), 10);
+      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)) {
+        return String.fromCodePoint(code);
+      }
+      return match;
+    }
+    const mapped = BLOG_NAMED_HTML_ENTITIES[token.toLowerCase()];
+    return mapped !== undefined ? mapped : match;
+  });
+}
+
+function toHeadingSlug(text: string): string {
+  const normalized = text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+  return normalized || "section";
+}
+
+function injectUniqueHeadingIds(sanitizedHtml: string): SanitizedBlogHtmlResult {
+  const headings: BlogHeadingItem[] = [];
+  const usedIds = new Set<string>();
+
+  const htmlWithIds = sanitizedHtml.replace(
+    HEADING_TAG_REGEX,
+    (fullMatch, tagName: string, levelStr: string, attrsStr: string, innerHtml: string) => {
+      const plainText = decodeBlogHtmlEntities(innerHtml.replace(/<[^>]+>/g, " "))
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!plainText) {
+        return fullMatch;
+      }
+
+      const baseId = toHeadingSlug(plainText);
+      let candidateId = baseId;
+      let suffix = 2;
+      while (usedIds.has(candidateId)) {
+        candidateId = `${baseId}-${suffix}`;
+        suffix += 1;
+      }
+      usedIds.add(candidateId);
+
+      const level = Number.parseInt(levelStr, 10) as 2 | 3 | 4;
+      headings.push({ id: candidateId, text: plainText, level });
+
+      const cleanAttrs = attrsStr.replace(/\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      return `<${tagName}${cleanAttrs} id="${candidateId}">${innerHtml}</${tagName}>`;
+    }
+  );
+
+  return {
+    sanitizedHtml: htmlWithIds,
+    headings,
+  };
+}
+
+const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [
+    "p",
+    "br",
+    "hr",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "b",
+    "strong",
+    "i",
+    "em",
+    "u",
+    "s",
+    "sub",
+    "sup",
+    "small",
+    "mark",
+    "span",
+    "ul",
+    "ol",
+    "li",
+    "dl",
+    "dt",
+    "dd",
+    "blockquote",
+    "pre",
+    "code",
+    "table",
+    "caption",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "th",
+    "td",
+    "a",
+    "figure",
+    "figcaption",
+    "img",
+  ],
+  allowedAttributes: {
+    a: ["href", "title", "target", "rel"],
+    th: ["colspan", "rowspan", "scope"],
+    td: ["colspan", "rowspan"],
+    img: ["src", "srcset", "alt", "title", "width", "height", "loading", "decoding"],
+    h2: ["id"],
+    h3: ["id"],
+    h4: ["id"],
+  },
+  allowedSchemes: ["http", "https", "mailto", "tel"],
+  allowedSchemesByTag: {
+    img: ["http", "https"],
+  },
+  allowProtocolRelative: false,
+  disallowedTagsMode: "discard",
+  exclusiveFilter: (frame) => {
+    if (frame.tag === "img" && !frame.attribs.src) {
+      return true;
+    }
+    return false;
+  },
+  transformTags: {
+    a: (tagName, attribs) => {
+      const safeHref = isSafeLinkHref(attribs.href);
+      const nextAttribs: Record<string, string> = {};
+      if (safeHref) {
+        nextAttribs.href = safeHref;
+      }
+      if (attribs.title) {
+        nextAttribs.title = attribs.title;
+      }
+
+      const isExternalHttp = Boolean(safeHref && /^https?:\/\//i.test(safeHref));
+      const isBlank = attribs.target === "_blank";
+      if (isBlank || isExternalHttp) {
+        if (isBlank) {
+          nextAttribs.target = "_blank";
+        }
+        const relTokens = (attribs.rel || "")
+          .split(/\s+/)
+          .map((t) => t.toLowerCase())
+          .filter(Boolean);
+        if (!relTokens.includes("noopener")) relTokens.push("noopener");
+        if (!relTokens.includes("noreferrer")) relTokens.push("noreferrer");
+        nextAttribs.rel = relTokens.join(" ");
+      }
+
+      return {
+        tagName,
+        attribs: nextAttribs,
+      };
+    },
+    img: (tagName, attribs) => {
+      const normalizedSrc = normalizeTrustedBlogImageUrl(attribs.src);
+      if (!normalizedSrc) {
+        return { tagName, attribs: {} };
+      }
+
+      const nextAttribs: Record<string, string> = {
+        src: normalizedSrc,
+        alt: typeof attribs.alt === "string" ? attribs.alt : "",
+        loading: attribs.loading === "eager" ? "eager" : "lazy",
+        decoding: "async",
+      };
+
+      const safeSrcset = sanitizeImageSrcset(attribs.srcset);
+      if (safeSrcset) {
+        nextAttribs.srcset = safeSrcset;
+      }
+
+      const width = sanitizeNumericDimension(attribs.width);
+      const height = sanitizeNumericDimension(attribs.height);
+      if (width) nextAttribs.width = width;
+      if (height) nextAttribs.height = height;
+      if (attribs.title) nextAttribs.title = attribs.title;
+
+      return {
+        tagName,
+        attribs: nextAttribs,
+      };
+    },
+  },
+};
+
+/**
+ * Dedicated strict HTML sanitizer for imported WordPress blog articles.
+ * Never mutates or weakens `src/lib/security/htmlSanitizer.ts`.
+ * Strips `[ez-toc]`, scripts, event handlers, inline styles, SVG, and all `<iframe>` embeds,
+ * normalizes trusted WordPress image URLs to `/blog/wp-content/uploads/...`,
+ * and injects deterministic heading IDs for the React Table of Contents.
+ */
+export function sanitizeBlogHtml(
+  dirtyHtml: string | null | undefined
+): SanitizedBlogHtmlResult {
+  if (!dirtyHtml || typeof dirtyHtml !== "string") {
+    return { sanitizedHtml: "", headings: [] };
+  }
+
+  const withoutEzToc = stripEzTocShortcodes(dirtyHtml);
+  const sanitizedHtml = sanitizeHtml(withoutEzToc, BLOG_SANITIZER_OPTIONS);
+  return injectUniqueHeadingIds(sanitizedHtml);
+}
+
+/**
+ * Sanitizes short HTML snippets such as FAQ answer content without generating ToC headings.
+ */
+export function sanitizeBlogFragmentHtml(dirtyHtml: string | null | undefined): string {
+  if (!dirtyHtml || typeof dirtyHtml !== "string") return "";
+  return sanitizeHtml(stripEzTocShortcodes(dirtyHtml), BLOG_SANITIZER_OPTIONS);
+}

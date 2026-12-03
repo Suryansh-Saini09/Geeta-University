@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next";
+import { getSafeSiteOrigin } from "@/lib/seo/urlSafety";
 
+/**
+ * Robots policy for Geeta University.
+ *
+ * `/blog` and blog category archives are served natively by Next.js and
+ * included in `/sitemap.xml` (tag archives emit page-level `noindex, follow`).
+ */
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://geetauniversity.edu.in";
+  const baseUrl = getSafeSiteOrigin();
 
   return {
     rules: [

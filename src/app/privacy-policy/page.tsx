@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedPrivacyPolicyPage } from "@/server/services/pages";
+import { resolveSafeCanonicalUrl } from "@/lib/seo/urlSafety";
 import {
   defaultPrivacyPolicyHero,
   defaultPrivacyPolicyIntroduction,
@@ -44,9 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     seo?.description ||
     "Learn about Geeta University’s privacy policy, data collection practices, and how we ensure your information is protected and secure.";
-  const canonical = seo?.canonical && !seo.canonical.includes("geetauniversity.edu.in")
-    ? seo.canonical
-    : "/privacy-policy";
+  const canonical = resolveSafeCanonicalUrl(seo?.canonical, "/privacy-policy");
   const ogImage =
     seo?.ogImage ||
     hero?.heroImage ||

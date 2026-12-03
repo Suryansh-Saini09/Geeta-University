@@ -2,13 +2,23 @@ if (typeof window !== "undefined") {
   throw new Error("This module can only be executed on the server.");
 }
 
-import { mkdir, readFile, unlink, writeFile, stat, rename } from "node:fs/promises";
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { constants as fsConstants, type Stats } from "node:fs";
+import { mkdir, unlink, writeFile, stat, rename, lstat, realpath, open, type FileHandle } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { env } from "@/lib/env";
 import { serverLogger } from "@/lib/security/logger";
+
+export class UnsafeMediaPathError extends Error {
+  readonly code = "ELOOP";
+  readonly statusCode = 403;
+
+  constructor(message = "Unsafe media path rejected.") {
+    super(message);
+    this.name = "UnsafeMediaPathError";
+  }
+}
 
 export type StorageDriverType = "local" | "s3";
 
@@ -60,11 +70,21 @@ export function sanitizeStorageKey(key: string): string {
   if (!key || typeof key !== "string") {
     throw new Error("Storage key must be a non-empty string.");
   }
-  // Remove leading slashes
-  let normalized = key.replace(/^[\\\/]+/, "").replace(/\\/g, "/");
+  if (key.includes("\0")) {
+    throw new Error("Invalid storage key: Path traversal or null byte detected.");
+  }
+  if (key.startsWith("/") || key.startsWith("\\")) {
+    throw new Error("Invalid storage key: Path traversal or absolute path detected.");
+  }
+  const normalized = key.replace(/\\/g, "/");
 
-  // Prevent path traversal
-  if (normalized.includes("..") || normalized.includes("://") || normalized.startsWith("/")) {
+  // Prevent path traversal and protocol injection
+  if (
+    normalized.includes("..") ||
+    normalized.includes("://") ||
+    normalized.startsWith("/") ||
+    /^[a-zA-Z]:/.test(normalized)
+  ) {
     throw new Error("Invalid storage key: Path traversal or protocol injection detected.");
   }
 
@@ -72,6 +92,12 @@ export function sanitizeStorageKey(key: string): string {
   if (!/^[a-zA-Z0-9_\-\.\/]+$/.test(normalized)) {
     throw new Error("Invalid storage key: Contains illegal characters.");
   }
+
+  const segments = normalized.split("/");
+  if (segments.some((seg) => seg === "" || seg === "." || seg === "..")) {
+    throw new Error("Invalid storage key: Path traversal segment detected.");
+  }
+
   return normalized;
 }
 
@@ -158,24 +184,177 @@ export class LocalStorageProvider implements StorageProvider {
   }
 
   /**
-   * Resolve alternative candidate paths in the repository's public directory
-   * for backward compatibility with static repository assets.
+   * Walks every relative path component from `rootDir` down to `safeRelKey`,
+   * enforcing `lstat()` checks (no symlinks / Windows reparse points) and `realpath()`
+   * containment inside canonical `rootDir`.
    */
-  private resolveFallbackPaths(key: string): string[] {
-    const safeKey = sanitizeStorageKey(key);
-    const cwd = process.cwd();
-    const candidates = [
-      path.join(cwd, "public", safeKey),
-      path.join(cwd, "public", safeKey.replace(/^uploads\//, "")),
-      path.join(cwd, "public", "uploads", safeKey),
-    ];
-    return candidates.filter((p) => {
-      try {
-        return existsSync(p) && statSync(p).isFile();
-      } catch {
-        return false;
+  private async inspectContainedFile(
+    rootDir: string,
+    safeRelKey: string
+  ): Promise<
+    | { status: "missing" }
+    | { status: "ok"; baseReal: string; targetPath: string; realTargetPath: string }
+  > {
+    let baseLst: Stats;
+    let baseReal: string;
+    try {
+      baseLst = await lstat(rootDir);
+      if (baseLst.isSymbolicLink() || !baseLst.isDirectory()) {
+        throw new UnsafeMediaPathError("Media storage root cannot be a symbolic link or non-directory.");
       }
-    });
+      baseReal = await realpath(rootDir);
+    } catch (err: any) {
+      if (err instanceof UnsafeMediaPathError) throw err;
+      if (err?.code === "ENOENT" || err?.code === "ENOTDIR") {
+        return { status: "missing" };
+      }
+      throw err;
+    }
+
+    const segments = safeRelKey.split("/");
+    let current = rootDir;
+    for (let i = 0; i < segments.length; i += 1) {
+      current = path.join(current, segments[i]);
+      let lst: Stats;
+      try {
+        lst = await lstat(current);
+      } catch (err: any) {
+        if (err?.code === "ENOENT" || err?.code === "ENOTDIR") {
+          return { status: "missing" };
+        }
+        throw err;
+      }
+
+      if (lst.isSymbolicLink()) {
+        throw new UnsafeMediaPathError("Symbolic link or reparse point detected inside storage path.");
+      }
+
+      const isLeaf = i === segments.length - 1;
+      if (!isLeaf && !lst.isDirectory()) {
+        return { status: "missing" };
+      }
+      if (isLeaf && !lst.isFile()) {
+        throw new UnsafeMediaPathError("Target storage entry is not a regular file.");
+      }
+    }
+
+    const realTargetPath = await realpath(current);
+    const relBack = path.relative(baseReal, realTargetPath);
+    if (!relBack || relBack.startsWith("..") || path.isAbsolute(relBack)) {
+      throw new UnsafeMediaPathError("Resolved storage path escaped canonical root containment.");
+    }
+
+    return {
+      status: "ok",
+      baseReal,
+      targetPath: current,
+      realTargetPath,
+    };
+  }
+
+  /**
+   * Verifies every existing directory component inside `rootDir` prior to writes (`save`) or deletes.
+   */
+  private async assertExistingParentDirsNoSymlinks(rootDir: string, safeRelKey: string): Promise<void> {
+    if (safeRelKey.split("/").length <= 1) return;
+    let baseLst: Stats;
+    try {
+      baseLst = await lstat(rootDir);
+      if (baseLst.isSymbolicLink() || !baseLst.isDirectory()) {
+        throw new UnsafeMediaPathError("Media storage root cannot be a symbolic link.");
+      }
+    } catch (err: any) {
+      if (err?.code === "ENOENT") return;
+      throw err;
+    }
+
+    const baseReal = await realpath(rootDir);
+    const dirSegments = safeRelKey.split("/").slice(0, -1);
+    let current = rootDir;
+    for (const seg of dirSegments) {
+      current = path.join(current, seg);
+      try {
+        const lst = await lstat(current);
+        if (lst.isSymbolicLink() || !lst.isDirectory()) {
+          throw new UnsafeMediaPathError("Unsafe directory or symbolic link in storage hierarchy.");
+        }
+        const realDir = await realpath(current);
+        const relBack = path.relative(baseReal, realDir);
+        if (!relBack || relBack.startsWith("..") || path.isAbsolute(relBack)) {
+          throw new UnsafeMediaPathError("Directory path escaped canonical storage root.");
+        }
+      } catch (err: any) {
+        if (err?.code === "ENOENT") break;
+        throw err;
+      }
+    }
+  }
+
+  /**
+   * Legacy `public/` fallback is intentionally disabled for `blog-uploads/` so missing blog
+   * assets in MEDIA_STORAGE_ROOT can never fall back into repository `public/` directories.
+   */
+  private resolveFallbackCandidateKeys(safeKey: string): Array<{ baseDir: string; relKey: string }> {
+    if (safeKey.startsWith("blog-uploads/")) {
+      return [];
+    }
+    const publicDir = path.join(process.cwd(), "public");
+    const relKeys = [
+      safeKey,
+      ...(safeKey.startsWith("uploads/") ? [safeKey.replace(/^uploads\//, "")] : [`uploads/${safeKey}`]),
+    ];
+    return [...new Set(relKeys)].map((relKey) => ({ baseDir: publicDir, relKey }));
+  }
+
+  private async openSafeReadHandleForKey(key: string): Promise<{
+    handle: FileHandle;
+    fdStat: Stats;
+    resolvedKeyForMime: string;
+  }> {
+    const safeKey = sanitizeStorageKey(key);
+    const baseDir = this.getBaseDir();
+
+    const tryOpen = async (rootDir: string, relKey: string) => {
+      const inspected = await this.inspectContainedFile(rootDir, relKey);
+      if (inspected.status === "missing") return null;
+
+      const flags = fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0);
+      let handle: FileHandle;
+      try {
+        handle = await open(inspected.realTargetPath, flags);
+      } catch (err: any) {
+        if (err?.code === "ELOOP") {
+          throw new UnsafeMediaPathError("Symbolic link refused during file open.");
+        }
+        if (err?.code === "ENOENT") {
+          return null;
+        }
+        throw err;
+      }
+
+      try {
+        const fdStat = await handle.stat();
+        if (!fdStat.isFile()) {
+          throw new UnsafeMediaPathError("Opened storage descriptor is not a regular file.");
+        }
+        return { handle, fdStat, resolvedKeyForMime: relKey };
+      } catch (err) {
+        await handle.close().catch(() => {});
+        throw err;
+      }
+    };
+
+    const primary = await tryOpen(baseDir, safeKey);
+    if (primary) return primary;
+
+    for (const candidate of this.resolveFallbackCandidateKeys(safeKey)) {
+      const fallback = await tryOpen(candidate.baseDir, candidate.relKey);
+      if (fallback) return fallback;
+    }
+
+    const notFoundErr = new Error(`ENOENT: media storage object not found: ${safeKey}`) as NodeJS.ErrnoException;
+    notFoundErr.code = "ENOENT";
+    throw notFoundErr;
   }
 
   getPublicUrl(key: string): string {
@@ -192,7 +371,19 @@ export class LocalStorageProvider implements StorageProvider {
 
   async save(key: string, bytes: Buffer, _mimeType: string): Promise<StorageSaveResult> {
     const safeKey = sanitizeStorageKey(key);
+    const baseDir = this.getBaseDir();
     const fullPath = this.resolvePath(safeKey);
+    await this.assertExistingParentDirsNoSymlinks(baseDir, safeKey);
+
+    try {
+      const leafLst = await lstat(fullPath);
+      if (leafLst.isSymbolicLink()) {
+        throw new UnsafeMediaPathError("Refusing to overwrite symbolic link in media storage.");
+      }
+    } catch (err: any) {
+      if (err?.code !== "ENOENT") throw err;
+    }
+
     const targetDir = path.dirname(fullPath);
 
     await mkdir(targetDir, { recursive: true });
@@ -228,84 +419,86 @@ export class LocalStorageProvider implements StorageProvider {
   }
 
   async read(key: string): Promise<Buffer> {
-    const fullPath = this.resolvePath(key);
+    const { handle } = await this.openSafeReadHandleForKey(key);
     try {
-      return await readFile(fullPath);
-    } catch (err: any) {
-      if (err.code === "ENOENT") {
-        // Try fallback paths in public directory
-        const fallbacks = this.resolveFallbackPaths(key);
-        if (fallbacks.length > 0) {
-          return await readFile(fallbacks[0]);
-        }
-      }
-      throw err;
+      return await handle.readFile();
+    } finally {
+      await handle.close().catch(() => {});
     }
   }
 
   async readStream(key: string, range?: { start: number; end: number }): Promise<StreamResult> {
-    let filePath = this.resolvePath(key);
-    let fileStat: { size: number; mtime: Date } | null = null;
+    const { handle, fdStat } = await this.openSafeReadHandleForKey(key);
+    const totalLength = fdStat.size;
+    const etag = `W/"${totalLength}-${fdStat.mtime.getTime()}"`;
 
     try {
-      const s = await stat(filePath);
-      fileStat = { size: s.size, mtime: s.mtime };
-    } catch (err: any) {
-      if (err.code === "ENOENT") {
-        const fallbacks = this.resolveFallbackPaths(key);
-        if (fallbacks.length > 0) {
-          filePath = fallbacks[0];
-          const s = await stat(filePath);
-          fileStat = { size: s.size, mtime: s.mtime };
+      if (range) {
+        const start = Math.max(0, range.start);
+        const end = Math.min(totalLength - 1, range.end);
+        const contentLength = Math.max(0, end - start + 1);
+        if (totalLength === 0 || end < start) {
+          await handle.close().catch(() => {});
+          return {
+            stream: Readable.from([]),
+            contentLength: 0,
+            totalLength,
+            contentRange: `bytes 0-0/${totalLength}`,
+            etag,
+          };
         }
+        const stream = handle.createReadStream({ start, end, autoClose: true });
+        return {
+          stream,
+          contentLength,
+          totalLength,
+          contentRange: `bytes ${start}-${end}/${totalLength}`,
+          etag,
+        };
       }
-      if (!fileStat) throw err;
-    }
 
-    const totalLength = fileStat.size;
-    const etag = `W/"${totalLength}-${fileStat.mtime.getTime()}"`;
+      if (totalLength === 0) {
+        await handle.close().catch(() => {});
+        return {
+          stream: Readable.from([]),
+          contentLength: 0,
+          totalLength: 0,
+          etag,
+        };
+      }
 
-    if (range) {
-      const start = Math.max(0, range.start);
-      const end = Math.min(totalLength - 1, range.end);
-      const contentLength = end - start + 1;
-      const stream = createReadStream(filePath, { start, end });
+      const stream = handle.createReadStream({ start: 0, end: totalLength - 1, autoClose: true });
       return {
         stream,
-        contentLength,
+        contentLength: totalLength,
         totalLength,
-        contentRange: `bytes ${start}-${end}/${totalLength}`,
         etag,
       };
+    } catch (err) {
+      await handle.close().catch(() => {});
+      throw err;
     }
-
-    return {
-      stream: createReadStream(filePath),
-      contentLength: totalLength,
-      totalLength,
-      etag,
-    };
   }
 
   async exists(key: string): Promise<boolean> {
     try {
-      const fullPath = this.resolvePath(key);
-      const s = await stat(fullPath);
-      if (s.isFile()) return true;
+      const { handle } = await this.openSafeReadHandleForKey(key);
+      await handle.close().catch(() => {});
+      return true;
     } catch (err: any) {
-      if (err.code !== "ENOENT") throw err;
+      if (err?.code === "ENOENT") return false;
+      throw err;
     }
-    // Check fallback
-    return this.resolveFallbackPaths(key).length > 0;
   }
 
   async delete(key: string): Promise<void> {
-    try {
-      const fullPath = this.resolvePath(key);
-      await unlink(fullPath);
-    } catch (err: any) {
-      if (err.code !== "ENOENT") throw err;
-    }
+    const safeKey = sanitizeStorageKey(key);
+    const baseDir = this.getBaseDir();
+    const inspected = await this.inspectContainedFile(baseDir, safeKey);
+    if (inspected.status === "missing") return;
+    await unlink(inspected.realTargetPath).catch((err: any) => {
+      if (err?.code !== "ENOENT") throw err;
+    });
   }
 
   getPhysicalPath(key: string): string {
@@ -328,30 +521,22 @@ export class LocalStorageProvider implements StorageProvider {
       mp3: "audio/mpeg",
       wav: "audio/wav",
     };
-    const mimeType = mimeMap[ext] || undefined;
 
-    let filePath = this.resolvePath(key);
     try {
-      const s = await stat(filePath);
-      return {
-        sizeBytes: s.size,
-        updatedAt: s.mtime,
-        mimeType,
-      };
-    } catch (err: any) {
-      if (err.code === "ENOENT") {
-        const fallbacks = this.resolveFallbackPaths(key);
-        if (fallbacks.length > 0) {
-          const s = await stat(fallbacks[0]);
-          const fallbackExt = fallbacks[0].split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "";
-          return {
-            sizeBytes: s.size,
-            updatedAt: s.mtime,
-            mimeType: mimeMap[fallbackExt] || mimeType,
-          };
-        }
-        return null;
+      const { handle, fdStat, resolvedKeyForMime } = await this.openSafeReadHandleForKey(key);
+      try {
+        const resolvedExt =
+          resolvedKeyForMime.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || ext;
+        return {
+          sizeBytes: fdStat.size,
+          updatedAt: fdStat.mtime,
+          mimeType: mimeMap[resolvedExt] || mimeMap[ext] || undefined,
+        };
+      } finally {
+        await handle.close().catch(() => {});
       }
+    } catch (err: any) {
+      if (err?.code === "ENOENT") return null;
       throw err;
     }
   }

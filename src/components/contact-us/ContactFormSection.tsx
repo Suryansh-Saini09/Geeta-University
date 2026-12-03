@@ -1,22 +1,153 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, User, Mail, Phone, BookOpen, MessageSquare } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  User,
+  Mail,
+  Phone,
+  BookOpen,
+  MessageSquare,
+} from "lucide-react";
+
+export interface ContactFormState {
+  fullName: string;
+  email: string;
+  phone: string;
+  program: string;
+  message: string;
+}
+
+export interface ContactSubmissionResponse {
+  success: boolean;
+  leadId?: string;
+  message?: string;
+}
+
+const INITIAL_FORM_STATE: ContactFormState = {
+  fullName: "",
+  email: "",
+  phone: "",
+  program: "",
+  message: "",
+};
+
+/**
+ * Validates and submits contact form data to `/api/enquiry` (`type: "CONTACT_US"`).
+ * Exported for isolated unit testing with mocked fetch implementations.
+ */
+export async function submitContactEnquiry(
+  formData: ContactFormState,
+  fetchFn: typeof fetch = fetch,
+  pageUrl?: string
+): Promise<ContactSubmissionResponse> {
+  const trimmedName = formData.fullName.trim();
+  const normalizedPhone = formData.phone.replace(/[\s()-]/g, "").trim();
+  const trimmedEmail = formData.email.trim();
+  const trimmedProgram = formData.program.trim();
+  const trimmedMessage = formData.message.trim();
+
+  if (trimmedName.length < 2) {
+    return {
+      success: false,
+      message: "Please enter your full name (at least 2 characters).",
+    };
+  }
+
+  if (!/^\d{10,15}$/.test(normalizedPhone)) {
+    return {
+      success: false,
+      message: "Please enter a valid 10 to 15 digit phone number.",
+    };
+  }
+
+  if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    return {
+      success: false,
+      message: "Please enter a valid email address.",
+    };
+  }
+
+  try {
+    const response = await fetchFn("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "CONTACT_US",
+        name: trimmedName,
+        mobile: normalizedPhone,
+        email: trimmedEmail || undefined,
+        course: trimmedProgram || undefined,
+        message: trimmedMessage || undefined,
+        page_url:
+          pageUrl ??
+          (typeof window !== "undefined" ? window.location.href : undefined),
+      }),
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.success) {
+      return {
+        success: false,
+        message:
+          (typeof data?.message === "string" && data.message.trim()) ||
+          "We could not submit your enquiry right now. Please try again.",
+      };
+    }
+
+    return {
+      success: true,
+      leadId: typeof data.leadId === "string" ? data.leadId : undefined,
+      message:
+        typeof data.message === "string" && data.message.trim()
+          ? data.message
+          : "Your enquiry has been received.",
+    };
+  } catch {
+    return {
+      success: false,
+      message:
+        "Network error while sending your enquiry. Please check your connection and try again.",
+    };
+  }
+}
 
 export default function ContactFormSection() {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    program: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState<ContactFormState>(INITIAL_FORM_STATE);
+  const [submittedData, setSubmittedData] = useState<{
+    name: string;
+    phone: string;
+  } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.phone) return;
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setErrorMsg(null);
+    setIsSubmitting(true);
+
+    try {
+      const result = await submitContactEnquiry(formData);
+      if (result.success) {
+        setSubmittedData({
+          name: formData.fullName.trim(),
+          phone: formData.phone.trim(),
+        });
+        setFormData(INITIAL_FORM_STATE);
+      } else {
+        setErrorMsg(
+          result.message ||
+            "We could not submit your enquiry right now. Please try again."
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -61,8 +192,8 @@ export default function ContactFormSection() {
           {/* Right Form Card */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl">
-              {submitted ? (
-                <div className="py-12 text-center space-y-4">
+              {submittedData ? (
+                <div role="status" aria-live="polite" className="py-12 text-center space-y-4">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                     <CheckCircle2 className="h-10 w-10" />
                   </div>
@@ -70,54 +201,76 @@ export default function ContactFormSection() {
                     Enquiry Submitted Successfully!
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto font-sans">
-                    Thank you, <strong className="text-[#0A1F44]">{formData.fullName}</strong>. Our admission counselor will contact you shortly on <strong className="text-[#E8871A]">{formData.phone}</strong>.
+                    Thank you, <strong className="text-[#0A1F44]">{submittedData.name}</strong>. Our admission counselor will contact you shortly on <strong className="text-[#E8871A]">{submittedData.phone}</strong>.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ fullName: "", email: "", phone: "", program: "", message: "" });
+                      setSubmittedData(null);
+                      setErrorMsg(null);
                     }}
                     style={{ color: "#ffffff" }}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0A1F44] px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#E8871A] transition-colors"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0A1F44] px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#E8871A] transition-colors cursor-pointer"
                   >
                     <span style={{ color: "#ffffff" }}>Submit Another Enquiry</span>
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <h3 className="font-serif text-xl font-bold text-[#0A1F44] mb-2">
                     Enquire Now for 2026-27 Session
                   </h3>
 
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm text-rose-800"
+                    >
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Full Name */}
                     <div>
-                      <label className="block text-xs font-bold text-[#0A1F44] mb-1">Full Name *</label>
+                      <label htmlFor="contact-full-name" className="block text-xs font-bold text-[#0A1F44] mb-1">
+                        Full Name *
+                      </label>
                       <div className="relative">
                         <User className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                         <input
+                          id="contact-full-name"
                           type="text"
                           required
+                          maxLength={120}
+                          disabled={isSubmitting}
                           placeholder="Your Name"
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20 disabled:opacity-60"
                         />
                       </div>
                     </div>
 
                     {/* Phone Number */}
                     <div>
-                      <label className="block text-xs font-bold text-[#0A1F44] mb-1">Phone Number *</label>
+                      <label htmlFor="contact-phone" className="block text-xs font-bold text-[#0A1F44] mb-1">
+                        Phone Number *
+                      </label>
                       <div className="relative">
                         <Phone className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                         <input
+                          id="contact-phone"
                           type="tel"
                           required
+                          maxLength={18}
+                          disabled={isSubmitting}
                           placeholder="10 Digit Mobile Number"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20 disabled:opacity-60"
                         />
                       </div>
                     </div>
@@ -126,28 +279,37 @@ export default function ContactFormSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-bold text-[#0A1F44] mb-1">Email Address</label>
+                      <label htmlFor="contact-email" className="block text-xs font-bold text-[#0A1F44] mb-1">
+                        Email Address
+                      </label>
                       <div className="relative">
                         <Mail className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                         <input
+                          id="contact-email"
                           type="email"
+                          maxLength={254}
+                          disabled={isSubmitting}
                           placeholder="name@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20 disabled:opacity-60"
                         />
                       </div>
                     </div>
 
                     {/* Program Interest */}
                     <div>
-                      <label className="block text-xs font-bold text-[#0A1F44] mb-1">Program Preference</label>
+                      <label htmlFor="contact-program" className="block text-xs font-bold text-[#0A1F44] mb-1">
+                        Program Preference
+                      </label>
                       <div className="relative">
                         <BookOpen className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                         <select
+                          id="contact-program"
+                          disabled={isSubmitting}
                           value={formData.program}
                           onChange={(e) => setFormData({ ...formData, program: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20 disabled:opacity-60"
                         >
                           <option value="">Select Interested Discipline</option>
                           <option value="Computer Science Engineering (B.Tech)">Computer Science & Engineering (B.Tech)</option>
@@ -166,15 +328,20 @@ export default function ContactFormSection() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-bold text-[#0A1F44] mb-1">Message / Question</label>
+                    <label htmlFor="contact-message" className="block text-xs font-bold text-[#0A1F44] mb-1">
+                      Message / Question
+                    </label>
                     <div className="relative">
                       <MessageSquare className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                       <textarea
+                        id="contact-message"
                         rows={3}
+                        maxLength={2000}
+                        disabled={isSubmitting}
                         placeholder="Type your query regarding eligibility, fee, hostels, or scholarships..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-[#0A1F44] outline-none transition-all focus:border-[#E8871A] focus:bg-white focus:ring-2 focus:ring-[#E8871A]/20 disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -182,11 +349,21 @@ export default function ContactFormSection() {
                   {/* Submit Button */}
                   <button
                     type="submit"
+                    disabled={isSubmitting}
                     style={{ color: "#ffffff" }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8871A] py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#F5A623] hover:shadow-amber-500/25 active:scale-[0.99]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8871A] py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#F5A623] hover:shadow-amber-500/25 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span style={{ color: "#ffffff" }}>Submit Enquiry</span>
-                    <Send className="h-4 w-4 text-white" style={{ color: "#ffffff" }} />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin text-white" style={{ color: "#ffffff" }} />
+                        <span style={{ color: "#ffffff" }}>Submitting Enquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span style={{ color: "#ffffff" }}>Submit Enquiry</span>
+                        <Send className="h-4 w-4 text-white" style={{ color: "#ffffff" }} />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

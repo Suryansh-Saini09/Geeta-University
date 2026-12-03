@@ -5,12 +5,13 @@ if (typeof window !== "undefined") {
 import { type NextRequest } from "next/server";
 import { Readable } from "node:stream";
 import { MediaStorageService } from "./storage";
-import { sanitizeStorageKey } from "./provider";
+import { sanitizeStorageKey, type StorageProvider, UnsafeMediaPathError } from "./provider";
 
 export interface MediaServeOptions {
   fileName?: string;
   mimeType?: string;
   sizeBytes?: number;
+  provider?: StorageProvider;
 }
 
 export const SAFE_INLINE_MIME_MAP: Record<string, string> = {
@@ -112,8 +113,26 @@ function parseRange(
   return { start, end };
 }
 
+function isEtagMatch(ifNoneMatchHeader: string, currentEtag: string): boolean {
+  const normalizedCurrent = currentEtag.replace(/^W\//, "");
+  return ifNoneMatchHeader
+    .split(",")
+    .map((part) => part.trim())
+    .some((tag) => {
+      if (!tag) return false;
+      if (tag === "*") return true;
+      return tag === currentEtag || tag.replace(/^W\//, "") === normalizedCurrent;
+    });
+}
+
+function isNotModifiedSince(ifModifiedSinceHeader: string, updatedAt: Date): boolean {
+  const parsedMs = Date.parse(ifModifiedSinceHeader);
+  if (Number.isNaN(parsedMs)) return false;
+  return Math.floor(updatedAt.getTime() / 1000) <= Math.floor(parsedMs / 1000);
+}
+
 /**
- * Serves binary media with full HTTP Range, caching, ETag, and Content-Disposition support.
+ * Serves binary media with full HTTP Range, caching, ETag, Last-Modified, and Content-Disposition support.
  * For normal browser requests, sends Content-Disposition: inline to allow inline rendering
  * of images and PDFs. Sends attachment only when ?download=1 is explicitly requested.
  */
@@ -128,16 +147,23 @@ export async function serveMediaObject(
   } catch {
     return new Response("Invalid storage key", {
       status: 400,
-      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   }
 
   const isHead = request.method === "HEAD";
   const url = new URL(request.url);
   const isDownload = url.searchParams.get("download") === "1";
+  const activeProvider = options?.provider;
 
   try {
-    const meta = await MediaStorageService.getMetadata(safeKey);
+    const meta = activeProvider
+      ? await activeProvider.getMetadata(safeKey)
+      : await MediaStorageService.getMetadata(safeKey);
     if (!meta) {
       return new Response("Not Found", {
         status: 404,
@@ -156,18 +182,30 @@ export async function serveMediaObject(
       options?.mimeType || meta.mimeType
     );
 
-    // ETag validation
-    const etag = `W/"${totalLength}-${meta.updatedAt ? meta.updatedAt.getTime() : "0"}"`;
+    const updatedAt =
+      meta.updatedAt && !Number.isNaN(meta.updatedAt.getTime()) ? meta.updatedAt : null;
+    const lastModifiedHeader = updatedAt ? updatedAt.toUTCString() : null;
+
+    // ETag + Last-Modified conditional validation (If-None-Match takes precedence over If-Modified-Since)
+    const etag = `W/"${totalLength}-${updatedAt ? updatedAt.getTime() : "0"}"`;
+    const cacheHeaders: Record<string, string> = {
+      ETag: etag,
+      ...(lastModifiedHeader ? { "Last-Modified": lastModifiedHeader } : {}),
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+      "Accept-Ranges": "bytes",
+      "X-Content-Type-Options": "nosniff",
+    };
+
     const ifNoneMatch = request.headers.get("if-none-match");
-    if (ifNoneMatch && (ifNoneMatch === etag || ifNoneMatch === "*")) {
-      return new Response(null, {
-        status: 304,
-        headers: {
-          ETag: etag,
-          "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-          "Accept-Ranges": "bytes",
-        },
-      });
+    if (ifNoneMatch) {
+      if (isEtagMatch(ifNoneMatch, etag)) {
+        return new Response(null, { status: 304, headers: cacheHeaders });
+      }
+    } else {
+      const ifModifiedSince = request.headers.get("if-modified-since");
+      if (ifModifiedSince && updatedAt && isNotModifiedSince(ifModifiedSince, updatedAt)) {
+        return new Response(null, { status: 304, headers: cacheHeaders });
+      }
     }
 
     // Check for HTTP Range header (crucial for PDF viewers & video playback)
@@ -181,6 +219,8 @@ export async function serveMediaObject(
         headers: {
           "Content-Range": `bytes */${totalLength}`,
           "Accept-Ranges": "bytes",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
         },
       });
     }
@@ -196,11 +236,8 @@ export async function serveMediaObject(
 
     const headers: Record<string, string> = {
       "Content-Type": mimeType,
-      "Accept-Ranges": "bytes",
-      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-      "X-Content-Type-Options": "nosniff",
+      ...cacheHeaders,
       "Content-Disposition": `${dispositionType}; filename="${cleanAsciiFileName}"; filename*=UTF-8''${encodedUtf8FileName}`,
-      ETag: etag,
     };
 
     // Defense-in-depth: If SVG is served (as attachment), strictly disallow any script execution via CSP
@@ -209,16 +246,21 @@ export async function serveMediaObject(
     }
 
     if (parsedRange) {
-      const { stream, contentLength, contentRange } = await MediaStorageService.readStream(
-        safeKey,
-        parsedRange
-      );
+      if (isHead) {
+        const rangeLen = Math.max(0, parsedRange.end - parsedRange.start + 1);
+        headers["Content-Length"] = String(rangeLen);
+        headers["Content-Range"] = `bytes ${parsedRange.start}-${parsedRange.end}/${totalLength}`;
+        return new Response(null, { status: 206, headers });
+      }
+      const { stream, contentLength, contentRange } = activeProvider
+        ? await activeProvider.readStream(safeKey, parsedRange)
+        : await MediaStorageService.readStream(safeKey, parsedRange);
       headers["Content-Length"] = String(contentLength);
       headers["Content-Range"] = contentRange || `bytes ${parsedRange.start}-${parsedRange.end}/${totalLength}`;
 
       const webStream = stream instanceof Readable ? Readable.toWeb(stream) : stream;
 
-      return new Response(isHead ? null : (webStream as any), {
+      return new Response(webStream as any, {
         status: 206,
         headers,
       });
@@ -231,7 +273,9 @@ export async function serveMediaObject(
       return new Response(null, { status: 200, headers });
     }
 
-    const { stream } = await MediaStorageService.readStream(safeKey);
+    const { stream } = activeProvider
+      ? await activeProvider.readStream(safeKey)
+      : await MediaStorageService.readStream(safeKey);
     const webStream = stream instanceof Readable ? Readable.toWeb(stream) : stream;
 
     return new Response(webStream as any, {
@@ -239,6 +283,17 @@ export async function serveMediaObject(
       headers,
     });
   } catch (err: any) {
+    if (err instanceof UnsafeMediaPathError || err?.code === "ELOOP") {
+      return new Response("Forbidden", {
+        status: 403,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
     if (err.code === "ENOENT" || err.name === "NotFound" || err.name === "NoSuchKey") {
       return new Response("Not Found", {
         status: 404,
@@ -252,7 +307,11 @@ export async function serveMediaObject(
 
     return new Response("Internal Media Server Error", {
       status: 500,
-      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   }
 }

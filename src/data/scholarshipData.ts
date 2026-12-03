@@ -56,8 +56,7 @@ export const defaultScholarshipHero: ScholarshipHero = {
   title: "Scholarships at Geeta University (GU)",
   subtitle:
     "Empowering meritorious and deserving students with comprehensive financial assistance from Diploma to Ph.D.",
-  bannerImage:
-    "https://mediumspringgreen-buffalo-633359.hostingersite.com/uploads/cms/media/library/scholarship-gu.webp",
+  bannerImage: "/uploads/cms/media/library/scholarship-gu.webp",
   bannerImageAlt: "Scholarships at Geeta University",
 };
 

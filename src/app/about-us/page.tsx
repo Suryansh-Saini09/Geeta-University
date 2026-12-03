@@ -16,10 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? seo.keywords
     : undefined;
 
-  const canonical =
-    locale === "en"
-      ? "https://geetauniversity.edu.in/about-us"
-      : `https://geetauniversity.edu.in/${locale}/about-us`;
+  const canonical = "https://geetauniversity.edu.in/about-us";
 
   return {
     title: seo.title || seo.metaTitle || "About Us | Geeta University",
@@ -30,12 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords,
     alternates: {
       canonical,
-      languages: {
-        en: "https://geetauniversity.edu.in/about-us",
-        hi: "https://geetauniversity.edu.in/hi/about-us",
-        fr: "https://geetauniversity.edu.in/fr/about-us",
-        "x-default": "https://geetauniversity.edu.in/about-us",
-      },
     },
     openGraph: {
       title: seo.ogTitle || seo.title || "About Us | Geeta University",

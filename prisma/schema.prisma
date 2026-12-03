@@ -53,12 +53,14 @@ model AdminUser {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  sessions       AdminSession[]
-  auditLogs      AuditLog[]        @relation("AuditActor")
-  createdPages   Page[]            @relation("PageCreatedBy")
-  updatedPages   Page[]            @relation("PageUpdatedBy")
-  createdMedia   MediaAsset[]      @relation("MediaCreatedBy")
-  updatedContent ContentRevision[] @relation("RevisionCreatedBy")
+  sessions           AdminSession[]
+  auditLogs          AuditLog[]         @relation("AuditActor")
+  createdPages       Page[]             @relation("PageCreatedBy")
+  updatedPages       Page[]             @relation("PageUpdatedBy")
+  createdMedia       MediaAsset[]       @relation("MediaCreatedBy")
+  updatedContent     ContentRevision[]  @relation("RevisionCreatedBy")
+  blogAuthorProfiles BlogAuthor[]       @relation("BlogAuthorAdminUser")
+  blogPostRevisions  BlogPostRevision[] @relation("BlogRevisionAdminUser")
 }
 
 model AdminSession {
@@ -140,6 +142,7 @@ model MediaAsset {
   heroBanners       HeroBanner[]
   galleryImages     GalleryImage[]
   downloads         Download[]
+  blogMediaAssets   BlogMedia[]     @relation("BlogMediaToMediaAsset")
 
   @@index([mimeType])
   @@index([createdAt])
@@ -816,5 +819,403 @@ model ScholarshipPredictorSetting {
   translations             Json?
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
+}
+
+// ============================================================================
+// BLOG & WORDPRESS MIGRATION MODELS
+// ============================================================================
+
+enum BlogPostStatus {
+  DRAFT
+  PENDING_REVIEW
+  SCHEDULED
+  PUBLISHED
+  PRIVATE
+  ARCHIVED
+  TRASHED
+}
+
+enum BlogCommentStatus {
+  APPROVED
+  PENDING
+  SPAM
+  TRASHED
+}
+
+enum BlogMediaCopyStatus {
+  PENDING
+  COPIED
+  VERIFIED
+  MISSING_SOURCE
+  FAILED
+}
+
+enum BlogMigrationStatus {
+  RUNNING
+  DRY_RUN_COMPLETED
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+model BlogAuthor {
+  id             String   @id @default(cuid())
+  wpUserId       Int?     @unique
+  wpUserLogin    String?  @db.VarChar(191)
+  wpUserNicename String?  @db.VarChar(191)
+  slug           String   @unique @db.VarChar(191)
+  displayName    String   @db.VarChar(255)
+  firstName      String?  @db.VarChar(191)
+  lastName       String?  @db.VarChar(191)
+  email          String?  @db.VarChar(255)
+  bio            String?  @db.Text
+  avatarUrl      String?  @db.VarChar(512)
+  websiteUrl     String?  @db.VarChar(512)
+  socialLinks    Json?
+  wpRoleRaw      String?  @db.VarChar(128)
+  adminUserId    String?
+  isLegacyOnly   Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  adminUser AdminUser?         @relation("BlogAuthorAdminUser", fields: [adminUserId], references: [id], onDelete: SetNull)
+  posts     BlogPost[]
+  revisions BlogPostRevision[]
+
+  @@index([adminUserId])
+  @@index([displayName])
+}
+
+model BlogMedia {
+  id                   String              @id @default(cuid())
+  wpAttachmentId       Int?                @unique
+  wpParentPostId       Int?
+  wpGuid               String?             @db.VarChar(512)
+  fileName             String              @db.VarChar(255)
+  originalRelativePath String?             @db.VarChar(512)
+  originalUrl          String?             @db.VarChar(512)
+  storageKey           String?             @db.VarChar(512)
+  publicPath           String?             @db.VarChar(512)
+  mimeType             String              @db.VarChar(128)
+  sizeBytes            Int?
+  width                Int?
+  height               Int?
+  sha256               String?             @db.VarChar(64)
+  altText              String?             @db.Text
+  caption              String?             @db.Text
+  description          String?             @db.Text
+  wpAttachmentMetaRaw  String?             @db.LongText
+  derivatives          Json?
+  copyStatus           BlogMediaCopyStatus @default(PENDING)
+  mediaAssetId         String?
+  uploadedAt           DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  mediaAsset      MediaAsset?    @relation("BlogMediaToMediaAsset", fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  featuredInPosts BlogPost[]     @relation("BlogPostFeaturedMedia")
+  settingsAsHero  BlogSettings[] @relation("BlogSettingsHeroMedia")
+
+  @@index([wpParentPostId])
+  @@index([mimeType])
+  @@index([copyStatus])
+  @@index([sha256])
+  @@index([mediaAssetId])
+  @@index([originalRelativePath])
+  @@index([storageKey], map: "BlogMedia_storageKey_idx")
+}
+
+model BlogPost {
+  id                 String         @id @default(cuid())
+  wpPostId           Int?           @unique
+  wpParentId         Int?
+  wpGuid             String?        @db.VarChar(512)
+  wpOriginalSlug     String?        @db.VarChar(255)
+  slug               String         @db.VarChar(255)
+  postType           String         @default("post") @db.VarChar(64)
+  title              String         @db.VarChar(512)
+  excerpt            String?        @db.Text
+  contentHtml        String         @db.LongText
+  contentFormat      String         @default("wordpress-html") @db.VarChar(32)
+  hasShortcodes      Boolean        @default(false)
+  detectedShortcodes Json?
+  detectedBlocks     Json?
+  wpStatusRaw        String?        @db.VarChar(64)
+  status             BlogPostStatus @default(DRAFT)
+  authorId           String?
+  featuredMediaId    String?
+  publishedAt        DateTime?
+  wpModifiedAt       DateTime?
+  scheduledFor       DateTime?
+  commentStatus      String?        @db.VarChar(32)
+  pingStatus         String?        @db.VarChar(32)
+  menuOrder          Int            @default(0)
+  seoTitle           String?        @db.VarChar(512)
+  seoDescription     String?        @db.Text
+  canonicalUrl       String?        @db.VarChar(512)
+  noIndex            Boolean        @default(false)
+  noFollow           Boolean        @default(false)
+  ogTitle            String?        @db.VarChar(512)
+  ogDescription      String?        @db.Text
+  ogImageUrl         String?        @db.VarChar(512)
+  ogType             String?        @db.VarChar(64)
+  twitterTitle       String?        @db.VarChar(512)
+  twitterDescription String?        @db.Text
+  twitterImageUrl    String?        @db.VarChar(512)
+  twitterCard        String?        @db.VarChar(64)
+  structuredData     Json?
+  seoPluginSource    String?        @db.VarChar(64)
+  legacySource       String         @default("wordpress-blog-a") @db.VarChar(64)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  author          BlogAuthor?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  featuredMedia   BlogMedia?         @relation("BlogPostFeaturedMedia", fields: [featuredMediaId], references: [id], onDelete: SetNull)
+  taxonomies      BlogPostTaxonomy[]
+  meta            BlogPostMeta[]
+  revisions       BlogPostRevision[]
+  comments        BlogComment[]
+  featuredInSetup BlogSettings[]     @relation("BlogSettingsFeaturedPost")
+
+  @@unique([postType, slug])
+  @@index([slug])
+  @@index([status, publishedAt])
+  @@index([postType, status, publishedAt])
+  @@index([authorId])
+  @@index([featuredMediaId])
+  @@index([wpParentId])
+}
+
+model BlogTaxonomy {
+  id           String   @id @default(cuid())
+  key          String   @unique @db.VarChar(64)
+  label        String   @db.VarChar(191)
+  description  String?  @db.Text
+  hierarchical Boolean  @default(false)
+  isPublic     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  termTaxonomies BlogTermTaxonomy[]
+}
+
+model BlogTerm {
+  id        String   @id @default(cuid())
+  wpTermId  Int?     @unique
+  name      String   @db.VarChar(255)
+  slug      String   @db.VarChar(255)
+  termGroup Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  termTaxonomies BlogTermTaxonomy[]
+  meta           BlogTermMeta[]
+
+  @@index([slug])
+  @@index([name])
+}
+
+model BlogTermMeta {
+  id              String   @id @default(cuid())
+  termId          String
+  wpMetaId        Int?     @unique
+  metaKey         String   @db.VarChar(255)
+  metaValue       String?  @db.LongText
+  isSerializedPhp Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  term BlogTerm @relation(fields: [termId], references: [id], onDelete: Restrict)
+
+  @@index([termId, metaKey])
+  @@index([metaKey])
+}
+
+model BlogTermTaxonomy {
+  id               String   @id @default(cuid())
+  wpTermTaxonomyId Int?     @unique
+  taxonomyId       String
+  termId           String
+  taxonomyType     String   @db.VarChar(64)
+  description      String?  @db.Text
+  parentId         String?
+  wpParentTermId   Int?
+  count            Int      @default(0)
+  seoTitle         String?  @db.VarChar(512)
+  seoDescription   String?  @db.Text
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  taxonomy        BlogTaxonomy       @relation(fields: [taxonomyId], references: [id], onDelete: Restrict)
+  term            BlogTerm           @relation(fields: [termId], references: [id], onDelete: Restrict)
+  parent          BlogTermTaxonomy?  @relation("BlogTermTaxonomyHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children        BlogTermTaxonomy[] @relation("BlogTermTaxonomyHierarchy")
+  posts           BlogPostTaxonomy[]
+  featuredInSetup BlogSettings[]     @relation("BlogSettingsFeaturedCategory")
+
+  @@unique([taxonomyType, termId])
+  @@index([taxonomyId])
+  @@index([termId])
+  @@index([taxonomyType])
+  @@index([parentId])
+}
+
+model BlogPostTaxonomy {
+  postId         String
+  termTaxonomyId String
+  termOrder      Int      @default(0)
+  isPrimary      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  post         BlogPost         @relation(fields: [postId], references: [id], onDelete: Restrict)
+  termTaxonomy BlogTermTaxonomy @relation(fields: [termTaxonomyId], references: [id], onDelete: Restrict)
+
+  @@id([postId, termTaxonomyId])
+  @@index([termTaxonomyId])
+}
+
+model BlogPostMeta {
+  id              String   @id @default(cuid())
+  postId          String
+  wpMetaId        Int?     @unique
+  wpPostId        Int?
+  metaKey         String   @db.VarChar(255)
+  metaValue       String?  @db.LongText
+  isSerializedPhp Boolean  @default(false)
+  isMapped        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Restrict)
+
+  @@index([postId, metaKey])
+  @@index([metaKey])
+}
+
+model BlogPostRevision {
+  id               String    @id @default(cuid())
+  postId           String
+  wpRevisionId     Int?      @unique
+  wpParentPostId   Int?
+  wpPostType       String?   @db.VarChar(64)
+  wpStatusRaw      String?   @db.VarChar(64)
+  revisionNumber   Int       @default(1)
+  isAutosave       Boolean   @default(false)
+  title            String    @db.VarChar(512)
+  slug             String?   @db.VarChar(255)
+  excerpt          String?   @db.Text
+  contentHtml      String    @db.LongText
+  snapshot         Json?
+  note             String?   @db.VarChar(512)
+  authorId         String?
+  createdByAdminId String?
+  wpCreatedAt      DateTime?
+  wpModifiedAt     DateTime?
+  createdAt        DateTime  @default(now())
+
+  post           BlogPost    @relation(fields: [postId], references: [id], onDelete: Restrict)
+  author         BlogAuthor? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdByAdmin AdminUser?  @relation("BlogRevisionAdminUser", fields: [createdByAdminId], references: [id], onDelete: SetNull)
+
+  @@index([postId, createdAt])
+  @@index([wpParentPostId])
+  @@index([authorId])
+  @@index([createdByAdminId])
+}
+
+model BlogComment {
+  id            String            @id @default(cuid())
+  postId        String
+  wpCommentId   Int?              @unique
+  wpPostId      Int?
+  parentId      String?
+  wpParentId    Int?
+  authorName    String            @db.VarChar(255)
+  authorEmail   String?           @db.VarChar(255)
+  authorUrl     String?           @db.VarChar(512)
+  authorIp      String?           @db.VarChar(64)
+  userAgent     String?           @db.VarChar(512)
+  wpUserId      Int?
+  content       String            @db.Text
+  status        BlogCommentStatus @default(PENDING)
+  wpApprovedRaw String?           @db.VarChar(32)
+  commentType   String            @default("comment") @db.VarChar(32)
+  commentedAt   DateTime
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  post     BlogPost          @relation(fields: [postId], references: [id], onDelete: Restrict)
+  parent   BlogComment?      @relation("BlogCommentThread", fields: [parentId], references: [id], onDelete: SetNull)
+  children BlogComment[]     @relation("BlogCommentThread")
+  meta     BlogCommentMeta[]
+
+  @@index([postId, status, commentedAt])
+  @@index([parentId])
+  @@index([wpPostId])
+}
+
+model BlogCommentMeta {
+  id              String   @id @default(cuid())
+  commentId       String
+  wpMetaId        Int?     @unique
+  wpCommentId     Int?
+  metaKey         String   @db.VarChar(255)
+  metaValue       String?  @db.LongText
+  isSerializedPhp Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  comment BlogComment @relation(fields: [commentId], references: [id], onDelete: Restrict)
+
+  @@index([commentId, metaKey])
+  @@index([metaKey])
+}
+
+model BlogSettings {
+  id                 String   @id @default("default")
+  blogTitle          String   @default("Geeta University Blog") @db.VarChar(255)
+  blogDescription    String?  @db.Text
+  heroMediaId        String?
+  featuredPostId     String?
+  featuredCategoryId String?
+  postsPerPage       Int      @default(12)
+  seoTitle           String?  @db.VarChar(512)
+  seoDescription     String?  @db.Text
+  ogImageUrl         String?  @db.VarChar(512)
+  legacySiteUrl      String?  @db.VarChar(512)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  heroMedia        BlogMedia?        @relation("BlogSettingsHeroMedia", fields: [heroMediaId], references: [id], onDelete: SetNull)
+  featuredPost     BlogPost?         @relation("BlogSettingsFeaturedPost", fields: [featuredPostId], references: [id], onDelete: SetNull)
+  featuredCategory BlogTermTaxonomy? @relation("BlogSettingsFeaturedCategory", fields: [featuredCategoryId], references: [id], onDelete: SetNull)
+
+  @@index([heroMediaId])
+  @@index([featuredPostId])
+  @@index([featuredCategoryId])
+}
+
+model BlogMigrationRun {
+  id               String              @id @default(cuid())
+  mode             String              @db.VarChar(32)
+  status           BlogMigrationStatus @default(RUNNING)
+  sourceIdentifier String              @db.VarChar(128)
+  wpTablePrefix    String?             @db.VarChar(64)
+  recordsExamined  Int                 @default(0)
+  recordsImported  Int                 @default(0)
+  recordsUpdated   Int                 @default(0)
+  recordsSkipped   Int                 @default(0)
+  recordsFailed    Int                 @default(0)
+  summary          Json?
+  warnings         Json?
+  errors           Json?
+  checkpoint       Json?
+  startedAt        DateTime            @default(now())
+  completedAt      DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@index([mode, status])
+  @@index([startedAt])
 }
 

@@ -38,9 +38,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const canonical = locale === "en"
-    ? `https://geetauniversity.edu.in/programs/${slug}/${courseSlug}`
-    : `https://geetauniversity.edu.in/${locale}/programs/${slug}/${courseSlug}`;
+  const canonical = `https://geetauniversity.edu.in/programs/${slug}/${courseSlug}`;
 
   return {
     title: course.seo.title,
@@ -48,12 +46,6 @@ export async function generateMetadata({
     keywords: course.seo.keywords,
     alternates: {
       canonical,
-      languages: {
-        "en": `https://geetauniversity.edu.in/programs/${slug}/${courseSlug}`,
-        "hi": `https://geetauniversity.edu.in/hi/programs/${slug}/${courseSlug}`,
-        "fr": `https://geetauniversity.edu.in/fr/programs/${slug}/${courseSlug}`,
-        "x-default": `https://geetauniversity.edu.in/programs/${slug}/${courseSlug}`,
-      },
     },
     openGraph: {
       title: course.seo.title,
