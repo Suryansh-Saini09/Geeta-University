@@ -84,10 +84,25 @@ export const navigationGroups: NavGroup[] = [
     icon: FolderKanban,
     children: [
       { label: "Media", href: "/admin/media" },
+      { label: "Blogs", href: "/admin/blogs", permission: "manageContent" },
       { label: "News", href: "/admin/news" },
       { label: "Events", href: "/admin/events" },
       { label: "Notices", href: "/admin/notices" },
       { label: "Gallery", href: "/admin/gallery" },
+    ],
+    subgroups: [
+      {
+        id: "blog-workspace",
+        label: "Blog Management",
+        children: [
+          { label: "Categories", href: "/admin/blogs/categories", permission: "manageContent" },
+          { label: "Tags", href: "/admin/blogs/tags", permission: "manageContent" },
+          { label: "Authors", href: "/admin/blogs/authors", permission: "manageContent" },
+          { label: "Comments", href: "/admin/blogs/comments", permission: "manageContent" },
+          { label: "Blog Media", href: "/admin/blogs/media", permission: "manageContent" },
+          { label: "Blog Settings", href: "/admin/blogs/settings", permission: "manageSettings" },
+        ],
+      },
     ],
   },
   {

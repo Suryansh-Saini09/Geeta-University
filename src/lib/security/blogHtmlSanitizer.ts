@@ -17,6 +17,38 @@ const TRUSTED_LEGACY_BLOG_HOSTS = new Set([
   "blog.geetauniversity.edu.in",
 ]);
 
+const YOUTUBE_EMBED_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com",
+  "youtu.be",
+]);
+
+const YOUTUBE_VIDEO_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
+const SAFE_HEX_COLOR_REGEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+const SAFE_RGB_COLOR_REGEX =
+  /^rgb\(\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*,\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*,\s*(?:25[0-5]|2[0-4]\d|1?\d?\d)\s*\)$/i;
+const SAFE_TEXT_ALIGN_REGEX = /^(?:left|center|right|justify)$/i;
+const SAFE_IMG_WIDTH_STYLE_REGEX = /^(?:[1-9]\d{1,3}px|(?:100|[1-9]?\d)%)$/i;
+const SAFE_MAX_WIDTH_STYLE_REGEX = /^100%$/i;
+
+const ALLOWED_IMAGE_AND_FIGURE_CLASSES = new Set([
+  "gu-align-left",
+  "gu-align-center",
+  "gu-align-right",
+  "gu-align-full",
+  "alignleft",
+  "aligncenter",
+  "alignright",
+  "alignnone",
+  "alignfull",
+  "alignwide",
+  "wp-block-image",
+]);
+
+const ALLOWED_DATA_ALIGN_VALUES = new Set(["left", "center", "right", "full"]);
+
 const EZ_TOC_SHORTCODE_REGEX = /\[ez-toc(?:\s+[^\]]*)?\]/gi;
 const HEADING_TAG_REGEX = /<(h([2-4]))([^>]*)>([\s\S]*?)<\/\1>/gi;
 
@@ -30,15 +62,99 @@ export function stripEzTocShortcodes(rawHtml: string): string {
 }
 
 /**
- * Normalizes and validates image URLs inside imported WordPress blog HTML.
- * Converts trusted geetauniversity.edu.in / blog.geetauniversity.edu.in blog upload
- * URLs to the same-origin `/blog/wp-content/uploads/...` compatibility path, and
- * rejects arbitrary remote domains or unsafe URL schemes.
+ * Validates and normalizes YouTube / YouTube-nocookie embed URLs to canonical HTTPS embed URLs.
+ * Rejects non-YouTube domains, arbitrary paths, unsafe schemes, and malformed IDs.
  */
-export function normalizeTrustedBlogImageUrl(rawSrc: string | null | undefined): string | null {
+export function normalizeSafeYouTubeEmbedUrl(
+  rawSrc: string | null | undefined
+): string | null {
   if (!rawSrc || typeof rawSrc !== "string") return null;
   const trimmed = rawSrc.trim();
-  if (!trimmed || /[\x00-\x1f\x7f\\]/.test(trimmed) || trimmed.startsWith("//")) {
+  if (
+    !trimmed ||
+    /[\x00-\x1f\x7f\\]/.test(trimmed) ||
+    trimmed.startsWith("//")
+  ) {
+    return null;
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return null;
+  }
+  if (parsed.username || parsed.password || parsed.port) {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (!YOUTUBE_EMBED_HOSTS.has(host)) {
+    return null;
+  }
+
+  let videoId: string | null = null;
+  const segments = parsed.pathname.split("/").filter(Boolean);
+
+  if (host === "youtu.be") {
+    if (segments.length === 1 && YOUTUBE_VIDEO_ID_REGEX.test(segments[0])) {
+      videoId = segments[0];
+    }
+  } else if (
+    segments.length === 2 &&
+    (segments[0] === "embed" || segments[0] === "shorts") &&
+    YOUTUBE_VIDEO_ID_REGEX.test(segments[1])
+  ) {
+    videoId = segments[1];
+  } else if (parsed.pathname === "/watch") {
+    const vParam = parsed.searchParams.get("v");
+    if (vParam && YOUTUBE_VIDEO_ID_REGEX.test(vParam)) {
+      videoId = vParam;
+    }
+  }
+
+  if (!videoId) {
+    return null;
+  }
+
+  const embedHost =
+    host === "youtube-nocookie.com" || host === "www.youtube-nocookie.com"
+      ? "www.youtube-nocookie.com"
+      : "www.youtube.com";
+
+  const embedUrl = new URL(`https://${embedHost}/embed/${videoId}`);
+  const startRaw =
+    parsed.searchParams.get("start") ?? parsed.searchParams.get("t");
+  if (startRaw && /^\d{1,5}$/.test(startRaw.trim())) {
+    const seconds = Number.parseInt(startRaw.trim(), 10);
+    if (seconds > 0 && seconds <= 86400) {
+      embedUrl.searchParams.set("start", String(seconds));
+    }
+  }
+
+  return embedUrl.toString();
+}
+
+/**
+ * Normalizes and validates image URLs inside imported WordPress and CMS blog HTML.
+ * Converts trusted geetauniversity.edu.in / blog.geetauniversity.edu.in blog upload
+ * URLs to same-origin `/blog/wp-content/uploads/...` or `/uploads/...` paths, and
+ * rejects arbitrary remote domains or unsafe URL schemes.
+ */
+export function normalizeTrustedBlogImageUrl(
+  rawSrc: string | null | undefined
+): string | null {
+  if (!rawSrc || typeof rawSrc !== "string") return null;
+  const trimmed = rawSrc.trim();
+  if (
+    !trimmed ||
+    /[\x00-\x1f\x7f\\]/.test(trimmed) ||
+    trimmed.startsWith("//")
+  ) {
     return null;
   }
 
@@ -85,11 +201,15 @@ export function normalizeTrustedBlogImageUrl(rawSrc: string | null | undefined):
     if (parsed.pathname.startsWith("/blog/wp-content/uploads/")) {
       return parsed.pathname;
     }
-    if (host === "blog.geetauniversity.edu.in" && parsed.pathname.startsWith("/wp-content/uploads/")) {
+    if (
+      host === "blog.geetauniversity.edu.in" &&
+      parsed.pathname.startsWith("/wp-content/uploads/")
+    ) {
       return `/blog${parsed.pathname}`;
     }
     if (
-      (host === "geetauniversity.edu.in" || host === "www.geetauniversity.edu.in") &&
+      (host === "geetauniversity.edu.in" ||
+        host === "www.geetauniversity.edu.in") &&
       parsed.pathname.startsWith("/uploads/")
     ) {
       return parsed.pathname;
@@ -100,7 +220,32 @@ export function normalizeTrustedBlogImageUrl(rawSrc: string | null | undefined):
   }
 }
 
-function sanitizeImageSrcset(rawSrcset: string | undefined): string | undefined {
+export function isValidSafeBlogColor(
+  color: string | null | undefined
+): boolean {
+  if (!color || typeof color !== "string") return false;
+  const trimmed = color.trim();
+  return (
+    SAFE_HEX_COLOR_REGEX.test(trimmed) || SAFE_RGB_COLOR_REGEX.test(trimmed)
+  );
+}
+
+function filterAllowedClasses(
+  rawClass: string | undefined,
+  allowedSet: Set<string>
+): string | undefined {
+  if (!rawClass || typeof rawClass !== "string") return undefined;
+  const tokens = rawClass
+    .split(/\s+/)
+    .map((t) => t.trim())
+    .filter((t) => allowedSet.has(t));
+  if (tokens.length === 0) return undefined;
+  return Array.from(new Set(tokens)).join(" ");
+}
+
+function sanitizeImageSrcset(
+  rawSrcset: string | undefined
+): string | undefined {
   if (!rawSrcset || typeof rawSrcset !== "string") return undefined;
   const cleanedCandidates: string[] = [];
 
@@ -109,14 +254,21 @@ function sanitizeImageSrcset(rawSrcset: string | undefined): string | undefined 
     if (parts.length === 0) continue;
     const normalizedSrc = normalizeTrustedBlogImageUrl(parts[0]);
     if (!normalizedSrc) continue;
-    const descriptor = parts[1] && /^(\d+w|\d+(?:\.\d+)?x)$/.test(parts[1]) ? ` ${parts[1]}` : "";
+    const descriptor =
+      parts[1] && /^(\d+w|\d+(?:\.\d+)?x)$/.test(parts[1])
+        ? ` ${parts[1]}`
+        : "";
     cleanedCandidates.push(`${normalizedSrc}${descriptor}`);
   }
 
-  return cleanedCandidates.length > 0 ? cleanedCandidates.join(", ") : undefined;
+  return cleanedCandidates.length > 0
+    ? cleanedCandidates.join(", ")
+    : undefined;
 }
 
-function sanitizeNumericDimension(val: string | undefined): string | undefined {
+function sanitizeNumericDimension(
+  val: string | undefined
+): string | undefined {
   if (!val) return undefined;
   const trimmed = val.trim();
   if (!/^\d{1,5}$/.test(trimmed)) return undefined;
@@ -127,7 +279,11 @@ function sanitizeNumericDimension(val: string | undefined): string | undefined {
 function isSafeLinkHref(href: string | undefined): string | null {
   if (!href || typeof href !== "string") return null;
   const trimmed = href.trim();
-  if (!trimmed || /[\x00-\x1f\x7f\\]/.test(trimmed) || trimmed.startsWith("//")) {
+  if (
+    !trimmed ||
+    /[\x00-\x1f\x7f\\]/.test(trimmed) ||
+    trimmed.startsWith("//")
+  ) {
     return null;
   }
   if (trimmed.startsWith("#")) {
@@ -139,7 +295,12 @@ function isSafeLinkHref(href: string | undefined): string | null {
   try {
     const parsed = new URL(trimmed);
     const proto = parsed.protocol.toLowerCase();
-    if (proto === "http:" || proto === "https:" || proto === "mailto:" || proto === "tel:") {
+    if (
+      proto === "http:" ||
+      proto === "https:" ||
+      proto === "mailto:" ||
+      proto === "tel:"
+    ) {
       return trimmed;
     }
     return null;
@@ -170,24 +331,37 @@ const BLOG_NAMED_HTML_ENTITIES: Record<string, string> = {
  */
 export function decodeBlogHtmlEntities(input: string): string {
   if (!input || !input.includes("&")) return input;
-  return input.replace(/&([a-z]+|#\d+|#x[0-9a-f]+);/gi, (match, token: string) => {
-    if (token.startsWith("#x") || token.startsWith("#X")) {
-      const code = Number.parseInt(token.slice(2), 16);
-      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)) {
-        return String.fromCodePoint(code);
+  return input.replace(
+    /&([a-z]+|#\d+|#x[0-9a-f]+);/gi,
+    (match, token: string) => {
+      if (token.startsWith("#x") || token.startsWith("#X")) {
+        const code = Number.parseInt(token.slice(2), 16);
+        if (
+          Number.isFinite(code) &&
+          code > 0 &&
+          code <= 0x10ffff &&
+          !(code >= 0xd800 && code <= 0xdfff)
+        ) {
+          return String.fromCodePoint(code);
+        }
+        return match;
       }
-      return match;
-    }
-    if (token.startsWith("#")) {
-      const code = Number.parseInt(token.slice(1), 10);
-      if (Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)) {
-        return String.fromCodePoint(code);
+      if (token.startsWith("#")) {
+        const code = Number.parseInt(token.slice(1), 10);
+        if (
+          Number.isFinite(code) &&
+          code > 0 &&
+          code <= 0x10ffff &&
+          !(code >= 0xd800 && code <= 0xdfff)
+        ) {
+          return String.fromCodePoint(code);
+        }
+        return match;
       }
-      return match;
+      const mapped = BLOG_NAMED_HTML_ENTITIES[token.toLowerCase()];
+      return mapped !== undefined ? mapped : match;
     }
-    const mapped = BLOG_NAMED_HTML_ENTITIES[token.toLowerCase()];
-    return mapped !== undefined ? mapped : match;
-  });
+  );
 }
 
 function toHeadingSlug(text: string): string {
@@ -205,8 +379,16 @@ function injectUniqueHeadingIds(sanitizedHtml: string): SanitizedBlogHtmlResult 
 
   const htmlWithIds = sanitizedHtml.replace(
     HEADING_TAG_REGEX,
-    (fullMatch, tagName: string, levelStr: string, attrsStr: string, innerHtml: string) => {
-      const plainText = decodeBlogHtmlEntities(innerHtml.replace(/<[^>]+>/g, " "))
+    (
+      fullMatch,
+      tagName: string,
+      levelStr: string,
+      attrsStr: string,
+      innerHtml: string
+    ) => {
+      const plainText = decodeBlogHtmlEntities(
+        innerHtml.replace(/<[^>]+>/g, " ")
+      )
         .replace(/\s+/g, " ")
         .trim();
 
@@ -226,7 +408,10 @@ function injectUniqueHeadingIds(sanitizedHtml: string): SanitizedBlogHtmlResult 
       const level = Number.parseInt(levelStr, 10) as 2 | 3 | 4;
       headings.push({ id: candidateId, text: plainText, level });
 
-      const cleanAttrs = attrsStr.replace(/\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      const cleanAttrs = attrsStr.replace(
+        /\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,
+        ""
+      );
       return `<${tagName}${cleanAttrs} id="${candidateId}">${innerHtml}</${tagName}>`;
     }
   );
@@ -236,6 +421,10 @@ function injectUniqueHeadingIds(sanitizedHtml: string): SanitizedBlogHtmlResult 
     headings,
   };
 }
+
+const ALIGNMENT_STYLE_SPEC = {
+  "text-align": [SAFE_TEXT_ALIGN_REGEX],
+};
 
 const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: [
@@ -280,24 +469,86 @@ const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
     "figure",
     "figcaption",
     "img",
+    "div",
+    "iframe",
   ],
   allowedAttributes: {
+    p: ["style"],
+    h1: ["style"],
+    h2: ["id", "style"],
+    h3: ["id", "style"],
+    h4: ["id", "style"],
+    h5: ["style"],
+    h6: ["style"],
+    blockquote: ["style"],
+    li: ["style"],
+    span: ["style"],
+    mark: ["style", "data-color"],
     a: ["href", "title", "target", "rel"],
-    th: ["colspan", "rowspan", "scope"],
-    td: ["colspan", "rowspan"],
-    img: ["src", "srcset", "alt", "title", "width", "height", "loading", "decoding"],
-    h2: ["id"],
-    h3: ["id"],
-    h4: ["id"],
+    th: ["colspan", "rowspan", "scope", "style"],
+    td: ["colspan", "rowspan", "style"],
+    figure: ["class", "data-align"],
+    img: [
+      "src",
+      "srcset",
+      "alt",
+      "title",
+      "width",
+      "height",
+      "loading",
+      "decoding",
+      "class",
+      "data-align",
+      "style",
+    ],
+    div: ["class", "data-youtube-video"],
+    iframe: [
+      "src",
+      "title",
+      "width",
+      "height",
+      "allow",
+      "allowfullscreen",
+      "referrerpolicy",
+      "loading",
+    ],
+  },
+  allowedStyles: {
+    p: ALIGNMENT_STYLE_SPEC,
+    h1: ALIGNMENT_STYLE_SPEC,
+    h2: ALIGNMENT_STYLE_SPEC,
+    h3: ALIGNMENT_STYLE_SPEC,
+    h4: ALIGNMENT_STYLE_SPEC,
+    h5: ALIGNMENT_STYLE_SPEC,
+    h6: ALIGNMENT_STYLE_SPEC,
+    blockquote: ALIGNMENT_STYLE_SPEC,
+    li: ALIGNMENT_STYLE_SPEC,
+    th: ALIGNMENT_STYLE_SPEC,
+    td: ALIGNMENT_STYLE_SPEC,
+    span: {
+      color: [SAFE_HEX_COLOR_REGEX, SAFE_RGB_COLOR_REGEX],
+    },
+    mark: {
+      "background-color": [SAFE_HEX_COLOR_REGEX, SAFE_RGB_COLOR_REGEX],
+      color: [SAFE_HEX_COLOR_REGEX, SAFE_RGB_COLOR_REGEX, /^inherit$/i],
+    },
+    img: {
+      width: [SAFE_IMG_WIDTH_STYLE_REGEX],
+      "max-width": [SAFE_MAX_WIDTH_STYLE_REGEX],
+    },
   },
   allowedSchemes: ["http", "https", "mailto", "tel"],
   allowedSchemesByTag: {
     img: ["http", "https"],
+    iframe: ["https"],
   },
   allowProtocolRelative: false,
   disallowedTagsMode: "discard",
   exclusiveFilter: (frame) => {
     if (frame.tag === "img" && !frame.attribs.src) {
+      return true;
+    }
+    if (frame.tag === "iframe" && !frame.attribs.src) {
       return true;
     }
     return false;
@@ -313,7 +564,9 @@ const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
         nextAttribs.title = attribs.title;
       }
 
-      const isExternalHttp = Boolean(safeHref && /^https?:\/\//i.test(safeHref));
+      const isExternalHttp = Boolean(
+        safeHref && /^https?:\/\//i.test(safeHref)
+      );
       const isBlank = attribs.target === "_blank";
       if (isBlank || isExternalHttp) {
         if (isBlank) {
@@ -332,6 +585,30 @@ const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
         tagName,
         attribs: nextAttribs,
       };
+    },
+    mark: (tagName, attribs) => {
+      const nextAttribs: Record<string, string> = {};
+      if (attribs.style) {
+        nextAttribs.style = attribs.style;
+      }
+      if (attribs["data-color"] && isValidSafeBlogColor(attribs["data-color"])) {
+        nextAttribs["data-color"] = attribs["data-color"].trim();
+      }
+      return { tagName, attribs: nextAttribs };
+    },
+    figure: (tagName, attribs) => {
+      const nextAttribs: Record<string, string> = {};
+      const safeClass = filterAllowedClasses(
+        attribs.class,
+        ALLOWED_IMAGE_AND_FIGURE_CLASSES
+      );
+      if (safeClass) nextAttribs.class = safeClass;
+
+      const dataAlign = attribs["data-align"]?.trim().toLowerCase();
+      if (dataAlign && ALLOWED_DATA_ALIGN_VALUES.has(dataAlign)) {
+        nextAttribs["data-align"] = dataAlign;
+      }
+      return { tagName, attribs: nextAttribs };
     },
     img: (tagName, attribs) => {
       const normalizedSrc = normalizeTrustedBlogImageUrl(attribs.src);
@@ -356,21 +633,76 @@ const BLOG_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
       if (width) nextAttribs.width = width;
       if (height) nextAttribs.height = height;
       if (attribs.title) nextAttribs.title = attribs.title;
+      if (attribs.style) nextAttribs.style = attribs.style;
+
+      const safeClass = filterAllowedClasses(
+        attribs.class,
+        ALLOWED_IMAGE_AND_FIGURE_CLASSES
+      );
+      if (safeClass) nextAttribs.class = safeClass;
+
+      const dataAlign = attribs["data-align"]?.trim().toLowerCase();
+      if (dataAlign && ALLOWED_DATA_ALIGN_VALUES.has(dataAlign)) {
+        nextAttribs["data-align"] = dataAlign;
+      }
 
       return {
         tagName,
         attribs: nextAttribs,
       };
     },
+    div: (tagName, attribs) => {
+      const nextAttribs: Record<string, string> = {};
+      if ("data-youtube-video" in attribs) {
+        nextAttribs["data-youtube-video"] = "";
+      }
+      const cls = attribs.class
+        ?.split(/\s+/)
+        .map((c) => c.trim())
+        .filter((c) => c === "gu-youtube-embed");
+      if (cls && cls.length > 0) {
+        nextAttribs.class = "gu-youtube-embed";
+      }
+      return { tagName, attribs: nextAttribs };
+    },
+    iframe: (tagName, attribs) => {
+      const safeEmbedUrl = normalizeSafeYouTubeEmbedUrl(attribs.src);
+      if (!safeEmbedUrl) {
+        const emptyAttribs: sanitizeHtml.Attributes = {};
+        return { tagName, attribs: emptyAttribs };
+      }
+
+      const width = sanitizeNumericDimension(attribs.width) ?? "640";
+      const height = sanitizeNumericDimension(attribs.height) ?? "360";
+      const title =
+        typeof attribs.title === "string" && attribs.title.trim()
+          ? attribs.title.trim().slice(0, 180)
+          : "YouTube video player";
+
+      return {
+        tagName,
+        attribs: {
+          src: safeEmbedUrl,
+          title,
+          width,
+          height,
+          allow:
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+          allowfullscreen: "true",
+          referrerpolicy: "strict-origin-when-cross-origin",
+          loading: "lazy",
+        },
+      };
+    },
   },
 };
 
 /**
- * Dedicated strict HTML sanitizer for imported WordPress blog articles.
+ * Dedicated strict HTML sanitizer for blog articles (migrated WordPress HTML and Tiptap CMS HTML).
  * Never mutates or weakens `src/lib/security/htmlSanitizer.ts`.
- * Strips `[ez-toc]`, scripts, event handlers, inline styles, SVG, and all `<iframe>` embeds,
- * normalizes trusted WordPress image URLs to `/blog/wp-content/uploads/...`,
- * and injects deterministic heading IDs for the React Table of Contents.
+ * Strips `[ez-toc]`, scripts, event handlers, arbitrary CSS, SVG, and non-YouTube iframes,
+ * while strictly allowing validated alignment, hex/rgb colors, image sizing/alignment,
+ * and YouTube/YouTube-nocookie embeds, plus deterministic ToC heading IDs.
  */
 export function sanitizeBlogHtml(
   dirtyHtml: string | null | undefined
@@ -385,9 +717,22 @@ export function sanitizeBlogHtml(
 }
 
 /**
+ * Sanitizes CMS-authored HTML for database storage without stripping `[ez-toc]`
+ * or injecting transient ToC `id` attributes.
+ */
+export function sanitizeBlogHtmlForStorage(
+  dirtyHtml: string | null | undefined
+): string {
+  if (!dirtyHtml || typeof dirtyHtml !== "string") return "";
+  return sanitizeHtml(dirtyHtml, BLOG_SANITIZER_OPTIONS);
+}
+
+/**
  * Sanitizes short HTML snippets such as FAQ answer content without generating ToC headings.
  */
-export function sanitizeBlogFragmentHtml(dirtyHtml: string | null | undefined): string {
+export function sanitizeBlogFragmentHtml(
+  dirtyHtml: string | null | undefined
+): string {
   if (!dirtyHtml || typeof dirtyHtml !== "string") return "";
   return sanitizeHtml(stripEzTocShortcodes(dirtyHtml), BLOG_SANITIZER_OPTIONS);
 }

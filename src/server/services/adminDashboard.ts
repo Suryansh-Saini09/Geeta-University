@@ -9,6 +9,7 @@ export interface DashboardStats {
     courseDetailPages: number;
     faculty: number;
     notices: number;
+    blogs: number;
     news: number;
     events: number;
     galleryAlbums: number;
@@ -120,6 +121,14 @@ async function queryStatsBatch() {
     actorRole: log.actor?.role || "ADMIN",
   }));
 
+  let blogs = 0;
+  try {
+    blogs = await prisma.blogPost.count({ where: { postType: "post" } });
+  } catch {
+    // Blog tables may not be migrated yet in all environments; keep main dashboard healthy.
+    blogs = 0;
+  }
+
   const totalPublished = pagesPublished + deptPublished + progPublished;
   const totalDraft = pagesDraft + deptDraft + progDraft;
   const totalArchived = pagesArchived + deptArchived + progArchived;
@@ -132,6 +141,7 @@ async function queryStatsBatch() {
       courseDetailPages: progWithOverview,
       faculty,
       notices,
+      blogs,
       news,
       events,
       galleryAlbums,
@@ -184,6 +194,7 @@ export async function getAdminDashboardStats(): Promise<DashboardStats> {
         courseDetailPages: 0,
         faculty: 0,
         notices: 0,
+        blogs: 0,
         news: 0,
         events: 0,
         galleryAlbums: 0,

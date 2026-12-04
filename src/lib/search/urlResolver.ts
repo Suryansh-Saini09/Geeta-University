@@ -62,6 +62,38 @@ export interface UrlResolutionResult {
 
 const SAFE_ROUTE_SEGMENT_REGEX = /^[a-z0-9-]+$/i;
 
+const RESERVED_BLOG_TOP_SEGMENTS = new Set([
+  "admin",
+  "preview",
+  "api",
+  "category",
+  "tag",
+  "page",
+  "author",
+  "wp-content",
+  "wp-admin",
+  "wp-includes",
+  "wp-json",
+  "feed",
+  "search",
+]);
+
+const RESERVED_BLOG_ARCHIVE_SLUGS = new Set([
+  "admin",
+  "preview",
+  "wp-content",
+  "wp-admin",
+  "wp-includes",
+  "wp-json",
+]);
+
+function isValidBlogSlugSegment(segment: string): boolean {
+  return (
+    isSafeRouteSegment(segment) &&
+    /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(segment)
+  );
+}
+
 /**
  * Validates that a single internal route path segment is a clean slug
  * without hostnames, domains, dots, protocols, or whitespace.
@@ -120,25 +152,32 @@ export function resolveCanonicalUrl(
     return { valid: false, canonicalUrl: href, reason: "Malformed or unapproved external URL" };
   }
 
-  // 2. Reject admin routes or file paths
-  if (href.startsWith("/admin") || href.startsWith("/api/")) {
-    return { valid: false, canonicalUrl: href, reason: "Admin/API routes are excluded from public search" };
-  }
-
-  if (/\.(webp|jpg|jpeg|png|svg|pdf|mp4|zip)$/i.test(href)) {
-    return { valid: false, canonicalUrl: href, reason: "Direct media file asset is not a public page" };
-  }
-
   // Ensure leading slash
   if (!href.startsWith("/")) {
     href = `/${href}`;
   }
 
   // Separate hash fragment if present
-  let [pathPart, hashPart] = href.split("#");
+  const [rawPathPart, hashPart] = href.split("#");
+  let pathPart = rawPathPart.replace(/\/{2,}/g, "/");
   // Remove trailing slashes (except root)
-  if (pathPart.length > 1 && pathPart.endsWith("/")) {
-    pathPart = pathPart.slice(0, -1);
+  if (pathPart.length > 1) {
+    pathPart = pathPart.replace(/\/+$/, "") || "/";
+  }
+
+  // 2. Reject admin, API, or direct media file paths
+  const lowerPath = pathPart.toLowerCase();
+  if (
+    lowerPath === "/admin" ||
+    lowerPath.startsWith("/admin/") ||
+    lowerPath === "/api" ||
+    lowerPath.startsWith("/api/")
+  ) {
+    return { valid: false, canonicalUrl: pathPart, reason: "Admin/API routes are excluded from public search" };
+  }
+
+  if (/\.(webp|jpg|jpeg|png|svg|pdf|mp4|zip)$/i.test(pathPart)) {
+    return { valid: false, canonicalUrl: pathPart, reason: "Direct media file asset is not a public page" };
   }
 
   // Validate every non-empty path segment has no embedded hostname/domain/dots
@@ -148,6 +187,48 @@ export function resolveCanonicalUrl(
       valid: false,
       canonicalUrl: pathPart,
       reason: "Path contains malformed or hostname-like segment",
+    };
+  }
+
+  // 2b. Check Public Blog Routes (/blog, /blog/[slug], /blog/category/[slug], /blog/tag/[slug])
+  if (pathSegments[0]?.toLowerCase() === "blog") {
+    if (pathSegments.length === 1) {
+      return { valid: true, canonicalUrl: "/blog" };
+    }
+
+    if (pathSegments.length === 2) {
+      const postSlug = pathSegments[1].toLowerCase();
+      if (!isValidBlogSlugSegment(postSlug) || RESERVED_BLOG_TOP_SEGMENTS.has(postSlug)) {
+        return {
+          valid: false,
+          canonicalUrl: pathPart,
+          reason: "Invalid, reserved, or non-public blog path",
+        };
+      }
+      return { valid: true, canonicalUrl: `/blog/${postSlug}` };
+    }
+
+    if (pathSegments.length === 3) {
+      const section = pathSegments[1].toLowerCase();
+      const termSlug = pathSegments[2].toLowerCase();
+      if (
+        (section === "category" || section === "tag") &&
+        isValidBlogSlugSegment(termSlug) &&
+        !RESERVED_BLOG_ARCHIVE_SLUGS.has(termSlug)
+      ) {
+        return { valid: true, canonicalUrl: `/blog/${section}/${termSlug}` };
+      }
+      return {
+        valid: false,
+        canonicalUrl: pathPart,
+        reason: "Invalid or unsupported blog archive/sub-route",
+      };
+    }
+
+    return {
+      valid: false,
+      canonicalUrl: pathPart,
+      reason: "Unsupported nested blog path",
     };
   }
 

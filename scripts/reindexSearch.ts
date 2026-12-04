@@ -1,3 +1,4 @@
+import type { PrismaClient } from "@prisma/client";
 import { prisma } from "../src/server/db/client";
 import { buildSearchIndex } from "../src/lib/search/buildSearchIndex";
 import {
@@ -5,7 +6,16 @@ import {
   extractProgramContent,
   cleanSearchText,
 } from "../src/lib/search/contentExtractor";
+import { invalidateSearchCache } from "../src/lib/search/searchRepository";
 import { resolveCanonicalUrl } from "../src/lib/search/urlResolver";
+import {
+  BLOG_POST_SEARCH_SELECT,
+  BLOG_SEARCH_CATEGORY,
+  BLOG_SEARCH_DOC_ID_PREFIX,
+  evaluateBlogPostForSearch,
+  syncBlogPostsBatch,
+  type BlogPostSearchSource,
+} from "../src/server/services/blogSearchSync";
 
 interface IndexableDoc {
   id?: string;
@@ -17,6 +27,8 @@ interface IndexableDoc {
   description: string;
   content: string;
   tags: string[];
+  createdAt?: Date;
+  postId?: string;
   sourceType: string;
 }
 
@@ -27,25 +39,106 @@ interface RejectedDoc {
   sourceType: string;
 }
 
-async function runReindex() {
-  const isDryRun = process.argv.includes("--dry-run");
+export interface SearchReindexSummary {
+  dryRun: boolean;
+  blogsOnly: boolean;
+  totalCandidateDocs: number;
+  upsertCount: number;
+  failCount: number;
+  stalePrunedCount: number;
+  blogStats: {
+    processed: number;
+    indexed: number;
+    skipped: number;
+    removed: number;
+    failed: number;
+    failedPostIds: string[];
+  };
+}
+
+export interface ReindexRunnerOptions {
+  db?: Partial<PrismaClient>;
+  dryRun?: boolean;
+  blogsOnly?: boolean;
+  now?: Date;
+}
+
+function isBlogSearchDocumentRecord(doc: { id: string; href: string; category?: string | null }): boolean {
+  return (
+    doc.id.startsWith(BLOG_SEARCH_DOC_ID_PREFIX) ||
+    doc.category === BLOG_SEARCH_CATEGORY ||
+    doc.href.startsWith("/blog/")
+  );
+}
+
+export async function runSearchReindex(
+  options?: ReindexRunnerOptions
+): Promise<SearchReindexSummary> {
+  const db = (options?.db ?? prisma) as PrismaClient;
+  const isDryRun =
+    options?.dryRun ??
+    (typeof process !== "undefined" && process.argv.includes("--dry-run"));
+  const blogsOnly =
+    options?.blogsOnly ??
+    (typeof process !== "undefined" && process.argv.includes("--blogs-only"));
+  const now = options?.now ?? new Date();
 
   console.log("==================================================");
-  console.log(`🚀 Geeta University Search Re-indexing ${isDryRun ? "[DRY RUN MODE]" : "[LIVE SYNC MODE]"}`);
+  console.log(
+    `🚀 Geeta University Search Re-indexing ${
+      isDryRun ? "[DRY RUN MODE]" : "[LIVE SYNC MODE]"
+    }${blogsOnly ? " [BLOGS ONLY]" : ""}`
+  );
   console.log("==================================================");
 
   const startTime = Date.now();
 
+  if (blogsOnly) {
+    const batch = await syncBlogPostsBatch(db, {
+      pruneOrphans: true,
+      dryRun: isDryRun,
+      now,
+    });
+    console.log(
+      `📝 Blog Re-index Summary: processed=${batch.processed}, indexed=${batch.indexed}, skipped=${batch.skipped}, removed=${batch.removed}, stalePruned=${batch.stalePruned}, failed=${batch.failed}`
+    );
+    return {
+      dryRun: isDryRun,
+      blogsOnly: true,
+      totalCandidateDocs: batch.indexed,
+      upsertCount: batch.indexed,
+      failCount: batch.failed,
+      stalePrunedCount: batch.removed + batch.stalePruned,
+      blogStats: {
+        processed: batch.processed,
+        indexed: batch.indexed,
+        skipped: batch.skipped,
+        removed: batch.removed + batch.stalePruned,
+        failed: batch.failed,
+        failedPostIds: batch.failedPostIds,
+      },
+    };
+  }
+
   // 1. Inspect existing search documents in DB
   let existingCount = 0;
-  const existingDocsMap = new Map<string, { id: string; title: string }>();
+  const existingDocsMap = new Map<
+    string,
+    { id: string; title: string; category?: string | null }
+  >();
 
   try {
-    const existing = await prisma.searchDocument.findMany({
-      select: { id: true, href: true, title: true },
+    const existing = await db.searchDocument.findMany({
+      select: { id: true, href: true, title: true, category: true },
     });
     existingCount = existing.length;
-    existing.forEach((d) => existingDocsMap.set(d.href, { id: d.id, title: d.title }));
+    existing.forEach((d) =>
+      existingDocsMap.set(d.href, {
+        id: d.id,
+        title: d.title,
+        category: d.category,
+      })
+    );
     console.log(`📊 Existing search documents in DB: ${existingCount}`);
   } catch (err) {
     console.warn("⚠️ Warning: Could not read existing search documents:", err);
@@ -57,8 +150,27 @@ async function runReindex() {
   const candidatesByType: Record<string, number> = {};
   let excludedDraftCount = 0;
 
+  // Blog statistics
+  const blogStats = {
+    processed: 0,
+    indexed: 0,
+    skipped: 0,
+    removed: 0,
+    failed: 0,
+    failedPostIds: [] as string[],
+  };
+  const indexedBlogCandidateHrefs = new Set<string>();
+  const blogHrefToPostId = new Map<string, string>();
+
+  // Crawl completion flags prevent accidental pruning of unrelated documents on partial failure
+  let pagesCrawlOk = false;
+  let programsCrawlOk = false;
+  let awardsCrawlOk = false;
+  let newsCrawlOk = false;
+  let blogsCrawlOk = false;
+
   // Helper to safely register a candidate document
-  const registerDoc = (doc: IndexableDoc) => {
+  const registerDoc = (doc: IndexableDoc): boolean => {
     candidatesByType[doc.sourceType] = (candidatesByType[doc.sourceType] || 0) + 1;
 
     // Validate and resolve canonical URL
@@ -76,7 +188,7 @@ async function runReindex() {
         reason: resolution.reason || "Invalid destination route",
         sourceType: doc.sourceType,
       });
-      return;
+      return false;
     }
 
     const canonicalHref = resolution.canonicalUrl;
@@ -92,7 +204,7 @@ async function runReindex() {
         reason: "Document contains no usable public text",
         sourceType: doc.sourceType,
       });
-      return;
+      return false;
     }
 
     if (documentMap.has(canonicalHref)) {
@@ -110,7 +222,7 @@ async function runReindex() {
       if (!existing.description && cleanDesc) {
         existing.description = cleanDesc;
       }
-      return;
+      return true;
     }
 
     documentMap.set(canonicalHref, {
@@ -120,6 +232,7 @@ async function runReindex() {
       description: cleanDesc,
       content: cleanContent,
     });
+    return true;
   };
 
   /* ── 1. Static Foundation Documents ── */
@@ -144,7 +257,7 @@ async function runReindex() {
   /* ── 2. Database CMS Pages ── */
   console.log("📄 2. Crawling published CMS Pages & Sections...");
   try {
-    const pages = await prisma.page.findMany({
+    const pages = await db.page.findMany({
       include: { seo: true },
     });
 
@@ -181,7 +294,7 @@ async function runReindex() {
     }
 
     // Crawl PageSection entries
-    const sections = await prisma.pageSection.findMany();
+    const sections = await db.pageSection.findMany();
     for (const sec of sections) {
       if (sec.status !== "PUBLISHED") {
         excludedDraftCount++;
@@ -204,6 +317,7 @@ async function runReindex() {
         sourceType: "Page Sections",
       });
     }
+    pagesCrawlOk = true;
   } catch (err) {
     console.warn("   ⚠️ Warning: Could not crawl CMS pages from DB:", err);
   }
@@ -211,7 +325,7 @@ async function runReindex() {
   /* ── 3. Database Programs & Departments ── */
   console.log("🎓 3. Crawling published CMS Programs & Departments...");
   try {
-    const departments = await prisma.department.findMany({
+    const departments = await db.department.findMany({
       include: { seo: true },
     });
 
@@ -236,7 +350,7 @@ async function runReindex() {
       });
     }
 
-    const programs = await prisma.program.findMany({
+    const programs = await db.program.findMany({
       include: { seo: true, department: true },
     });
 
@@ -262,6 +376,7 @@ async function runReindex() {
         sourceType: "CMS Programs",
       });
     }
+    programsCrawlOk = true;
   } catch (err) {
     console.warn("   ⚠️ Warning: Could not crawl programs from DB:", err);
   }
@@ -269,7 +384,7 @@ async function runReindex() {
   /* ── 4. Database Awards & Rankings ── */
   console.log("🏆 4. Crawling published Awards & Rankings (linking to /about-us#awards-ranking)...");
   try {
-    const awards = await prisma.awardRanking.findMany();
+    const awards = await db.awardRanking.findMany();
     for (const award of awards) {
       if (award.status !== "PUBLISHED") {
         excludedDraftCount++;
@@ -289,6 +404,7 @@ async function runReindex() {
         sourceType: "Awards & Rankings",
       });
     }
+    awardsCrawlOk = true;
   } catch (err) {
     console.warn("   ⚠️ Warning: Could not crawl awards from DB:", err);
   }
@@ -296,7 +412,7 @@ async function runReindex() {
   /* ── 5. News, Notices, & Events ── */
   console.log("📰 5. Crawling published News, Notices & Events...");
   try {
-    const news = await prisma.newsArticle.findMany({
+    const news = await db.newsArticle.findMany({
       include: { seo: true },
     });
 
@@ -320,7 +436,7 @@ async function runReindex() {
       });
     }
 
-    const notices = await prisma.notice.findMany({
+    const notices = await db.notice.findMany({
       include: { seo: true },
     });
 
@@ -344,7 +460,7 @@ async function runReindex() {
       });
     }
 
-    const events = await prisma.event.findMany({
+    const events = await db.event.findMany({
       include: { seo: true },
     });
 
@@ -367,11 +483,60 @@ async function runReindex() {
         sourceType: "Events",
       });
     }
+    newsCrawlOk = true;
   } catch (err) {
     console.warn("   ⚠️ Warning: Could not crawl news/events from DB:", err);
   }
 
+  /* ── 6. Published Blog Articles (Read-Only Evaluation) ── */
+  console.log("📝 6. Crawling eligible published Blog Articles...");
+  try {
+    const blogPosts = (await db.blogPost.findMany({
+      where: { postType: "post" },
+      orderBy: [{ publishedAt: "desc" }, { id: "asc" }],
+      select: BLOG_POST_SEARCH_SELECT,
+    })) as BlogPostSearchSource[];
+
+    for (const post of blogPosts) {
+      blogStats.processed++;
+      const evaluation = evaluateBlogPostForSearch(post, { now });
+
+      if (!evaluation.eligible) {
+        blogStats.skipped++;
+        excludedDraftCount++;
+        continue;
+      }
+
+      const registered = registerDoc({
+        id: evaluation.document.id,
+        postId: post.id,
+        title: evaluation.document.title,
+        slug: evaluation.document.slug,
+        href: evaluation.document.href,
+        category: evaluation.document.category,
+        subcategory: evaluation.document.subcategory ?? undefined,
+        description: evaluation.document.description,
+        content: evaluation.document.content,
+        tags: evaluation.document.tags,
+        createdAt: evaluation.document.createdAt,
+        sourceType: "Blog Articles",
+      });
+
+      if (registered) {
+        indexedBlogCandidateHrefs.add(evaluation.document.href);
+        blogHrefToPostId.set(evaluation.document.href, post.id);
+      } else {
+        blogStats.skipped++;
+      }
+    }
+    blogsCrawlOk = true;
+  } catch (err) {
+    console.warn("   ⚠️ Warning: Could not crawl blog posts from DB:", err);
+  }
+
   const finalDocs = Array.from(documentMap.values());
+  const allNonBlogCrawlsSucceeded =
+    pagesCrawlOk && programsCrawlOk && awardsCrawlOk && newsCrawlOk;
 
   // Determine documents to add vs update vs prune
   let willAddCount = 0;
@@ -387,9 +552,20 @@ async function runReindex() {
     }
   }
 
-  for (const [href] of existingDocsMap) {
+  for (const [href, existingMeta] of existingDocsMap) {
     if (!targetHrefs.has(href)) {
-      staleHrefs.push(href);
+      const isBlogDoc = isBlogSearchDocumentRecord({
+        id: existingMeta.id,
+        href,
+        category: existingMeta.category,
+      });
+      if (isBlogDoc) {
+        if (blogsCrawlOk && href !== "/blog") {
+          staleHrefs.push(href);
+        }
+      } else if (allNonBlogCrawlsSucceeded) {
+        staleHrefs.push(href);
+      }
     }
   }
 
@@ -402,6 +578,10 @@ async function runReindex() {
   }
   console.log(`\nPublication State Filter:`);
   console.log(`  • Excluded Draft/Archived records : ${excludedDraftCount}`);
+  console.log(`\nBlog Indexing Summary:`);
+  console.log(`  • Processed Blog Posts            : ${blogStats.processed}`);
+  console.log(`  • Eligible Blog Posts             : ${indexedBlogCandidateHrefs.size}`);
+  console.log(`  • Skipped Ineligible Blog Posts   : ${blogStats.skipped}`);
   console.log(`\nValidation & Deduplication:`);
   console.log(`  • Rejected invalid destinations   : ${rejectedDocs.length}`);
   if (rejectedDocs.length > 0) {
@@ -420,18 +600,32 @@ async function runReindex() {
   console.log("==================================================");
 
   if (isDryRun) {
+    blogStats.indexed = indexedBlogCandidateHrefs.size;
     console.log("ℹ️ DRY RUN COMPLETE — Database was not modified.");
-    return;
+    return {
+      dryRun: true,
+      blogsOnly: false,
+      totalCandidateDocs: finalDocs.length,
+      upsertCount: 0,
+      failCount: 0,
+      stalePrunedCount: staleHrefs.length,
+      blogStats,
+    };
   }
 
-  /* ── 6. Live Database Prune & Upsert ── */
-  // Prune stale / fabricated documents first (e.g. old /about/awards/certificate-of-excellence)
+  /* ── 7. Live Database Prune & Upsert ── */
+  let stalePrunedCount = 0;
   if (staleHrefs.length > 0) {
     console.log(`\n🧹 Pruning ${staleHrefs.length} stale / obsolete search documents...`);
     try {
-      const deleteResult = await prisma.searchDocument.deleteMany({
+      const deleteResult = await db.searchDocument.deleteMany({
         where: { href: { in: staleHrefs } },
       });
+      stalePrunedCount = deleteResult.count;
+      blogStats.removed = staleHrefs.filter((href) => {
+        const meta = existingDocsMap.get(href);
+        return meta ? isBlogSearchDocumentRecord({ id: meta.id, href, category: meta.category }) : false;
+      }).length;
       console.log(`   Deleted ${deleteResult.count} obsolete documents from search_documents.`);
     } catch (err) {
       console.warn("   ⚠️ Warning during pruning:", err);
@@ -444,7 +638,19 @@ async function runReindex() {
 
   for (const doc of finalDocs) {
     try {
-      await prisma.searchDocument.upsert({
+      // If a blog document previously existed under the deterministic id at another href, prune collision cleanly
+      if (doc.id && doc.id.startsWith(BLOG_SEARCH_DOC_ID_PREFIX)) {
+        await db.searchDocument.deleteMany({
+          where: {
+            OR: [
+              { id: doc.id, href: { not: doc.href } },
+              { href: doc.href, id: { not: doc.id } },
+            ],
+          },
+        });
+      }
+
+      await db.searchDocument.upsert({
         where: { href: doc.href },
         update: {
           title: doc.title,
@@ -454,8 +660,10 @@ async function runReindex() {
           description: doc.description,
           content: doc.content,
           tags: doc.tags,
+          ...(doc.createdAt ? { createdAt: doc.createdAt } : {}),
         },
         create: {
+          ...(doc.id ? { id: doc.id } : {}),
           title: doc.title,
           slug: doc.slug,
           href: doc.href,
@@ -464,28 +672,65 @@ async function runReindex() {
           description: doc.description,
           content: doc.content,
           tags: doc.tags,
+          ...(doc.createdAt ? { createdAt: doc.createdAt } : {}),
         },
       });
       upsertCount++;
+      if (doc.sourceType === "Blog Articles") {
+        blogStats.indexed++;
+      }
     } catch (err) {
-      console.error(`   ❌ Failed to upsert ${doc.href}:`, err);
+      const targetId = doc.postId ?? doc.id ?? doc.href;
+      console.error(`   ❌ Failed to upsert ${doc.href} (id=${targetId}):`, err);
       failCount++;
+      if (doc.sourceType === "Blog Articles") {
+        blogStats.failed++;
+        if (doc.postId) blogStats.failedPostIds.push(doc.postId);
+      }
     }
   }
+
+  invalidateSearchCache();
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log("\n==================================================");
   console.log(`✅ Live Re-indexing Complete in ${elapsed}s!`);
-  console.log(`   Successfully Indexed: ${upsertCount} documents`);
-  if (failCount > 0) console.log(`   Failed: ${failCount} documents`);
+  console.log(`   Successfully Indexed : ${upsertCount} documents`);
+  console.log(
+    `   Blog Articles Report : processed=${blogStats.processed}, indexed=${blogStats.indexed}, skipped=${blogStats.skipped}, removed=${blogStats.removed}, failed=${blogStats.failed}`
+  );
+  if (failCount > 0) console.log(`   Failed               : ${failCount} documents`);
   console.log("==================================================");
+
+  return {
+    dryRun: false,
+    blogsOnly: false,
+    totalCandidateDocs: finalDocs.length,
+    upsertCount,
+    failCount,
+    stalePrunedCount,
+    blogStats,
+  };
 }
 
-runReindex()
-  .catch((err) => {
-    console.error("Fatal reindex error:", err);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+const isCliExecution =
+  typeof process !== "undefined" &&
+  Array.isArray(process.argv) &&
+  typeof process.argv[1] === "string" &&
+  /[\\/]reindexSearch(?:\.[cm]?[jt]s)?$/i.test(process.argv[1]);
+
+if (isCliExecution) {
+  runSearchReindex()
+    .then((summary) => {
+      if (summary.failCount > 0) {
+        process.exitCode = 1;
+      }
+    })
+    .catch((err) => {
+      console.error("Fatal reindex error:", err);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
