@@ -93,7 +93,42 @@ function getYearMonthSegments(date = new Date()): { year: string; month: string 
 }
 
 /**
- * Validates, optimizes (WebP via Sharp), stores under `blog-uploads/cms/YYYY/MM/...`,
+ * Builds collision-free `YYYY/MM/<base>-<hash>.<ext>` paths directly under `blog-uploads/`.
+ */
+export async function resolveUniqueBlogMediaPaths(
+  baseName: string,
+  extension: string,
+  shortHash: string,
+  existsFn: (storageKey: string) => Promise<boolean> = (key) =>
+    MediaStorageService.exists(key),
+  now = new Date()
+): Promise<{
+  fileName: string;
+  relativePath: string;
+  storageKey: string;
+  publicPath: string;
+}> {
+  const { year, month } = getYearMonthSegments(now);
+  const cleanExt = extension.replace(/^\./, "").toLowerCase() || "webp";
+  let suffix = 0;
+
+  while (true) {
+    const fileName =
+      suffix === 0
+        ? `${baseName}-${shortHash}.${cleanExt}`
+        : `${baseName}-${shortHash}-${suffix}.${cleanExt}`;
+    const relativePath = `${year}/${month}/${fileName}`;
+    const storageKey = buildSafeBlogStorageKey(relativePath);
+    const publicPath = buildLegacyBlogPublicPath(relativePath);
+    if (!(await existsFn(storageKey))) {
+      return { fileName, relativePath, storageKey, publicPath };
+    }
+    suffix += 1;
+  }
+}
+
+/**
+ * Validates, optimizes (WebP via Sharp), stores under `blog-uploads/YYYY/MM/...`,
  * and records both `BlogMedia` (VERIFIED) and `MediaAsset` + `AuditLog`.
  */
 export async function uploadBlogImageAsset(
@@ -174,27 +209,16 @@ export async function uploadBlogImageAsset(
     };
   }
 
-  const { year, month } = getYearMonthSegments();
   const baseName = sanitizeBaseFilename(originalFilename);
-  const shortHash = createHash("sha256")
-    .update(finalBytes)
-    .digest("hex")
-    .slice(0, 8);
   const sha256 = createHash("sha256").update(finalBytes).digest("hex");
+  const shortHash = sha256.slice(0, 8);
 
-  let candidateFileName = `${baseName}-${shortHash}.${finalExtension}`;
-  let relativePath = `cms/${year}/${month}/${candidateFileName}`;
-  let storageKey = buildSafeBlogStorageKey(relativePath);
-  let publicPath = buildLegacyBlogPublicPath(relativePath);
-
-  let suffix = 1;
-  while (await MediaStorageService.exists(storageKey)) {
-    candidateFileName = `${baseName}-${shortHash}-${suffix}.${finalExtension}`;
-    relativePath = `cms/${year}/${month}/${candidateFileName}`;
-    storageKey = buildSafeBlogStorageKey(relativePath);
-    publicPath = buildLegacyBlogPublicPath(relativePath);
-    suffix += 1;
-  }
+  const {
+    fileName: candidateFileName,
+    relativePath,
+    storageKey,
+    publicPath,
+  } = await resolveUniqueBlogMediaPaths(baseName, finalExtension, shortHash);
 
   try {
     await MediaStorageService.upload(storageKey, finalBytes, finalMimeType);
@@ -309,7 +333,7 @@ export async function uploadBlogImageAsset(
 
 /**
  * Promotes an existing University `MediaAsset` image into a verified `BlogMedia` record
- * under `blog-uploads/cms/...` so it can serve as a `BlogPost.featuredMediaId` without
+ * under `blog-uploads/YYYY/MM/...` so it can serve as a `BlogPost.featuredMediaId` without
  * mutating the public `/blog/wp-content/uploads/[...path]` contract or schema.
  */
 export async function promoteMediaAssetToBlogMedia(
@@ -366,26 +390,18 @@ export async function promoteMediaAssetToBlogMedia(
       };
     }
 
-    const { year, month } = getYearMonthSegments();
     const baseName = sanitizeBaseFilename(asset.fileName);
     const ext =
       path.extname(asset.fileName).replace(/^\./, "").toLowerCase() || "webp";
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     const shortHash = sha256.slice(0, 8);
 
-    let candidateFileName = `${baseName}-${shortHash}.${ext}`;
-    let relativePath = `cms/${year}/${month}/${candidateFileName}`;
-    let storageKey = buildSafeBlogStorageKey(relativePath);
-    let publicPath = buildLegacyBlogPublicPath(relativePath);
-
-    let suffix = 1;
-    while (await MediaStorageService.exists(storageKey)) {
-      candidateFileName = `${baseName}-${shortHash}-${suffix}.${ext}`;
-      relativePath = `cms/${year}/${month}/${candidateFileName}`;
-      storageKey = buildSafeBlogStorageKey(relativePath);
-      publicPath = buildLegacyBlogPublicPath(relativePath);
-      suffix += 1;
-    }
+    const {
+      fileName: candidateFileName,
+      relativePath,
+      storageKey,
+      publicPath,
+    } = await resolveUniqueBlogMediaPaths(baseName, ext, shortHash);
 
     await MediaStorageService.upload(storageKey, bytes, asset.mimeType);
 
@@ -545,7 +561,6 @@ export async function browseBlogMediaLibrary(params: {
       mimeType: { startsWith: "image/" },
       ...(filter === "cms"
         ? {
-            originalRelativePath: { startsWith: "cms/" },
             wpAttachmentId: null,
           }
         : filter === "legacy"
@@ -743,7 +758,6 @@ export async function getAdminBlogMediaOverview(params: {
     const where = {
       ...(filter === "cms"
         ? {
-            originalRelativePath: { startsWith: "cms/" },
             wpAttachmentId: null,
           }
         : filter === "legacy"
@@ -783,7 +797,6 @@ export async function getAdminBlogMediaOverview(params: {
       }),
       prisma.blogMedia.count({
         where: {
-          originalRelativePath: { startsWith: "cms/" },
           wpAttachmentId: null,
         },
       }),
@@ -1176,7 +1189,8 @@ export async function executeDeleteBlogMedia(
       let canRemoveLinkedAssetAndFile =
         otherMediaAssetCount === 0 &&
         siblingBlogMediaCount === 0 &&
-        Boolean(media.storageKey?.startsWith("blog-uploads/cms/"));
+        media.wpAttachmentId === null &&
+        Boolean(media.storageKey?.startsWith("blog-uploads/"));
 
       if (canRemoveLinkedAssetAndFile && media.mediaAssetId) {
         const linkedAsset = await tx.mediaAsset.findUnique({

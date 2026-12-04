@@ -384,11 +384,13 @@ export function BlogRichTextEditor({
         : "text-slate-700 hover:bg-slate-200/70 hover:text-slate-950"
     }`;
 
+  const showLegacyBanner = isLegacyPost && contentFormat === "wordpress-html";
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
       {/* Legacy WordPress Preservation Banner */}
-      {isLegacyPost && contentFormat === "wordpress-html" ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900">
+      {showLegacyBanner ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900">
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div>
@@ -429,13 +431,21 @@ export function BlogRichTextEditor({
       ) : null}
 
       {uploadNotice ? (
-        <div className="border-b border-blue-200 bg-blue-50 px-4 py-2 text-xs font-medium text-blue-800">
+        <div
+          className={`${
+            showLegacyBanner ? "" : "rounded-t-xl "
+          }border-b border-blue-200 bg-blue-50 px-4 py-2 text-xs font-medium text-blue-800`}
+        >
           {uploadNotice}
         </div>
       ) : null}
 
-      {/* Sticky Formatting Toolbar */}
-      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 p-2">
+      {/* Formatting Toolbar (static at top of editor) */}
+      <div
+        className={`flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 p-2 ${
+          !showLegacyBanner && !uploadNotice ? "rounded-t-xl" : ""
+        }`}
+      >
         {/* Heading Selector */}
         <select
           aria-label="Heading level"
@@ -959,12 +969,15 @@ export function BlogRichTextEditor({
 
       {/* Editor + Optional SEO Outline Split */}
       <div className={showOutline ? "grid lg:grid-cols-[1fr_270px]" : ""}>
-        <div className={styles.editorContent}>
+        <div className={styles.editorContent} data-lenis-prevent>
           <EditorContent editor={editor} />
         </div>
 
         {showOutline ? (
-          <aside className="border-t border-slate-200 bg-slate-50/60 p-4 lg:border-l lg:border-t-0">
+          <aside
+            data-lenis-prevent
+            className="max-h-[clamp(360px,58vh,620px)] overflow-y-auto border-t border-slate-200 bg-slate-50/60 p-4 lg:border-l lg:border-t-0"
+          >
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
               SEO Heading Outline
             </h4>
@@ -1017,7 +1030,7 @@ export function BlogRichTextEditor({
       </div>
 
       {/* Footer Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-b-xl border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500">
         <div className="flex items-center gap-4">
           <span>
             <strong className="text-slate-700">{wordCount.toLocaleString()}</strong> words

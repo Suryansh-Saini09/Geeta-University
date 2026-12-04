@@ -776,7 +776,8 @@ export function BlogPostsTable({
                             alt={post.thumbnail.alt}
                             width={64}
                             height={44}
-                            unoptimized
+                            sizes="64px"
+                            unoptimized={post.thumbnail.src.toLowerCase().endsWith(".svg")}
                             className="h-full w-full object-cover"
                           />
                         </div>

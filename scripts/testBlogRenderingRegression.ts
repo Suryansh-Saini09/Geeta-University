@@ -494,7 +494,14 @@ function runTests(): void {
     assert.equal(meta.openGraph?.title, "What Does LLM Degree Stand For - Course, Duration & Careers");
   });
 
-  console.log(`\n[+] All ${passed}/14 standalone blog rendering, sanitizer & YouTube embed regression tests passed!`);
+  // 15. Next.js image config serves optimized images inline (not attachment) without enabling SVG
+  test("15. Next.js images config uses inline contentDispositionType and keeps dangerouslyAllowSVG disabled", () => {
+    const nextConfigText = fs.readFileSync(path.resolve(process.cwd(), "next.config.ts"), "utf8");
+    assert.ok(nextConfigText.includes('contentDispositionType: "inline"'));
+    assert.equal(/dangerouslyAllowSVG\s*:\s*true/.test(nextConfigText), false);
+  });
+
+  console.log(`\n[+] All ${passed}/15 standalone blog rendering, sanitizer & YouTube embed regression tests passed!`);
 }
 
 runTests();

@@ -131,6 +131,37 @@ function isNotModifiedSince(ifModifiedSinceHeader: string, updatedAt: Date): boo
   return Math.floor(updatedAt.getTime() / 1000) <= Math.floor(parsedMs / 1000);
 }
 
+export function buildSafeMediaHeaders(params: {
+  fileName: string;
+  mimeType: string;
+  isInlineSafe: boolean;
+  isDownload?: boolean;
+  cacheHeaders?: Record<string, string>;
+}): Record<string, string> {
+  const dispositionType = params.isDownload || !params.isInlineSafe ? "attachment" : "inline";
+
+  // Header Injection Protection: strip control characters (\r, \n, \t) and quotes from ASCII fallback
+  const cleanAsciiFileName = params.fileName
+    .replace(/[\r\n\t"]/g, "_")
+    .replace(/[^\x20-\x7E]/g, "_");
+  const encodedUtf8FileName = encodeURIComponent(params.fileName);
+
+  const headers: Record<string, string> = {
+    "Content-Type": params.mimeType,
+    "X-Content-Type-Options": "nosniff",
+    ...(params.cacheHeaders ?? {}),
+    "Content-Disposition": `${dispositionType}; filename="${cleanAsciiFileName}"; filename*=UTF-8''${encodedUtf8FileName}`,
+  };
+
+  // Defense-in-depth: If SVG is served (as attachment), strictly disallow any script execution via CSP
+  if (params.mimeType === "image/svg+xml") {
+    headers["Content-Security-Policy"] =
+      "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+  }
+
+  return headers;
+}
+
 /**
  * Serves binary media with full HTTP Range, caching, ETag, Last-Modified, and Content-Disposition support.
  * For normal browser requests, sends Content-Disposition: inline to allow inline rendering
@@ -225,25 +256,13 @@ export async function serveMediaObject(
       });
     }
 
-    // Default to INLINE unless explicitly requested with ?download=1 or unsafe format (including SVGs)
-    const dispositionType = (isDownload || !isInlineSafe) ? "attachment" : "inline";
-
-    // Header Injection Protection: strip control characters (\r, \n, \t) and quotes from ASCII fallback
-    const cleanAsciiFileName = fileName
-      .replace(/[\r\n\t"]/g, "_")
-      .replace(/[^\x20-\x7E]/g, "_");
-    const encodedUtf8FileName = encodeURIComponent(fileName);
-
-    const headers: Record<string, string> = {
-      "Content-Type": mimeType,
-      ...cacheHeaders,
-      "Content-Disposition": `${dispositionType}; filename="${cleanAsciiFileName}"; filename*=UTF-8''${encodedUtf8FileName}`,
-    };
-
-    // Defense-in-depth: If SVG is served (as attachment), strictly disallow any script execution via CSP
-    if (mimeType === "image/svg+xml") {
-      headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-    }
+    const headers = buildSafeMediaHeaders({
+      fileName,
+      mimeType,
+      isInlineSafe,
+      isDownload,
+      cacheHeaders,
+    });
 
     if (parsedRange) {
       if (isHead) {

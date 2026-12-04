@@ -6,7 +6,12 @@ import {
   buildLegacyBlogPublicPath,
   buildSafeBlogStorageKey,
 } from "./blogMediaKey";
-import { serveMediaObject } from "./mediaResponse";
+import {
+  buildSafeMediaHeaders,
+  resolveSafeMimeType,
+  SAFE_INLINE_MIME_MAP,
+  serveMediaObject,
+} from "./mediaResponse";
 import { sanitizeStorageKey, type StorageProvider } from "./provider";
 
 export const BLOG_UPLOADS_PUBLIC_PREFIX = "/blog/wp-content/uploads/";
@@ -31,6 +36,8 @@ export type BlogMediaLookupFn = (params: {
 export interface BlogMediaResolverDeps {
   lookupBlogMedia?: BlogMediaLookupFn;
   provider?: StorageProvider;
+  devFallbackOrigin?: string | null;
+  fetchImpl?: typeof fetch;
 }
 
 export type BlogMediaValidationResult =
@@ -50,6 +57,7 @@ export type BlogMediaResolutionResult =
   | {
       kind: "serve";
       storageKey: string;
+      relativePath?: string;
       fileName?: string;
       mimeType?: string;
       sizeBytes?: number;
@@ -325,6 +333,7 @@ export async function resolveBlogMediaTarget(
       return {
         kind: "serve",
         storageKey: verifiedKey,
+        relativePath: validated.relativePath,
         fileName: selected.record.fileName,
         mimeType: selected.record.mimeType,
         sizeBytes:
@@ -341,8 +350,118 @@ export async function resolveBlogMediaTarget(
   return {
     kind: "serve",
     storageKey: validated.expectedStorageKey,
+    relativePath: validated.relativePath,
     fileName: validated.relativePath.split("/").pop() || "asset",
   };
+}
+
+const ALLOWED_DEV_UPSTREAM_MIMES = new Set<string>(Object.values(SAFE_INLINE_MIME_MAP));
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+/**
+ * Resolves a validated development-only fallback origin (e.g. Hostinger preview URL)
+ * when running in `NODE_ENV === "development"` without local media files on disk.
+ * Always returns `null` outside `development` mode.
+ */
+export function resolveSafeDevFallbackOrigin(rawOrigin?: string | null): string | null {
+  if (process.env.NODE_ENV !== "development") {
+    return null;
+  }
+
+  let candidate = (
+    rawOrigin !== undefined ? (rawOrigin ?? "") : (process.env.BLOG_MEDIA_DEV_ORIGIN ?? "")
+  ).trim();
+  if (
+    (candidate.startsWith('"') && candidate.endsWith('"')) ||
+    (candidate.startsWith("'") && candidate.endsWith("'"))
+  ) {
+    candidate = candidate.slice(1, -1).trim();
+  }
+  if (!candidate) return null;
+
+  try {
+    const parsed = new URL(candidate);
+    const isHttps = parsed.protocol === "https:";
+    const isLoopbackHttp =
+      parsed.protocol === "http:" && LOOPBACK_HOSTS.has(parsed.hostname.toLowerCase());
+    if (!isHttps && !isLoopbackHttp) return null;
+    if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
+    if (parsed.pathname !== "/" && parsed.pathname !== "") return null;
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
+async function tryFetchDevFallbackBlogMedia(params: {
+  request: NextRequest;
+  relativePath: string;
+  fileName?: string;
+  mimeType?: string;
+  devOrigin: string;
+  fetchImpl: typeof fetch;
+}): Promise<Response | null> {
+  const encodedRel = params.relativePath
+    .split("/")
+    .map((seg) => encodeURIComponent(seg))
+    .join("/");
+  const upstreamUrl = `${params.devOrigin}${BLOG_UPLOADS_PUBLIC_PREFIX}${encodedRel}`;
+  const isHead = params.request.method === "HEAD";
+  const isDownload = new URL(params.request.url).searchParams.get("download") === "1";
+
+  try {
+    const upstream = await params.fetchImpl(upstreamUrl, {
+      method: isHead ? "HEAD" : "GET",
+      redirect: "manual",
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (upstream.status !== 200) {
+      await upstream.body?.cancel().catch(() => {});
+      return null;
+    }
+
+    const rawUpstreamType =
+      upstream.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() ?? "";
+    if (!rawUpstreamType || !ALLOWED_DEV_UPSTREAM_MIMES.has(rawUpstreamType)) {
+      await upstream.body?.cancel().catch(() => {});
+      return null;
+    }
+
+    const resolvedName =
+      params.fileName || params.relativePath.split("/").pop() || "asset";
+    const { mimeType, isInlineSafe } = resolveSafeMimeType(
+      resolvedName,
+      params.mimeType || rawUpstreamType
+    );
+    if (mimeType === "application/octet-stream") {
+      await upstream.body?.cancel().catch(() => {});
+      return null;
+    }
+
+    const contentLength = upstream.headers.get("content-length")?.trim();
+    const headers = buildSafeMediaHeaders({
+      fileName: resolvedName,
+      mimeType,
+      isInlineSafe,
+      isDownload,
+      cacheHeaders: {
+        "Cache-Control": "public, max-age=3600",
+        ...(contentLength && /^\d+$/.test(contentLength)
+          ? { "Content-Length": contentLength }
+          : {}),
+      },
+    });
+
+    if (isHead) {
+      await upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 200, headers });
+    }
+
+    return new Response(upstream.body ?? null, { status: 200, headers });
+  } catch {
+    return null;
+  }
 }
 
 function opaqueTextResponse(body: string, status: 400 | 404 | 500): Response {
@@ -379,9 +498,33 @@ export async function handleBlogMediaRequest(
     return opaqueTextResponse("Internal Media Server Error", 500);
   }
 
-  return await serveMediaObject(request, resolved.storageKey, {
+  const localResponse = await serveMediaObject(request, resolved.storageKey, {
     fileName: resolved.fileName,
     mimeType: resolved.mimeType,
     provider: deps?.provider,
   });
+
+  if (localResponse.status === 404 && resolved.relativePath) {
+    const canUseDevFallback =
+      deps?.provider === undefined || deps?.devFallbackOrigin !== undefined;
+    const devOrigin = canUseDevFallback
+      ? resolveSafeDevFallbackOrigin(deps?.devFallbackOrigin)
+      : null;
+
+    if (devOrigin) {
+      const remoteResponse = await tryFetchDevFallbackBlogMedia({
+        request,
+        relativePath: resolved.relativePath,
+        fileName: resolved.fileName,
+        mimeType: resolved.mimeType,
+        devOrigin,
+        fetchImpl: deps?.fetchImpl ?? fetch,
+      });
+      if (remoteResponse) {
+        return remoteResponse;
+      }
+    }
+  }
+
+  return localResponse;
 }

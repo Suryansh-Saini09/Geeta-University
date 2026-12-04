@@ -71,6 +71,10 @@ const envSchema = z.object({
     emptyStringToUndefined,
     z.string().optional()
   ),
+  BLOG_MEDIA_DEV_ORIGIN: z.preprocess(
+    emptyStringToUndefined,
+    z.string().url().optional()
+  ),
   MEDIA_MAX_IMAGE_BYTES: z.preprocess(
     emptyStringToUndefined,
     z.coerce.number().int().positive().default(15 * 1024 * 1024)
@@ -103,6 +107,7 @@ export const env = envSchema.parse({
   MEDIA_STORAGE_SECRET_KEY: process.env.MEDIA_STORAGE_SECRET_KEY,
   MEDIA_STORAGE_FORCE_PATH_STYLE: process.env.MEDIA_STORAGE_FORCE_PATH_STYLE,
   MEDIA_STORAGE_PUBLIC_URL: process.env.MEDIA_STORAGE_PUBLIC_URL,
+  BLOG_MEDIA_DEV_ORIGIN: process.env.BLOG_MEDIA_DEV_ORIGIN,
   MEDIA_MAX_IMAGE_BYTES: process.env.MEDIA_MAX_IMAGE_BYTES,
   MEDIA_MAX_DOCUMENT_BYTES: process.env.MEDIA_MAX_DOCUMENT_BYTES,
   TRUSTED_PROXY_PROVIDER: process.env.TRUSTED_PROXY_PROVIDER,

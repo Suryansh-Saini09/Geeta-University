@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 14400,
+    contentDispositionType: "inline",
     remotePatterns: [
       {
         protocol: "https",

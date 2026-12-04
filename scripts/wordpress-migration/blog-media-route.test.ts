@@ -10,6 +10,7 @@ import { buildSafeBlogStorageKey } from "../../src/server/media/blogMediaKey";
 import {
   handleBlogMediaRequest,
   resolveBlogMediaTarget,
+  resolveSafeDevFallbackOrigin,
   type BlogMediaLookupRecord,
 } from "../../src/server/media/blogMediaResolver";
 import { serveMediaObject } from "../../src/server/media/mediaResponse";
@@ -555,7 +556,107 @@ async function runTests(): Promise<void> {
       assert.equal(await httpRes.text(), "Internal Media Server Error");
     });
 
-    console.log(`\n[+] All ${passed}/18 legacy WordPress media URL compatibility tests passed!`);
+    // 19. Development-only remote fallback resolves missing local files cleanly and stays off in production
+    await test("19. Development-only fallback origin fetches missing local files safely and stays disabled in production", async () => {
+      const prevEnv = process.env.NODE_ENV;
+      const envMut = process.env as Record<string, string | undefined>;
+      try {
+        envMut.NODE_ENV = "production";
+        assert.equal(
+          resolveSafeDevFallbackOrigin("https://mediumspringgreen-buffalo-633359.hostingersite.com"),
+          null
+        );
+
+        envMut.NODE_ENV = "development";
+        assert.equal(
+          resolveSafeDevFallbackOrigin("https://mediumspringgreen-buffalo-633359.hostingersite.com/"),
+          "https://mediumspringgreen-buffalo-633359.hostingersite.com"
+        );
+        assert.equal(resolveSafeDevFallbackOrigin("http://evil.example.com"), null);
+        assert.equal(resolveSafeDevFallbackOrigin("https://example.com/subpath"), null);
+
+        const remoteRequests: string[] = [];
+        const mockFetch = (async (input: RequestInfo | URL) => {
+          remoteRequests.push(String(input));
+          return new Response(sampleWebp, {
+            status: 200,
+            headers: {
+              "content-type": "image/webp",
+              "content-length": String(sampleWebp.byteLength),
+            },
+          });
+        }) as typeof fetch;
+
+        const okRes = await handleBlogMediaRequest(
+          makeRequest("/blog/wp-content/uploads/2026/11/missing-locally.webp"),
+          { params: Promise.resolve({ path: ["2026", "11", "missing-locally.webp"] }) },
+          {
+            lookupBlogMedia: noDbRecords,
+            provider: isolatedProvider,
+            devFallbackOrigin: "https://mediumspringgreen-buffalo-633359.hostingersite.com",
+            fetchImpl: mockFetch,
+          }
+        );
+        assert.equal(okRes.status, 200);
+        assert.equal(okRes.headers.get("content-type"), "image/webp");
+        assert.equal(okRes.headers.get("x-content-type-options"), "nosniff");
+        assert.deepEqual(Buffer.from(await okRes.arrayBuffer()), sampleWebp);
+        assert.deepEqual(remoteRequests, [
+          "https://mediumspringgreen-buffalo-633359.hostingersite.com/blog/wp-content/uploads/2026/11/missing-locally.webp",
+        ]);
+
+        // Soft-404 HTML response from upstream must fail closed as 404
+        const htmlFetch = (async () =>
+          new Response("<html>Not Found</html>", {
+            status: 200,
+            headers: { "content-type": "text/html; charset=utf-8" },
+          })) as typeof fetch;
+        const htmlRes = await handleBlogMediaRequest(
+          makeRequest("/blog/wp-content/uploads/2026/11/soft-404.webp"),
+          { params: Promise.resolve({ path: ["2026", "11", "soft-404.webp"] }) },
+          {
+            lookupBlogMedia: noDbRecords,
+            provider: isolatedProvider,
+            devFallbackOrigin: "https://mediumspringgreen-buffalo-633359.hostingersite.com",
+            fetchImpl: htmlFetch,
+          }
+        );
+        assert.equal(htmlRes.status, 404);
+
+        // MISSING_SOURCE DB rows never trigger fallback
+        const missingSourceLookup = async (): Promise<BlogMediaLookupRecord[]> => [
+          {
+            fileName: "missing-source.webp",
+            mimeType: "image/webp",
+            sizeBytes: null,
+            storageKey: "blog-uploads/2026/11/missing-source.webp",
+            publicPath: "/blog/wp-content/uploads/2026/11/missing-source.webp",
+            originalRelativePath: "2026/11/missing-source.webp",
+            copyStatus: "MISSING_SOURCE",
+          },
+        ];
+        let calledForMissing = false;
+        const missingRes = await handleBlogMediaRequest(
+          makeRequest("/blog/wp-content/uploads/2026/11/missing-source.webp"),
+          { params: Promise.resolve({ path: ["2026", "11", "missing-source.webp"] }) },
+          {
+            lookupBlogMedia: missingSourceLookup,
+            provider: isolatedProvider,
+            devFallbackOrigin: "https://mediumspringgreen-buffalo-633359.hostingersite.com",
+            fetchImpl: (async () => {
+              calledForMissing = true;
+              return new Response(sampleWebp, { status: 200, headers: { "content-type": "image/webp" } });
+            }) as typeof fetch,
+          }
+        );
+        assert.equal(missingRes.status, 404);
+        assert.equal(calledForMissing, false);
+      } finally {
+        envMut.NODE_ENV = prevEnv;
+      }
+    });
+
+    console.log(`\n[+] All ${passed}/19 legacy WordPress media URL compatibility tests passed!`);
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
   }
