@@ -72,7 +72,7 @@ export default async function GutsPage() {
           title={faqsData?.title || "Frequently Asked Questions (FAQs)"}
           subtitle={
             faqsData?.subtitle ||
-            "Find answers to common questions about GUTS eligibility, registration, examination mode, and scholarships."
+            ""
           }
           faqs={faqsData?.items || gutsFaqsData}
         />
@@ -86,6 +86,7 @@ export default async function GutsPage() {
         id="legacy-ecosystem"
         contextText={sections.legacy_ecosystem?.contextText || "GUTS scholarship scholars benefit from the integrated ecosystem of:"}
       />
+
     </div>
   );
 }

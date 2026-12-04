@@ -19,6 +19,7 @@ export const VALID_STATIC_ROUTES = new Set([
   "/confused-about-courses",
   "/contact-us",
   "/cuet",
+  "/disclaimer",
   "/faq",
   "/fee-and-scholarship",
   "/gallery",
@@ -34,8 +35,11 @@ export const VALID_STATIC_ROUTES = new Set([
   "/phd",
   "/placements",
   "/post-graduate-programs",
+  "/privacy-policy",
+  "/terms-and-conditions",
   "/programs",
   "/programs-after-12th",
+  "/scholarship",
   "/scholarship-predictor",
   "/teaching-learning-practices",
   "/ugc",
@@ -56,6 +60,59 @@ export interface UrlResolutionResult {
   reason?: string;
 }
 
+const SAFE_ROUTE_SEGMENT_REGEX = /^[a-z0-9-]+$/i;
+
+const RESERVED_BLOG_TOP_SEGMENTS = new Set([
+  "admin",
+  "preview",
+  "api",
+  "category",
+  "tag",
+  "page",
+  "author",
+  "wp-content",
+  "wp-admin",
+  "wp-includes",
+  "wp-json",
+  "feed",
+  "search",
+]);
+
+const RESERVED_BLOG_ARCHIVE_SLUGS = new Set([
+  "admin",
+  "preview",
+  "wp-content",
+  "wp-admin",
+  "wp-includes",
+  "wp-json",
+]);
+
+function isValidBlogSlugSegment(segment: string): boolean {
+  return (
+    isSafeRouteSegment(segment) &&
+    /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(segment)
+  );
+}
+
+/**
+ * Validates that a single internal route path segment is a clean slug
+ * without hostnames, domains, dots, protocols, or whitespace.
+ */
+export function isSafeRouteSegment(segment: string): boolean {
+  if (!segment || !SAFE_ROUTE_SEGMENT_REGEX.test(segment)) {
+    return false;
+  }
+  const lower = segment.toLowerCase();
+  if (
+    lower.includes("geetauniversity") ||
+    lower.includes("hostingersite") ||
+    lower.startsWith("http")
+  ) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Resolves and verifies any href to a canonical public destination
  */
@@ -74,28 +131,105 @@ export function resolveCanonicalUrl(
 
   let href = rawHref.trim();
 
-  // 1. Strip legacy absolute domains (e.g. https://geetauniversity.edu.in/about -> /about)
-  href = href.replace(/^https?:\/\/(?:www\.)?geetauniversity\.edu\.in/i, "");
-
-  // 2. Reject admin routes or file paths
-  if (href.startsWith("/admin") || href.startsWith("/api/")) {
-    return { valid: false, canonicalUrl: href, reason: "Admin/API routes are excluded from public search" };
+  // 0. Allow explicit intentional external portal destination
+  if (href.startsWith("https://admissions.geetauniversity.edu.in")) {
+    return { valid: true, canonicalUrl: href };
   }
 
-  if (/\.(webp|jpg|jpeg|png|svg|pdf|mp4|zip)$/i.test(href)) {
-    return { valid: false, canonicalUrl: href, reason: "Direct media file asset is not a public page" };
+  // 1. Strip legacy official domain ONLY when anchored at start and followed by `/` or end
+  href = href.replace(/^https?:\/\/(?:www\.)?geetauniversity\.edu\.in(?=\/|$)/i, "");
+  if (href === "") {
+    href = "/";
+  }
+
+  // Reject any remaining absolute protocols, protocol-relative URLs, or embedded hostnames
+  if (
+    href.includes("://") ||
+    href.startsWith("//") ||
+    href.includes("\\") ||
+    /\s/.test(href)
+  ) {
+    return { valid: false, canonicalUrl: href, reason: "Malformed or unapproved external URL" };
   }
 
   // Ensure leading slash
-  if (!href.startsWith("/") && !href.startsWith("http://") && !href.startsWith("https://")) {
+  if (!href.startsWith("/")) {
     href = `/${href}`;
   }
 
   // Separate hash fragment if present
-  let [pathPart, hashPart] = href.split("#");
+  const [rawPathPart, hashPart] = href.split("#");
+  let pathPart = rawPathPart.replace(/\/{2,}/g, "/");
   // Remove trailing slashes (except root)
-  if (pathPart.length > 1 && pathPart.endsWith("/")) {
-    pathPart = pathPart.slice(0, -1);
+  if (pathPart.length > 1) {
+    pathPart = pathPart.replace(/\/+$/, "") || "/";
+  }
+
+  // 2. Reject admin, API, or direct media file paths
+  const lowerPath = pathPart.toLowerCase();
+  if (
+    lowerPath === "/admin" ||
+    lowerPath.startsWith("/admin/") ||
+    lowerPath === "/api" ||
+    lowerPath.startsWith("/api/")
+  ) {
+    return { valid: false, canonicalUrl: pathPart, reason: "Admin/API routes are excluded from public search" };
+  }
+
+  if (/\.(webp|jpg|jpeg|png|svg|pdf|mp4|zip)$/i.test(pathPart)) {
+    return { valid: false, canonicalUrl: pathPart, reason: "Direct media file asset is not a public page" };
+  }
+
+  // Validate every non-empty path segment has no embedded hostname/domain/dots
+  const pathSegments = pathPart.split("/").filter(Boolean);
+  if (pathSegments.some((seg) => !isSafeRouteSegment(seg))) {
+    return {
+      valid: false,
+      canonicalUrl: pathPart,
+      reason: "Path contains malformed or hostname-like segment",
+    };
+  }
+
+  // 2b. Check Public Blog Routes (/blog, /blog/[slug], /blog/category/[slug], /blog/tag/[slug])
+  if (pathSegments[0]?.toLowerCase() === "blog") {
+    if (pathSegments.length === 1) {
+      return { valid: true, canonicalUrl: "/blog" };
+    }
+
+    if (pathSegments.length === 2) {
+      const postSlug = pathSegments[1].toLowerCase();
+      if (!isValidBlogSlugSegment(postSlug) || RESERVED_BLOG_TOP_SEGMENTS.has(postSlug)) {
+        return {
+          valid: false,
+          canonicalUrl: pathPart,
+          reason: "Invalid, reserved, or non-public blog path",
+        };
+      }
+      return { valid: true, canonicalUrl: `/blog/${postSlug}` };
+    }
+
+    if (pathSegments.length === 3) {
+      const section = pathSegments[1].toLowerCase();
+      const termSlug = pathSegments[2].toLowerCase();
+      if (
+        (section === "category" || section === "tag") &&
+        isValidBlogSlugSegment(termSlug) &&
+        !RESERVED_BLOG_ARCHIVE_SLUGS.has(termSlug)
+      ) {
+        return { valid: true, canonicalUrl: `/blog/${section}/${termSlug}` };
+      }
+      return {
+        valid: false,
+        canonicalUrl: pathPart,
+        reason: "Invalid or unsupported blog archive/sub-route",
+      };
+    }
+
+    return {
+      valid: false,
+      canonicalUrl: pathPart,
+      reason: "Unsupported nested blog path",
+    };
   }
 
   // 3. Resolve Legacy / Known Redirects
@@ -186,17 +320,18 @@ export function resolveCanonicalUrl(
     return { valid: true, canonicalUrl: pathPart };
   }
 
-  // 9. Check News & Notices (/news/[slug], /notices/[slug])
-  if (pathPart.startsWith("/news/") || pathPart.startsWith("/notices/")) {
+  // 9. Check News, Notices, Events, Gallery & Faculty Detail Routes
+  if (
+    pathPart.startsWith("/news/") ||
+    pathPart.startsWith("/notices/") ||
+    pathPart.startsWith("/events/") ||
+    pathPart.startsWith("/gallery/") ||
+    pathPart.startsWith("/faculty/")
+  ) {
     return { valid: true, canonicalUrl: pathPart };
   }
 
-  // 10. Valid external URLs (if explicitly intentional)
-  if (rawHref.startsWith("https://admissions.geetauniversity.edu.in")) {
-    return { valid: true, canonicalUrl: rawHref };
-  }
-
-  // 11. Generic Top-Level Dynamic Slugs (e.g. /[slug] from Page model)
+  // 10. Generic Top-Level Dynamic Slugs (e.g. /[slug] from Page model)
   if (pathPart.split("/").length === 2) {
     return { valid: true, canonicalUrl: pathPart };
   }

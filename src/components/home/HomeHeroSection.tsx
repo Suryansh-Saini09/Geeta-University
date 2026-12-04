@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
+import MerittoEnquiryWidget from "@/components/integrations/MerittoEnquiryWidget";
+import { useMerittoStore } from "@/components/integrations/merittoStore";
 
 /* =========================================================
    HERO BACKGROUND DRONE SHOTS
@@ -62,6 +64,7 @@ interface HomeHeroSectionProps {
 }
 
 export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
+  const { activeSlot, openDrawer } = useMerittoStore();
   const [isOpen, setIsOpen] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [nextVideoPreload, setNextVideoPreload] = useState(false);
@@ -171,7 +174,7 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   };
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-[#0A1F44]">
+    <section className="relative flex min-h-[calc(100dvh-var(--navbar-height,118px))] flex-col justify-center overflow-hidden bg-[#0A1F44]">
       {/* =====================================================
           CINEMATIC BACKGROUND VIDEO ARCHITECTURE (DUAL LOOP)
       ===================================================== */}
@@ -234,86 +237,123 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
       </div>
 
       {/* =====================================================
-          MAIN HERO CONTENT (LEFT-ALIGNED ADMISSIONS HIERARCHY)
+          MAIN HERO CONTENT (LEFT-ALIGNED ADMISSIONS HIERARCHY + RIGHT ENQUIRY FORM)
       ===================================================== */}
-      <div className="gu-container relative z-20 flex w-full flex-1 flex-col justify-center pb-16 pt-28 sm:pt-36 lg:pt-40">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-2xl sm:max-w-3xl"
-        >
-          {/* 1. ADMISSIONS PILL STATUS */}
-          <motion.div variants={itemVariants} className="mb-6">
-            <a
-              href={applyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 p-1 pr-4 sm:pr-5 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#E8871A] hover:bg-white/20 active:translate-y-0"
-            >
-              {/* Badge */}
-              <span className="flex items-center gap-2 rounded-full bg-[#E8871A] px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-                </span>
-                <span>{applyBadge}</span>
-              </span>
-
-              {/* Status Text */}
-              <span className="text-xs sm:text-sm font-semibold tracking-wider text-white transition-colors group-hover:text-amber-100">
-                {applyText}
-              </span>
-
-              {/* Arrow Indicator */}
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:bg-[#E8871A]">
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </span>
-            </a>
-          </motion.div>
-
-          {/* 2. MAIN HEADLINE */}
-          <motion.h1
-            variants={itemVariants}
-            className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold leading-[1.08] tracking-tight drop-shadow-[0_4px_16px_rgba(10,31,68,0.7)]"
-          >
-            <span className="text-white block">{headline}</span>
-            <span className="text-[#E8871A] block mt-1">{highlightedHeadline}</span>
-          </motion.h1>
-
-          {/* 3. SUPPORTING DESCRIPTION */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-200 font-sans drop-shadow-[0_2px_8px_rgba(10,31,68,0.6)]"
-          >
-            {description}
-          </motion.p>
-
-          {/* 4. PRIMARY + SECONDARY CTA BUTTONS */}
+      <div className="gu-container relative z-20 flex w-full flex-1 flex-col justify-center py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+          {/* Left Column: Hero Headline, Description & Action CTAs */}
           <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="w-full lg:col-span-7 xl:col-span-7"
           >
-            <Link
-              href={primaryUrl}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E8871A] px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-[#0A1F44] shadow-lg shadow-[#E8871A]/25 transition-all duration-300 hover:bg-amber-500 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span>{primaryLabel}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            {/* 1. ADMISSIONS PILL STATUS */}
+            <motion.div variants={itemVariants} className="mb-6">
+              <a
+                href={applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 p-1 pr-4 sm:pr-5 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#E8871A] hover:bg-white/20 active:translate-y-0"
+              >
+                {/* Badge */}
+                <span className="flex items-center gap-2 rounded-full bg-[#E8871A] px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                  </span>
+                  <span>{applyBadge}</span>
+                </span>
 
-            <button
-              type="button"
-              onClick={() => setIsOpen(true)}
-              className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0"
+                {/* Status Text */}
+                <span className="text-xs sm:text-sm font-semibold tracking-wider text-white transition-colors group-hover:text-amber-100">
+                  {applyText}
+                </span>
+
+                {/* Arrow Indicator */}
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:bg-[#E8871A]">
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            </motion.div>
+
+            {/* 2. MAIN HEADLINE */}
+            <motion.h1
+              variants={itemVariants}
+              className="font-serif text-[clamp(2rem,4.5vw,4.25rem)] font-bold leading-[1.1] tracking-tight drop-shadow-[0_4px_16px_rgba(10,31,68,0.7)] break-words"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0A1F44] transition-colors group-hover:bg-[#E8871A] group-hover:text-white">
-                <Play className="h-2.5 w-2.5 ml-0.5 fill-current" />
-              </span>
-              <span>{secondaryLabel}</span>
-            </button>
+              <span className="text-white block">{headline}</span>
+              <span className="text-[#E8871A] block mt-1">{highlightedHeadline}</span>
+            </motion.h1>
+
+            {/* 3. SUPPORTING DESCRIPTION */}
+            <motion.p
+              variants={itemVariants}
+              className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-slate-200 font-sans drop-shadow-[0_2px_8px_rgba(10,31,68,0.6)]"
+            >
+              {description}
+            </motion.p>
+
+            {/* 4. PRIMARY + SECONDARY CTA BUTTONS */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+            >
+              <Link
+                href={primaryUrl}
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E8871A] px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-[#0A1F44] shadow-lg shadow-[#E8871A]/25 transition-all duration-300 hover:bg-amber-500 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span>{primaryLabel}</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(true)}
+                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0A1F44] transition-colors group-hover:bg-[#E8871A] group-hover:text-white">
+                  <Play className="h-2.5 w-2.5 ml-0.5 fill-current" />
+                </span>
+                <span>{secondaryLabel}</span>
+              </button>
+            </motion.div>
           </motion.div>
-        </motion.div>
+
+          {/* Right Column: Enquiry Widget Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="w-full max-w-[430px] rounded-3xl border border-white/80 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.36),0_2px_6px_rgba(16,32,58,0.08)] overflow-hidden transition-all duration-300">
+              {activeSlot !== "inline" ? (
+                <div className="px-6 py-16 flex flex-col items-center justify-center text-center">
+                  <div className="h-12 w-12 rounded-full bg-[#E8871A]/10 text-[#E8871A] flex items-center justify-center mb-3">
+                    <Sparkles className="h-6 w-6 text-[#E8871A]" />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-[#0A1F44]">
+                    Application Form Active
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 max-w-[220px] leading-relaxed">
+                    The admissions portal is currently open in the center popup.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={openDrawer}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0A1F44] px-4 py-2 text-xs font-semibold text-white hover:bg-[#E8871A] transition-colors cursor-pointer"
+                  >
+                    <span>View Active Form</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              ) : (
+                <MerittoEnquiryWidget />
+              )}
+            </div>
+          </motion.div>
+        </div>
       </div>
 
       {/* =====================================================

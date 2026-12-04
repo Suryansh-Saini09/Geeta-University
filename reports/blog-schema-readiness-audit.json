@@ -1,0 +1,3661 @@
+{
+  "generatedAt": "2026-12-02T12:54:16.025Z",
+  "auditPhase": "Phase 5A — Next.js Blog Database Schema Readiness Audit",
+  "readOnlyCompliance": {
+    "prismaSchemaValidated": true,
+    "prismaMigrateCommandsExecuted": false,
+    "databaseMutatingSqlExecuted": false,
+    "wordpressDbConnected": false,
+    "schemaOrCodeModified": false,
+    "credentialsRedacted": true
+  },
+  "databaseEnvironment": {
+    "databaseName": "u232028417_Geeta_Next",
+    "serverVersion": "11.8.9-MariaDB-log",
+    "defaultCharset": "utf8mb4",
+    "defaultCollation": "utf8mb4_unicode_ci",
+    "defaultEngine": "InnoDB",
+    "lowerCaseTableNames": 0,
+    "totalExistingTables": 44,
+    "existingBlogTablesCount": 0
+  },
+  "prismaBlogModelsCount": 14,
+  "prismaBlogModels": [
+    {
+      "modelName": "BlogAuthor",
+      "physicalTableName": "BlogAuthor",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpUserId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpUserLogin",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpUserNicename",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "slug",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "displayName",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "firstName",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "lastName",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "email",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "bio",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "avatarUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "websiteUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "socialLinks",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpRoleRaw",
+          "mysqlType": "VARCHAR(128)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "adminUserId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "isLegacyOnly",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "true"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogAuthor_wpUserId_key",
+          "columns": [
+            "wpUserId"
+          ]
+        },
+        {
+          "name": "BlogAuthor_slug_key",
+          "columns": [
+            "slug"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogAuthor_adminUserId_idx",
+          "columns": [
+            "adminUserId"
+          ]
+        },
+        {
+          "name": "BlogAuthor_displayName_idx",
+          "columns": [
+            "displayName"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogAuthor_adminUserId_fkey",
+          "columns": [
+            "adminUserId"
+          ],
+          "referencedTable": "AdminUser",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogMedia",
+      "physicalTableName": "BlogMedia",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpAttachmentId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpParentPostId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpGuid",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "fileName",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "originalRelativePath",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "originalUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "storageKey",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "publicPath",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "mimeType",
+          "mysqlType": "VARCHAR(128)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "sizeBytes",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "width",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "height",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "sha256",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "altText",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "caption",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "description",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpAttachmentMetaRaw",
+          "mysqlType": "LONGTEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "derivatives",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "copyStatus",
+          "mysqlType": "ENUM('PENDING', 'COPIED', 'VERIFIED', 'MISSING_SOURCE', 'FAILED')",
+          "nullable": false,
+          "defaultValue": "'PENDING'"
+        },
+        {
+          "name": "mediaAssetId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "uploadedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogMedia_wpAttachmentId_key",
+          "columns": [
+            "wpAttachmentId"
+          ]
+        },
+        {
+          "name": "BlogMedia_storageKey_key",
+          "columns": [
+            "storageKey"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogMedia_wpParentPostId_idx",
+          "columns": [
+            "wpParentPostId"
+          ]
+        },
+        {
+          "name": "BlogMedia_mimeType_idx",
+          "columns": [
+            "mimeType"
+          ]
+        },
+        {
+          "name": "BlogMedia_copyStatus_idx",
+          "columns": [
+            "copyStatus"
+          ]
+        },
+        {
+          "name": "BlogMedia_sha256_idx",
+          "columns": [
+            "sha256"
+          ]
+        },
+        {
+          "name": "BlogMedia_mediaAssetId_idx",
+          "columns": [
+            "mediaAssetId"
+          ]
+        },
+        {
+          "name": "BlogMedia_originalRelativePath_idx",
+          "columns": [
+            "originalRelativePath"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogMedia_mediaAssetId_fkey",
+          "columns": [
+            "mediaAssetId"
+          ],
+          "referencedTable": "MediaAsset",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogPost",
+      "physicalTableName": "BlogPost",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpPostId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpParentId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpGuid",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpOriginalSlug",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "slug",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "postType",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": false,
+          "defaultValue": "'post'"
+        },
+        {
+          "name": "title",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "excerpt",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "contentHtml",
+          "mysqlType": "LONGTEXT",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "contentFormat",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": false,
+          "defaultValue": "'wordpress-html'"
+        },
+        {
+          "name": "hasShortcodes",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "detectedShortcodes",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "detectedBlocks",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpStatusRaw",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "status",
+          "mysqlType": "ENUM('DRAFT', 'PENDING_REVIEW', 'SCHEDULED', 'PUBLISHED', 'PRIVATE', 'ARCHIVED', 'TRASHED')",
+          "nullable": false,
+          "defaultValue": "'DRAFT'"
+        },
+        {
+          "name": "authorId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "featuredMediaId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "publishedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpModifiedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "scheduledFor",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "commentStatus",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "pingStatus",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "menuOrder",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "seoTitle",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "seoDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "canonicalUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "noIndex",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "noFollow",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "ogTitle",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "ogDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "ogImageUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "ogType",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "twitterTitle",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "twitterDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "twitterImageUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "twitterCard",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "structuredData",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "seoPluginSource",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "legacySource",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": false,
+          "defaultValue": "'wordpress-blog-a'"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogPost_wpPostId_key",
+          "columns": [
+            "wpPostId"
+          ]
+        },
+        {
+          "name": "BlogPost_postType_slug_key",
+          "columns": [
+            "postType",
+            "slug"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogPost_slug_idx",
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "BlogPost_status_publishedAt_idx",
+          "columns": [
+            "status",
+            "publishedAt"
+          ]
+        },
+        {
+          "name": "BlogPost_postType_status_publishedAt_idx",
+          "columns": [
+            "postType",
+            "status",
+            "publishedAt"
+          ]
+        },
+        {
+          "name": "BlogPost_authorId_idx",
+          "columns": [
+            "authorId"
+          ]
+        },
+        {
+          "name": "BlogPost_featuredMediaId_idx",
+          "columns": [
+            "featuredMediaId"
+          ]
+        },
+        {
+          "name": "BlogPost_wpParentId_idx",
+          "columns": [
+            "wpParentId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogPost_authorId_fkey",
+          "columns": [
+            "authorId"
+          ],
+          "referencedTable": "BlogAuthor",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogPost_featuredMediaId_fkey",
+          "columns": [
+            "featuredMediaId"
+          ],
+          "referencedTable": "BlogMedia",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogTaxonomy",
+      "physicalTableName": "BlogTaxonomy",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "key",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "label",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "description",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "hierarchical",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "isPublic",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "true"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogTaxonomy_key_key",
+          "columns": [
+            "key"
+          ]
+        }
+      ],
+      "indexes": [],
+      "foreignKeys": []
+    },
+    {
+      "modelName": "BlogTerm",
+      "physicalTableName": "BlogTerm",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpTermId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "name",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "slug",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "termGroup",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogTerm_wpTermId_key",
+          "columns": [
+            "wpTermId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogTerm_slug_idx",
+          "columns": [
+            "slug"
+          ]
+        },
+        {
+          "name": "BlogTerm_name_idx",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "modelName": "BlogTermMeta",
+      "physicalTableName": "BlogTermMeta",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "termId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpMetaId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "metaKey",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "metaValue",
+          "mysqlType": "LONGTEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "isSerializedPhp",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogTermMeta_wpMetaId_key",
+          "columns": [
+            "wpMetaId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogTermMeta_termId_metaKey_idx",
+          "columns": [
+            "termId",
+            "metaKey"
+          ]
+        },
+        {
+          "name": "BlogTermMeta_metaKey_idx",
+          "columns": [
+            "metaKey"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogTermMeta_termId_fkey",
+          "columns": [
+            "termId"
+          ],
+          "referencedTable": "BlogTerm",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogTermTaxonomy",
+      "physicalTableName": "BlogTermTaxonomy",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpTermTaxonomyId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "taxonomyId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "termId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "taxonomyType",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "description",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "parentId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpParentTermId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "count",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "seoTitle",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "seoDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogTermTaxonomy_wpTermTaxonomyId_key",
+          "columns": [
+            "wpTermTaxonomyId"
+          ]
+        },
+        {
+          "name": "BlogTermTaxonomy_taxonomyType_termId_key",
+          "columns": [
+            "taxonomyType",
+            "termId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogTermTaxonomy_taxonomyId_idx",
+          "columns": [
+            "taxonomyId"
+          ]
+        },
+        {
+          "name": "BlogTermTaxonomy_termId_idx",
+          "columns": [
+            "termId"
+          ]
+        },
+        {
+          "name": "BlogTermTaxonomy_taxonomyType_idx",
+          "columns": [
+            "taxonomyType"
+          ]
+        },
+        {
+          "name": "BlogTermTaxonomy_parentId_idx",
+          "columns": [
+            "parentId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogTermTaxonomy_taxonomyId_fkey",
+          "columns": [
+            "taxonomyId"
+          ],
+          "referencedTable": "BlogTaxonomy",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogTermTaxonomy_termId_fkey",
+          "columns": [
+            "termId"
+          ],
+          "referencedTable": "BlogTerm",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogTermTaxonomy_parentId_fkey",
+          "columns": [
+            "parentId"
+          ],
+          "referencedTable": "BlogTermTaxonomy",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogPostTaxonomy",
+      "physicalTableName": "BlogPostTaxonomy",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "postId",
+        "termTaxonomyId"
+      ],
+      "fields": [
+        {
+          "name": "postId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "termTaxonomyId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "termOrder",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "isPrimary",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        }
+      ],
+      "uniqueConstraints": [],
+      "indexes": [
+        {
+          "name": "BlogPostTaxonomy_termTaxonomyId_idx",
+          "columns": [
+            "termTaxonomyId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogPostTaxonomy_postId_fkey",
+          "columns": [
+            "postId"
+          ],
+          "referencedTable": "BlogPost",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogPostTaxonomy_termTaxonomyId_fkey",
+          "columns": [
+            "termTaxonomyId"
+          ],
+          "referencedTable": "BlogTermTaxonomy",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogPostMeta",
+      "physicalTableName": "BlogPostMeta",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "postId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpMetaId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpPostId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "metaKey",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "metaValue",
+          "mysqlType": "LONGTEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "isSerializedPhp",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "isMapped",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogPostMeta_wpMetaId_key",
+          "columns": [
+            "wpMetaId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogPostMeta_postId_metaKey_idx",
+          "columns": [
+            "postId",
+            "metaKey"
+          ]
+        },
+        {
+          "name": "BlogPostMeta_metaKey_idx",
+          "columns": [
+            "metaKey"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogPostMeta_postId_fkey",
+          "columns": [
+            "postId"
+          ],
+          "referencedTable": "BlogPost",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogPostRevision",
+      "physicalTableName": "BlogPostRevision",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "postId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpRevisionId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpParentPostId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpPostType",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpStatusRaw",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "revisionNumber",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "1"
+        },
+        {
+          "name": "isAutosave",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "title",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "slug",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "excerpt",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "contentHtml",
+          "mysqlType": "LONGTEXT",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "snapshot",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "note",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "authorId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdByAdminId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpCreatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpModifiedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogPostRevision_wpRevisionId_key",
+          "columns": [
+            "wpRevisionId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogPostRevision_postId_createdAt_idx",
+          "columns": [
+            "postId",
+            "createdAt"
+          ]
+        },
+        {
+          "name": "BlogPostRevision_wpParentPostId_idx",
+          "columns": [
+            "wpParentPostId"
+          ]
+        },
+        {
+          "name": "BlogPostRevision_authorId_idx",
+          "columns": [
+            "authorId"
+          ]
+        },
+        {
+          "name": "BlogPostRevision_createdByAdminId_idx",
+          "columns": [
+            "createdByAdminId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogPostRevision_postId_fkey",
+          "columns": [
+            "postId"
+          ],
+          "referencedTable": "BlogPost",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogPostRevision_authorId_fkey",
+          "columns": [
+            "authorId"
+          ],
+          "referencedTable": "BlogAuthor",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogPostRevision_createdByAdminId_fkey",
+          "columns": [
+            "createdByAdminId"
+          ],
+          "referencedTable": "AdminUser",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogComment",
+      "physicalTableName": "BlogComment",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "postId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpCommentId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpPostId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "parentId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpParentId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "authorName",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "authorEmail",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "authorUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "authorIp",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "userAgent",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpUserId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "content",
+          "mysqlType": "TEXT",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "status",
+          "mysqlType": "ENUM('APPROVED', 'PENDING', 'SPAM', 'TRASHED')",
+          "nullable": false,
+          "defaultValue": "'PENDING'"
+        },
+        {
+          "name": "wpApprovedRaw",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "commentType",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": false,
+          "defaultValue": "'comment'"
+        },
+        {
+          "name": "commentedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogComment_wpCommentId_key",
+          "columns": [
+            "wpCommentId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogComment_postId_status_commentedAt_idx",
+          "columns": [
+            "postId",
+            "status",
+            "commentedAt"
+          ]
+        },
+        {
+          "name": "BlogComment_parentId_idx",
+          "columns": [
+            "parentId"
+          ]
+        },
+        {
+          "name": "BlogComment_wpPostId_idx",
+          "columns": [
+            "wpPostId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogComment_postId_fkey",
+          "columns": [
+            "postId"
+          ],
+          "referencedTable": "BlogPost",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogComment_parentId_fkey",
+          "columns": [
+            "parentId"
+          ],
+          "referencedTable": "BlogComment",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogCommentMeta",
+      "physicalTableName": "BlogCommentMeta",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "commentId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpMetaId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "wpCommentId",
+          "mysqlType": "INTEGER",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "metaKey",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "metaValue",
+          "mysqlType": "LONGTEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "isSerializedPhp",
+          "mysqlType": "BOOLEAN",
+          "nullable": false,
+          "defaultValue": "false"
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [
+        {
+          "name": "BlogCommentMeta_wpMetaId_key",
+          "columns": [
+            "wpMetaId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "BlogCommentMeta_commentId_metaKey_idx",
+          "columns": [
+            "commentId",
+            "metaKey"
+          ]
+        },
+        {
+          "name": "BlogCommentMeta_metaKey_idx",
+          "columns": [
+            "metaKey"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogCommentMeta_commentId_fkey",
+          "columns": [
+            "commentId"
+          ],
+          "referencedTable": "BlogComment",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "RESTRICT",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogSettings",
+      "physicalTableName": "BlogSettings",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": "'default'"
+        },
+        {
+          "name": "blogTitle",
+          "mysqlType": "VARCHAR(255)",
+          "nullable": false,
+          "defaultValue": "'Geeta University Blog'"
+        },
+        {
+          "name": "blogDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "heroMediaId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "featuredPostId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "featuredCategoryId",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "postsPerPage",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "12"
+        },
+        {
+          "name": "seoTitle",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "seoDescription",
+          "mysqlType": "TEXT",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "ogImageUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "legacySiteUrl",
+          "mysqlType": "VARCHAR(512)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [],
+      "indexes": [
+        {
+          "name": "BlogSettings_heroMediaId_idx",
+          "columns": [
+            "heroMediaId"
+          ]
+        },
+        {
+          "name": "BlogSettings_featuredPostId_idx",
+          "columns": [
+            "featuredPostId"
+          ]
+        },
+        {
+          "name": "BlogSettings_featuredCategoryId_idx",
+          "columns": [
+            "featuredCategoryId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "constraintName": "BlogSettings_heroMediaId_fkey",
+          "columns": [
+            "heroMediaId"
+          ],
+          "referencedTable": "BlogMedia",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogSettings_featuredPostId_fkey",
+          "columns": [
+            "featuredPostId"
+          ],
+          "referencedTable": "BlogPost",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        },
+        {
+          "constraintName": "BlogSettings_featuredCategoryId_fkey",
+          "columns": [
+            "featuredCategoryId"
+          ],
+          "referencedTable": "BlogTermTaxonomy",
+          "referencedColumns": [
+            "id"
+          ],
+          "onDelete": "SET NULL",
+          "onUpdate": "CASCADE"
+        }
+      ]
+    },
+    {
+      "modelName": "BlogMigrationRun",
+      "physicalTableName": "BlogMigrationRun",
+      "explicitTableMap": null,
+      "explicitColumnMaps": [],
+      "primaryKey": [
+        "id"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "mysqlType": "VARCHAR(191)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "mode",
+          "mysqlType": "VARCHAR(32)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "status",
+          "mysqlType": "ENUM('RUNNING', 'DRY_RUN_COMPLETED', 'COMPLETED', 'PARTIAL', 'FAILED')",
+          "nullable": false,
+          "defaultValue": "'RUNNING'"
+        },
+        {
+          "name": "sourceIdentifier",
+          "mysqlType": "VARCHAR(128)",
+          "nullable": false,
+          "defaultValue": null
+        },
+        {
+          "name": "wpTablePrefix",
+          "mysqlType": "VARCHAR(64)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "recordsExamined",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "recordsImported",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "recordsUpdated",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "recordsSkipped",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "recordsFailed",
+          "mysqlType": "INTEGER",
+          "nullable": false,
+          "defaultValue": "0"
+        },
+        {
+          "name": "summary",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "warnings",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "errors",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "checkpoint",
+          "mysqlType": "JSON",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "startedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "completedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": true,
+          "defaultValue": null
+        },
+        {
+          "name": "createdAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "updatedAt",
+          "mysqlType": "DATETIME(3)",
+          "nullable": false,
+          "defaultValue": null
+        }
+      ],
+      "uniqueConstraints": [],
+      "indexes": [
+        {
+          "name": "BlogMigrationRun_mode_status_idx",
+          "columns": [
+            "mode",
+            "status"
+          ]
+        },
+        {
+          "name": "BlogMigrationRun_startedAt_idx",
+          "columns": [
+            "startedAt"
+          ]
+        }
+      ],
+      "foreignKeys": []
+    }
+  ],
+  "existingDatabaseTables": [
+    {
+      "tableName": "AdminSession",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 50,
+      "columnsCount": 8,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "AdminUser",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 2,
+      "columnsCount": 9,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "AdmissionCycle",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 8,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "AuditLog",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 634,
+      "columnsCount": 10,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "AwardRanking",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 6,
+      "columnsCount": 12,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ContactSubmission",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 14,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ContentRevision",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 6,
+      "indexesCount": 4,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "Department",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 11,
+      "columnsCount": 14,
+      "indexesCount": 5,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "Download",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 11,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "Event",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 2,
+      "columnsCount": 13,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "FacultyMember",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 26,
+      "columnsCount": 14,
+      "indexesCount": 5,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "FacultyProgram",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 2,
+      "indexesCount": 2,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "FeeSchedule",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 2,
+      "columnsCount": 9,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "GalleryAlbum",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 2,
+      "columnsCount": 9,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "GalleryImage",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 14,
+      "columnsCount": 6,
+      "indexesCount": 3,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "GovernanceDocument",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 9,
+      "columnsCount": 11,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "HeroBanner",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 12,
+      "indexesCount": 3,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "IndustryPartner",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 10,
+      "columnsCount": 8,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "LeadershipMember",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 6,
+      "columnsCount": 12,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "MediaAsset",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 36,
+      "columnsCount": 13,
+      "indexesCount": 5,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "NavigationItem",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 47,
+      "columnsCount": 14,
+      "indexesCount": 3,
+      "foreignKeysCount": 2
+    },
+    {
+      "tableName": "NavigationMenu",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 2,
+      "columnsCount": 6,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "NewsArticle",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 1,
+      "columnsCount": 10,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "Notice",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 1,
+      "columnsCount": 11,
+      "indexesCount": 4,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "Page",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 36,
+      "columnsCount": 12,
+      "indexesCount": 7,
+      "foreignKeysCount": 3
+    },
+    {
+      "tableName": "PageSection",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 196,
+      "columnsCount": 10,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "PlacementRecord",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 0,
+      "columnsCount": 8,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "Program",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 58,
+      "columnsCount": 17,
+      "indexesCount": 6,
+      "foreignKeysCount": 3
+    },
+    {
+      "tableName": "ProgramAlias",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 1,
+      "columnsCount": 4,
+      "indexesCount": 3,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "ProgramFee",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 142,
+      "columnsCount": 21,
+      "indexesCount": 6,
+      "foreignKeysCount": 3
+    },
+    {
+      "tableName": "Recognition",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 4,
+      "columnsCount": 10,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "Recruiter",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 28,
+      "columnsCount": 8,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ScholarshipAdditionalCharge",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 8,
+      "columnsCount": 11,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ScholarshipFAQ",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 4,
+      "columnsCount": 9,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ScholarshipPredictorSetting",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 1,
+      "columnsCount": 28,
+      "indexesCount": 1,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ScholarshipRule",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 8,
+      "columnsCount": 13,
+      "indexesCount": 3,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "ScholarshipSlab",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 48,
+      "columnsCount": 10,
+      "indexesCount": 2,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "ScholarshipSubcategory",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 23,
+      "columnsCount": 10,
+      "indexesCount": 2,
+      "foreignKeysCount": 1
+    },
+    {
+      "tableName": "search_documents",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 112,
+      "columnsCount": 11,
+      "indexesCount": 4,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "SeoMetadata",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 100,
+      "columnsCount": 11,
+      "indexesCount": 1,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "SiteSetting",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 10,
+      "columnsCount": 7,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "StarPerformance",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 8,
+      "columnsCount": 8,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "Testimonial",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 12,
+      "columnsCount": 10,
+      "indexesCount": 2,
+      "foreignKeysCount": 0
+    },
+    {
+      "tableName": "_prisma_migrations",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_unicode_ci",
+      "estimatedRows": 1,
+      "columnsCount": 8,
+      "indexesCount": 1,
+      "foreignKeysCount": 0
+    }
+  ],
+  "keyApplicationTablesSnapshot": {
+    "AdminUser": {
+      "rowCount": 2,
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "PRI"
+        },
+        {
+          "name": "name",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "email",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "UNI"
+        },
+        {
+          "name": "passwordHash",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "role",
+          "type": "enum('SUPER_ADMIN','ADMIN','EDITOR')",
+          "nullable": false,
+          "defaultValue": "'EDITOR'",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "enum('ACTIVE','INVITED','SUSPENDED')",
+          "nullable": false,
+          "defaultValue": "'INVITED'",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "lastLoginAt",
+          "type": "datetime(3)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": "current_timestamp(3)",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "updatedAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": null,
+          "collation": null,
+          "key": ""
+        }
+      ],
+      "indexes": [
+        {
+          "indexName": "AdminUser_email_key",
+          "unique": true,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "indexName": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "outgoingForeignKeys": [],
+      "incomingForeignKeys": [
+        {
+          "CONSTRAINT_NAME": "AdminSession_userId_fkey",
+          "TABLE_NAME": "AdminSession",
+          "COLUMN_NAME": "userId",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "CASCADE"
+        },
+        {
+          "CONSTRAINT_NAME": "AuditLog_actorId_fkey",
+          "TABLE_NAME": "AuditLog",
+          "COLUMN_NAME": "actorId",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "ContentRevision_createdById_fkey",
+          "TABLE_NAME": "ContentRevision",
+          "COLUMN_NAME": "createdById",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "MediaAsset_createdById_fkey",
+          "TABLE_NAME": "MediaAsset",
+          "COLUMN_NAME": "createdById",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Page_createdById_fkey",
+          "TABLE_NAME": "Page",
+          "COLUMN_NAME": "createdById",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Page_updatedById_fkey",
+          "TABLE_NAME": "Page",
+          "COLUMN_NAME": "updatedById",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        }
+      ]
+    },
+    "AdminSession": {
+      "rowCount": 50,
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "PRI"
+        },
+        {
+          "name": "userId",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "MUL"
+        },
+        {
+          "name": "tokenHash",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "UNI"
+        },
+        {
+          "name": "userAgent",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "ipAddress",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "expiresAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": null,
+          "collation": null,
+          "key": "MUL"
+        },
+        {
+          "name": "revokedAt",
+          "type": "datetime(3)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": "current_timestamp(3)",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        }
+      ],
+      "indexes": [
+        {
+          "indexName": "AdminSession_expiresAt_idx",
+          "unique": false,
+          "columns": [
+            "expiresAt"
+          ]
+        },
+        {
+          "indexName": "AdminSession_tokenHash_key",
+          "unique": true,
+          "columns": [
+            "tokenHash"
+          ]
+        },
+        {
+          "indexName": "AdminSession_userId_idx",
+          "unique": false,
+          "columns": [
+            "userId"
+          ]
+        },
+        {
+          "indexName": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "outgoingForeignKeys": [
+        {
+          "CONSTRAINT_NAME": "AdminSession_userId_fkey",
+          "TABLE_NAME": "AdminSession",
+          "COLUMN_NAME": "userId",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "CASCADE"
+        }
+      ],
+      "incomingForeignKeys": []
+    },
+    "MediaAsset": {
+      "rowCount": 36,
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "PRI"
+        },
+        {
+          "name": "fileName",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "storageKey",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "UNI"
+        },
+        {
+          "name": "url",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "mimeType",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "MUL"
+        },
+        {
+          "name": "sizeBytes",
+          "type": "int(11)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "width",
+          "type": "int(11)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "height",
+          "type": "int(11)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "altText",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "caption",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "createdById",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "MUL"
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": "current_timestamp(3)",
+          "charset": null,
+          "collation": null,
+          "key": "MUL"
+        },
+        {
+          "name": "updatedAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": null,
+          "collation": null,
+          "key": ""
+        }
+      ],
+      "indexes": [
+        {
+          "indexName": "MediaAsset_createdAt_idx",
+          "unique": false,
+          "columns": [
+            "createdAt"
+          ]
+        },
+        {
+          "indexName": "MediaAsset_createdById_fkey",
+          "unique": false,
+          "columns": [
+            "createdById"
+          ]
+        },
+        {
+          "indexName": "MediaAsset_mimeType_idx",
+          "unique": false,
+          "columns": [
+            "mimeType"
+          ]
+        },
+        {
+          "indexName": "MediaAsset_storageKey_key",
+          "unique": true,
+          "columns": [
+            "storageKey"
+          ]
+        },
+        {
+          "indexName": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "outgoingForeignKeys": [
+        {
+          "CONSTRAINT_NAME": "MediaAsset_createdById_fkey",
+          "TABLE_NAME": "MediaAsset",
+          "COLUMN_NAME": "createdById",
+          "REFERENCED_TABLE_NAME": "AdminUser",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        }
+      ],
+      "incomingForeignKeys": [
+        {
+          "CONSTRAINT_NAME": "Department_heroImageId_fkey",
+          "TABLE_NAME": "Department",
+          "COLUMN_NAME": "heroImageId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Download_mediaId_fkey",
+          "TABLE_NAME": "Download",
+          "COLUMN_NAME": "mediaId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "FacultyMember_portraitId_fkey",
+          "TABLE_NAME": "FacultyMember",
+          "COLUMN_NAME": "portraitId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "GalleryImage_mediaId_fkey",
+          "TABLE_NAME": "GalleryImage",
+          "COLUMN_NAME": "mediaId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "CASCADE"
+        },
+        {
+          "CONSTRAINT_NAME": "HeroBanner_mediaId_fkey",
+          "TABLE_NAME": "HeroBanner",
+          "COLUMN_NAME": "mediaId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Program_heroImageId_fkey",
+          "TABLE_NAME": "Program",
+          "COLUMN_NAME": "heroImageId",
+          "REFERENCED_TABLE_NAME": "MediaAsset",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        }
+      ]
+    },
+    "SeoMetadata": {
+      "rowCount": 100,
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": "PRI"
+        },
+        {
+          "name": "title",
+          "type": "varchar(191)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "keywords",
+          "type": "longtext",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_bin",
+          "key": ""
+        },
+        {
+          "name": "canonical",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "ogTitle",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "ogImage",
+          "type": "varchar(191)",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_unicode_ci",
+          "key": ""
+        },
+        {
+          "name": "noIndex",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "defaultValue": "0",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": "current_timestamp(3)",
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "updatedAt",
+          "type": "datetime(3)",
+          "nullable": false,
+          "defaultValue": null,
+          "charset": null,
+          "collation": null,
+          "key": ""
+        },
+        {
+          "name": "translations",
+          "type": "longtext",
+          "nullable": true,
+          "defaultValue": "NULL",
+          "charset": "utf8mb4",
+          "collation": "utf8mb4_bin",
+          "key": ""
+        }
+      ],
+      "indexes": [
+        {
+          "indexName": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "outgoingForeignKeys": [],
+      "incomingForeignKeys": [
+        {
+          "CONSTRAINT_NAME": "Department_seoId_fkey",
+          "TABLE_NAME": "Department",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Event_seoId_fkey",
+          "TABLE_NAME": "Event",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "NewsArticle_seoId_fkey",
+          "TABLE_NAME": "NewsArticle",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Notice_seoId_fkey",
+          "TABLE_NAME": "Notice",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Page_seoId_fkey",
+          "TABLE_NAME": "Page",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        },
+        {
+          "CONSTRAINT_NAME": "Program_seoId_fkey",
+          "TABLE_NAME": "Program",
+          "COLUMN_NAME": "seoId",
+          "REFERENCED_TABLE_NAME": "SeoMetadata",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "CASCADE",
+          "DELETE_RULE": "SET NULL"
+        }
+      ]
+    }
+  },
+  "migrationHistoryAndDrift": {
+    "appliedMigrationsInDb": [
+      {
+        "migrationName": "20260929000000_mysql_init",
+        "startedAt": "2026-09-29 08:55:54.281",
+        "finishedAt": "2026-09-29 08:55:54.281",
+        "rolledBackAt": null,
+        "appliedStepsCount": 0
+      }
+    ],
+    "migrationFoldersOnDisk": [
+      "20260929000000_mysql_init",
+      "20261101_add_cms_section_visibility",
+      "20261202103000_add_blog_models"
+    ],
+    "unappliedMigrationFoldersOnDisk": [
+      "20261101_add_cms_section_visibility",
+      "20261202103000_add_blog_models"
+    ],
+    "initMigrationTablesCount": 25,
+    "nonBlogSchemaModelsCount": 43,
+    "liveApplicationTablesCount": 43,
+    "liveTablesNotInInitMigration": [
+      "AwardRanking",
+      "FeeSchedule",
+      "GovernanceDocument",
+      "IndustryPartner",
+      "LeadershipMember",
+      "PageSection",
+      "ProgramFee",
+      "Recognition",
+      "Recruiter",
+      "ScholarshipAdditionalCharge",
+      "ScholarshipFAQ",
+      "ScholarshipPredictorSetting",
+      "ScholarshipRule",
+      "ScholarshipSlab",
+      "ScholarshipSubcategory",
+      "search_documents",
+      "StarPerformance",
+      "Testimonial"
+    ],
+    "liveTablesMissingFromSchema": [],
+    "schemaModelsMissingFromLiveDb": [],
+    "unappliedVisibilityMigrationTable": [
+      "CmsSectionVisibility"
+    ],
+    "visTableExistsInLiveDb": false,
+    "visTableExistsInSchemaPrisma": false,
+    "nonBlogColumnDriftBetweenSchemaAndLiveDb": [],
+    "driftSummaryAssessment": "All 43 non-Blog Prisma models in prisma/schema.prisma match the 43 application tables in the live database. However, 18 of those 43 tables were applied out-of-band without migration folders after 20260929000000_mysql_init, AND an unrelated unapplied folder (20261101_add_cms_section_visibility for CmsSectionVisibility) sits on disk while neither existing in schema.prisma nor in the live DB."
+  },
+  "blogMigrationSqlAudit": {
+    "migrationFile": "prisma/migrations/20261202103000_add_blog_models/migration.sql",
+    "tablesCreatedCount": 14,
+    "tablesCreated": [
+      "BlogAuthor",
+      "BlogMedia",
+      "BlogPost",
+      "BlogTaxonomy",
+      "BlogTerm",
+      "BlogTermMeta",
+      "BlogTermTaxonomy",
+      "BlogPostTaxonomy",
+      "BlogPostMeta",
+      "BlogPostRevision",
+      "BlogComment",
+      "BlogCommentMeta",
+      "BlogSettings",
+      "BlogMigrationRun"
+    ],
+    "foreignKeysCount": 20,
+    "allFksCompatible": true,
+    "foreignKeyChecks": [
+      {
+        "table": "BlogAuthor",
+        "constraintName": "BlogAuthor_adminUserId_fkey",
+        "column": "adminUserId",
+        "referencedTable": "AdminUser",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogMedia",
+        "constraintName": "BlogMedia_mediaAssetId_fkey",
+        "column": "mediaAssetId",
+        "referencedTable": "MediaAsset",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPost",
+        "constraintName": "BlogPost_authorId_fkey",
+        "column": "authorId",
+        "referencedTable": "BlogAuthor",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPost",
+        "constraintName": "BlogPost_featuredMediaId_fkey",
+        "column": "featuredMediaId",
+        "referencedTable": "BlogMedia",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogTermMeta",
+        "constraintName": "BlogTermMeta_termId_fkey",
+        "column": "termId",
+        "referencedTable": "BlogTerm",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogTermTaxonomy",
+        "constraintName": "BlogTermTaxonomy_taxonomyId_fkey",
+        "column": "taxonomyId",
+        "referencedTable": "BlogTaxonomy",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogTermTaxonomy",
+        "constraintName": "BlogTermTaxonomy_termId_fkey",
+        "column": "termId",
+        "referencedTable": "BlogTerm",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogTermTaxonomy",
+        "constraintName": "BlogTermTaxonomy_parentId_fkey",
+        "column": "parentId",
+        "referencedTable": "BlogTermTaxonomy",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostTaxonomy",
+        "constraintName": "BlogPostTaxonomy_postId_fkey",
+        "column": "postId",
+        "referencedTable": "BlogPost",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostTaxonomy",
+        "constraintName": "BlogPostTaxonomy_termTaxonomyId_fkey",
+        "column": "termTaxonomyId",
+        "referencedTable": "BlogTermTaxonomy",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostMeta",
+        "constraintName": "BlogPostMeta_postId_fkey",
+        "column": "postId",
+        "referencedTable": "BlogPost",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostRevision",
+        "constraintName": "BlogPostRevision_postId_fkey",
+        "column": "postId",
+        "referencedTable": "BlogPost",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostRevision",
+        "constraintName": "BlogPostRevision_authorId_fkey",
+        "column": "authorId",
+        "referencedTable": "BlogAuthor",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogPostRevision",
+        "constraintName": "BlogPostRevision_createdByAdminId_fkey",
+        "column": "createdByAdminId",
+        "referencedTable": "AdminUser",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogComment",
+        "constraintName": "BlogComment_postId_fkey",
+        "column": "postId",
+        "referencedTable": "BlogPost",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogComment",
+        "constraintName": "BlogComment_parentId_fkey",
+        "column": "parentId",
+        "referencedTable": "BlogComment",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogCommentMeta",
+        "constraintName": "BlogCommentMeta_commentId_fkey",
+        "column": "commentId",
+        "referencedTable": "BlogComment",
+        "referencedColumn": "id",
+        "onDelete": "RESTRICT",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogSettings",
+        "constraintName": "BlogSettings_heroMediaId_fkey",
+        "column": "heroMediaId",
+        "referencedTable": "BlogMedia",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogSettings",
+        "constraintName": "BlogSettings_featuredPostId_fkey",
+        "column": "featuredPostId",
+        "referencedTable": "BlogPost",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      },
+      {
+        "table": "BlogSettings",
+        "constraintName": "BlogSettings_featuredCategoryId_fkey",
+        "column": "featuredCategoryId",
+        "referencedTable": "BlogTermTaxonomy",
+        "referencedColumn": "id",
+        "onDelete": "SET NULL",
+        "onUpdate": "CASCADE",
+        "targetExists": true,
+        "targetType": "varchar(191)",
+        "targetCollation": "utf8mb4_unicode_ci",
+        "targetEngine": "InnoDB",
+        "compatible": true
+      }
+    ],
+    "modifiesAnyExistingTable": false,
+    "altersAnyExistingColumn": false,
+    "deletesOrOverwritesAnyData": false,
+    "unexpectedStatements": [],
+    "maxIdentifierLength": 41,
+    "longestIdentifier": "BlogComment_postId_status_commentedAt_idx",
+    "identifiersExceeding64Chars": []
+  },
+  "existingRelationsAudit": {
+    "AdminUser": {
+      "existingRowCount": 2,
+      "modifiedByMigration": false,
+      "newBlogRelations": [
+        "BlogAuthor.adminUserId -> AdminUser.id (nullable, ON DELETE SET NULL, ON UPDATE CASCADE)",
+        "BlogPostRevision.createdByAdminId -> AdminUser.id (nullable, ON DELETE SET NULL, ON UPDATE CASCADE)"
+      ],
+      "requiresWordPressUsersAsAdmins": false
+    },
+    "AdminSession": {
+      "existingRowCount": 50,
+      "modifiedByMigration": false
+    },
+    "MediaAsset": {
+      "existingRowCount": 36,
+      "modifiedByMigration": false,
+      "newBlogRelations": [
+        "BlogMedia.mediaAssetId -> MediaAsset.id (nullable, ON DELETE SET NULL, ON UPDATE CASCADE)"
+      ],
+      "independentFromBlogMedia": true
+    },
+    "SeoMetadata": {
+      "existingRowCount": 100,
+      "modifiedByMigration": false
+    },
+    "unexpectedCascadingDeletes": false
+  },
+  "mediaStorageAudit": {
+    "storageDriverEnvVar": "MEDIA_STORAGE_DRIVER",
+    "storageDriverDefault": "local",
+    "supportedDrivers": [
+      "local",
+      "s3"
+    ],
+    "storageRootEnvVars": [
+      "MEDIA_STORAGE_ROOT",
+      "MEDIA_STORAGE_DIR"
+    ],
+    "productionRootRequirement": "Absolute path required when NODE_ENV=production (e.g. /home/u232028417/media_storage)",
+    "storageKeyRegex": "^[a-zA-Z0-9_\\-\\.\\/]+$",
+    "existingServingRoutes": [
+      "/api/media/[...key]",
+      "/uploads/[...path]"
+    ],
+    "legacyWordPressRoutePresent": false,
+    "legacyWordPressExpectedPathPrefix": "/blog/wp-content/uploads/...",
+    "proposedBlogMediaStorageKeyPattern": "blog-uploads/<year>/<month>/<filename>",
+    "totalWpStorageKeysChecked": 450,
+    "incompatibleStorageKeysCount": 0,
+    "incompatibleStorageKeys": [],
+    "nextConfigLocalPatternsIncludesApiMedia": true,
+    "nextConfigLocalPatternsIncludesBlogUploads": false,
+    "nextConfigCspImgSrcAllowsSelfAndGeetaDomain": true
+  },
+  "readinessFindings": [
+    {
+      "id": "PASS-01",
+      "severity": "PASS",
+      "area": "Prisma Schema Validation",
+      "summary": "npx prisma validate passes cleanly with zero errors across all 57 models (43 existing + 14 Blog) and 9 enums."
+    },
+    {
+      "id": "PASS-02",
+      "severity": "PASS",
+      "area": "Additive Blog Migration SQL",
+      "summary": "20261202103000_add_blog_models creates exactly 14 new InnoDB/utf8mb4_unicode_ci tables and 20 FKs; makes 0 structural or data changes to any existing non-Blog table."
+    },
+    {
+      "id": "PASS-03",
+      "severity": "PASS",
+      "area": "Foreign Key & Identifier Compatibility",
+      "summary": "All 20 FK constraints reference existing or newly created varchar(191) utf8mb4_unicode_ci InnoDB columns (including AdminUser.id and MediaAsset.id) with safe SET NULL / RESTRICT rules; max identifier length is 41 chars (<= 64 limit)."
+    },
+    {
+      "id": "PASS-04",
+      "severity": "PASS",
+      "area": "No Existing Blog Table Conflicts",
+      "summary": "Zero tables starting with Blog* currently exist in u232028417_Geeta_Next."
+    },
+    {
+      "id": "PASS-05",
+      "severity": "PASS",
+      "area": "Media Storage Key Compatibility",
+      "summary": "All WordPress _wp_attached_file paths under blog-uploads/... pass sanitizeStorageKey validation cleanly and are servable by /api/media/blog-uploads/...."
+    },
+    {
+      "id": "WARN-01",
+      "severity": "WARNING",
+      "area": "Migration History Drift & Orphan Folder (20261101_add_cms_section_visibility)",
+      "summary": "18 live tables exist outside 20260929000000_mysql_init, and unapplied migration 20261101_add_cms_section_visibility sits on disk without a matching model in schema.prisma. Running `prisma migrate deploy` blindly would apply 20261101_add_cms_section_visibility unexpectedly, and `prisma migrate dev` would detect drift and fail/ask to reset."
+    },
+    {
+      "id": "WARN-02",
+      "severity": "WARNING",
+      "area": "Legacy WordPress Media Path Serving (/blog/wp-content/uploads/...)",
+      "summary": "Existing routes only serve /api/media/[...key] and /uploads/[...path]. A compatibility route or rewrite for /blog/wp-content/uploads/[...path] (plus localPatterns in next.config.ts if using next/image with publicPath) is needed before public Blog cutover unless all stored URLs use /api/media/blog-uploads/...."
+    },
+    {
+      "id": "WARN-03",
+      "severity": "WARNING",
+      "area": "Isolated Restore Drill Recommended",
+      "summary": "Before executing DDL on production u232028417_Geeta_Next, running a quick isolated restore test of nextjs_mysql_db_from_phpmyadmin.sql.gz plus applying 20261202103000_add_blog_models into a staging DB is strongly recommended."
+    }
+  ],
+  "finalReadinessDecisions": {
+    "canApplySafelyAsWritten": true,
+    "sqlModificationsNeeded": false,
+    "driftCreatesDeploymentRiskIfNaiveMigrateUsed": true,
+    "existingAuthCmsMediaAffected": false,
+    "isolatedRestoreTestAdvisable": true,
+    "readyForPhase5BImporterImplementation": true
+  }
+}

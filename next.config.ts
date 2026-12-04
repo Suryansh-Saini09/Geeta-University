@@ -1,12 +1,46 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { execSync } from "child_process";
+
+function resolveDeploymentId(): string | undefined {
+  let id: string | undefined = undefined;
+  if (process.env.NEXT_DEPLOYMENT_ID?.trim()) {
+    id = process.env.NEXT_DEPLOYMENT_ID.trim();
+  } else if (process.env.DEPLOYMENT_ID?.trim()) {
+    id = process.env.DEPLOYMENT_ID.trim();
+  } else if (process.env.VERCEL_GIT_COMMIT_SHA?.trim()) {
+    id = process.env.VERCEL_GIT_COMMIT_SHA.trim();
+  } else {
+    try {
+      const gitSha = execSync("git rev-parse HEAD", {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+      if (gitSha && gitSha.length >= 7) {
+        id = gitSha;
+      }
+    } catch {
+      // Fallback if git is unavailable in the execution environment
+    }
+  }
+
+  if (!id) return undefined;
+  // Vercel deploymentId must be 32 characters or less
+  return id.slice(0, 16);
+}
+
+const deploymentId = resolveDeploymentId();
 
 const nextConfig: NextConfig = {
+  deploymentId,
+  generateBuildId: deploymentId ? async () => deploymentId : undefined,
   serverExternalPackages: ["@prisma/adapter-mariadb", "mariadb", "sharp"],
   experimental: {
+    agentUpgrade: "security",
     serverActions: {
-      bodySizeLimit: "11mb",
+      bodySizeLimit: "30mb",
     },
+    proxyClientMaxBodySize: "30mb",
     cpus: 1,
     workerThreads: false,
     optimizePackageImports: ["lucide-react", "framer-motion"],
@@ -21,6 +55,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 14400,
+    contentDispositionType: "inline",
     remotePatterns: [
       {
         protocol: "https",
@@ -42,6 +77,18 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "mediumspringgreen-buffalo-633359.hostingersite.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.hostingersite.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "img.youtube.com",
         port: "",
         pathname: "/**",
@@ -55,7 +102,15 @@ const nextConfig: NextConfig = {
     ],
     localPatterns: [
       {
+        pathname: "/api/media/**",
+        search: "",
+      },
+      {
         pathname: "/uploads/**",
+        search: "",
+      },
+      {
+        pathname: "/blog/wp-content/uploads/**",
         search: "",
       },
       {
@@ -127,19 +182,11 @@ const nextConfig: NextConfig = {
         search: "",
       },
       {
-        pathname: "/recruiters/**",
-        search: "?v=3",
-      },
-      {
         pathname: "/scholarship-predictor/**",
         search: "",
       },
       {
-        pathname: "/spbsb-**/**",
-        search: "",
-      },
-      {
-        pathname: "/spbsp/**",
+        pathname: "/spbs{b-*,p}/**",
         search: "",
       },
       {
@@ -162,15 +209,15 @@ const nextConfig: NextConfig = {
     const isDev = process.env.NODE_ENV === "development";
     const cspDirectives = [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      `script-src 'self' 'unsafe-inline' https://enrolyx.in https://v093rne98r.in6.widgets.nopaperforms.com https://widgets.in6.nopaperforms.com${isDev ? " 'unsafe-eval'" : ""}`,
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://enrolyx.in",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https://images.unsplash.com https://geetauniversity.edu.in https://spbsb.vercel.app https://i.ytimg.com https://img.youtube.com",
-      "connect-src 'self' https://script.google.com https://script.googleusercontent.com",
-      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
+      "img-src 'self' data: blob: https://images.unsplash.com https://geetauniversity.edu.in https://spbsb.vercel.app https://i.ytimg.com https://img.youtube.com https://enrolyx.in",
+      "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://enrolyx.in https://*.enrolyx.in",
+      "frame-src 'self' https://enrolyx.in https://*.enrolyx.in https://v093rne98r.in6.widgets.nopaperforms.com https://widgets.in6.nopaperforms.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self' https://script.google.com",
+      "form-action 'self' https://script.google.com https://enrolyx.in https://*.enrolyx.in",
       "frame-ancestors 'self'",
       ...(isDev ? [] : ["upgrade-insecure-requests"]),
     ];

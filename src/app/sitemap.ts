@@ -1,54 +1,119 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/server/db/client";
+import { getSafeSiteOrigin } from "@/lib/seo/urlSafety";
 import { serverLogger } from "@/lib/security/logger";
 
 export const dynamic = "force-dynamic";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://geetauniversity.edu.in";
+const SAFE_SLUG_PATTERN = /^[a-z0-9-]+$/i;
 
-  // Core Static Institutional Pages
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
-    { url: `${baseUrl}/about-us`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/about-panipat`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/admissions`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/cuet`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/guts`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/phd`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/fee-and-scholarship`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/scholarship-predictor`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/confused-about-courses`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/placements`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/campus-life`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/contact-us`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/how-to-reach-us`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.6 },
-    { url: `${baseUrl}/library`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/careers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/ugc`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/medal-policy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/advisory-board`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/anti-ragging-committee`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.6 },
-    { url: `${baseUrl}/faq`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/geeta-in-news`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${baseUrl}/gu-global-edge`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/nep`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/xedge`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/edge/dyod`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/edge/gfs`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/edge/gth`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/edge/vocational-skills`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/sitemap`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-  ];
+const STATIC_ROUTE_SPECS: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}> = [
+  { path: "", changeFrequency: "daily", priority: 1.0 },
+  { path: "/about-us", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/about-panipat", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/programs", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/departments", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/programs-after-12th", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/post-graduate-programs", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/cuet", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/guts", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/phd", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/international-admissions", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/fee-and-scholarship", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/scholarship", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/scholarship-predictor", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/confused-about-courses", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/placements", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/campus-life", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/industry-integration", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/teaching-learning-practices", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact-us", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/how-to-reach-us", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/library", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/careers", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/ugc", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/medal-policy", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/advisory-board", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/anti-ragging-committee", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/privacy-policy", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/terms-and-conditions", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/disclaimer", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/news", changeFrequency: "daily", priority: 0.8 },
+  { path: "/blog", changeFrequency: "daily", priority: 0.85 },
+  { path: "/events", changeFrequency: "daily", priority: 0.8 },
+  { path: "/notices", changeFrequency: "daily", priority: 0.8 },
+  { path: "/gallery", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/faculty", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/geeta-in-news", changeFrequency: "daily", priority: 0.8 },
+  { path: "/gu-global-edge", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/nep", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/xedge", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/edge/dyod", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/edge/gfs", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/edge/gth", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/edge/vocational-skills", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/icnfpr", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sitemap", changeFrequency: "monthly", priority: 0.5 },
+];
+
+// Slugs that should not be emitted as standalone root CMS URLs
+const EXCLUDED_PAGE_SLUGS = new Set([
+  "home",
+  "about",
+  "admissions",
+]);
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = getSafeSiteOrigin();
+  const now = new Date();
+  const urlMap = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  const registerEntry = (entry: MetadataRoute.Sitemap[number]) => {
+    if (!urlMap.has(entry.url)) {
+      urlMap.set(entry.url, entry);
+    }
+  };
+
+  for (const spec of STATIC_ROUTE_SPECS) {
+    registerEntry({
+      url: `${baseUrl}${spec.path}`,
+      lastModified: now,
+      changeFrequency: spec.changeFrequency,
+      priority: spec.priority,
+    });
+  }
+
+  const staticPaths = new Set(STATIC_ROUTE_SPECS.map((s) => s.path));
 
   try {
-    const [departments, programs, news, events] = await Promise.all([
+    const [
+      departments,
+      programs,
+      news,
+      events,
+      notices,
+      albums,
+      faculty,
+      pages,
+    ] = await Promise.all([
       prisma.department.findMany({
-        where: { status: "PUBLISHED" },
+        where: {
+          status: "PUBLISHED",
+          OR: [{ seoId: null }, { seo: { noIndex: false } }],
+        },
         select: { slug: true, updatedAt: true },
       }),
       prisma.program.findMany({
-        where: { status: "PUBLISHED" },
+        where: {
+          status: "PUBLISHED",
+          department: { status: "PUBLISHED" },
+          OR: [{ seoId: null }, { seo: { noIndex: false } }],
+        },
         select: {
           slug: true,
           updatedAt: true,
@@ -56,48 +121,218 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       }),
       prisma.newsArticle.findMany({
-        where: { status: "PUBLISHED" },
+        where: {
+          status: "PUBLISHED",
+          publishedAt: { not: null, lte: now },
+          OR: [{ seoId: null }, { seo: { noIndex: false } }],
+        },
+        select: { slug: true, updatedAt: true },
+        take: 200,
+      }),
+      prisma.event.findMany({
+        where: {
+          status: "PUBLISHED",
+          publishedAt: { not: null, lte: now },
+          OR: [{ seoId: null }, { seo: { noIndex: false } }],
+        },
         select: { slug: true, updatedAt: true },
         take: 100,
       }),
-      prisma.event.findMany({
-        where: { status: "PUBLISHED" },
+      prisma.notice.findMany({
+        where: {
+          status: "PUBLISHED",
+          publishedAt: { not: null, lte: now },
+          AND: [
+            { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+            { OR: [{ seoId: null }, { seo: { noIndex: false } }] },
+          ],
+        },
         select: { slug: true, updatedAt: true },
-        take: 50,
+        take: 100,
+      }),
+      prisma.galleryAlbum.findMany({
+        where: {
+          status: "PUBLISHED",
+          publishedAt: { not: null, lte: now },
+        },
+        select: { slug: true, updatedAt: true },
+        take: 100,
+      }),
+      prisma.facultyMember.findMany({
+        where: {
+          status: "PUBLISHED",
+          OR: [{ departmentId: null }, { department: { status: "PUBLISHED" } }],
+        },
+        select: { slug: true, updatedAt: true },
+        take: 300,
+      }),
+      prisma.page.findMany({
+        where: {
+          status: "PUBLISHED",
+          OR: [{ seoId: null }, { seo: { noIndex: false } }],
+        },
+        select: { slug: true, updatedAt: true },
       }),
     ]);
 
-    const departmentRoutes: MetadataRoute.Sitemap = departments.map((d) => ({
-      url: `${baseUrl}/programs/${d.slug}`,
-      lastModified: d.updatedAt,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
+    for (const d of departments) {
+      if (!SAFE_SLUG_PATTERN.test(d.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/programs/${d.slug}`,
+        lastModified: d.updatedAt,
+        changeFrequency: "weekly",
+        priority: 0.85,
+      });
+    }
 
-    const programRoutes: MetadataRoute.Sitemap = programs.map((p) => ({
-      url: `${baseUrl}/programs/${p.department.slug}/${p.slug}`,
-      lastModified: p.updatedAt,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    for (const p of programs) {
+      if (!SAFE_SLUG_PATTERN.test(p.department.slug) || !SAFE_SLUG_PATTERN.test(p.slug)) {
+        continue;
+      }
+      registerEntry({
+        url: `${baseUrl}/programs/${p.department.slug}/${p.slug}`,
+        lastModified: p.updatedAt,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
 
-    const newsRoutes: MetadataRoute.Sitemap = news.map((n) => ({
-      url: `${baseUrl}/news/${n.slug}`,
-      lastModified: n.updatedAt,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
+    for (const n of news) {
+      if (!SAFE_SLUG_PATTERN.test(n.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/news/${n.slug}`,
+        lastModified: n.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
 
-    const eventRoutes: MetadataRoute.Sitemap = events.map((e) => ({
-      url: `${baseUrl}/events/${e.slug}`,
-      lastModified: e.updatedAt,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
+    for (const e of events) {
+      if (!SAFE_SLUG_PATTERN.test(e.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/events/${e.slug}`,
+        lastModified: e.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
 
-    return [...staticRoutes, ...departmentRoutes, ...programRoutes, ...newsRoutes, ...eventRoutes];
+    for (const notice of notices) {
+      if (!SAFE_SLUG_PATTERN.test(notice.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/notices/${notice.slug}`,
+        lastModified: notice.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.65,
+      });
+    }
+
+    for (const album of albums) {
+      if (!SAFE_SLUG_PATTERN.test(album.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/gallery/${album.slug}`,
+        lastModified: album.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.65,
+      });
+    }
+
+    for (const member of faculty) {
+      if (!SAFE_SLUG_PATTERN.test(member.slug)) continue;
+      registerEntry({
+        url: `${baseUrl}/faculty/${member.slug}`,
+        lastModified: member.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+
+    for (const page of pages) {
+      const cleanSlug = page.slug.replace(/^\/+/, "");
+      if (
+        !cleanSlug ||
+        EXCLUDED_PAGE_SLUGS.has(cleanSlug) ||
+        !SAFE_SLUG_PATTERN.test(cleanSlug)
+      ) {
+        continue;
+      }
+      const routePath = `/${cleanSlug}`;
+      if (staticPaths.has(routePath) || staticPaths.has(`/edge/${cleanSlug}`)) {
+        continue;
+      }
+      registerEntry({
+        url: `${baseUrl}${routePath}`,
+        lastModified: page.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
+
+    try {
+      const [blogPosts, blogCategories] = await Promise.all([
+        prisma.blogPost.findMany({
+          where: {
+            postType: "post",
+            status: "PUBLISHED",
+            publishedAt: { not: null, lte: now },
+            noIndex: false,
+            slug: { not: "" },
+          },
+          select: { slug: true, updatedAt: true, wpModifiedAt: true },
+        }),
+        prisma.blogTermTaxonomy.findMany({
+          where: {
+            taxonomyType: "category",
+            taxonomy: { isPublic: true },
+            posts: {
+              some: {
+                post: {
+                  postType: "post",
+                  status: "PUBLISHED",
+                  publishedAt: { not: null, lte: now },
+                },
+              },
+            },
+          },
+          select: {
+            updatedAt: true,
+            term: { select: { slug: true } },
+          },
+        }),
+      ]);
+
+      for (const post of blogPosts) {
+        if (!SAFE_SLUG_PATTERN.test(post.slug)) continue;
+        registerEntry({
+          url: `${baseUrl}/blog/${post.slug}`,
+          lastModified: post.wpModifiedAt ?? post.updatedAt,
+          changeFrequency: "weekly",
+          priority: 0.75,
+        });
+      }
+
+      for (const cat of blogCategories) {
+        const catSlug = cat.term?.slug;
+        if (!catSlug || !SAFE_SLUG_PATTERN.test(catSlug)) continue;
+        registerEntry({
+          url: `${baseUrl}/blog/category/${catSlug}`,
+          lastModified: cat.updatedAt,
+          changeFrequency: "weekly",
+          priority: 0.65,
+        });
+      }
+    } catch (blogError) {
+      serverLogger.error("Failed to build dynamic blog sitemap routes from database", blogError, {
+        module: "sitemap",
+        action: "generateBlogSitemap",
+      });
+    }
   } catch (error) {
-    serverLogger.error("Failed to build dynamic sitemap routes from database", error, { module: "sitemap", action: "generateSitemap" });
-    return staticRoutes;
+    serverLogger.error("Failed to build dynamic sitemap routes from database", error, {
+      module: "sitemap",
+      action: "generateSitemap",
+    });
   }
+
+  return Array.from(urlMap.values());
 }

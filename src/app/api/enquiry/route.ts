@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/server/db/client";
 import { getClientIp } from "@/server/auth/clientIp";
 import { checkRateLimit } from "@/server/auth/rateLimiter";
 import { admissionEnquirySchema } from "@/validations/admissionEnquiry";
-import { env } from "@/lib/env";
-import { serverLogger } from "@/lib/security/logger";
 import { createSafeApiResponse } from "@/lib/cms/errorSanitizer";
+import { processEnquirySubmission } from "@/server/services/enquirySubmission";
 
 export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.includes("application/json")) {
@@ -48,7 +46,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, message: errorMsg }, { status: 400 });
   }
 
-  const { page_url, type = "ADMISSION_ENQUIRY", ...fields } = parsed.data;
+  const { page_url } = parsed.data;
   let sourcePath: string | null = null;
   if (page_url) {
     try {
@@ -62,55 +60,21 @@ export async function POST(request: Request) {
   const userAgent = request.headers.get("user-agent") || null;
 
   try {
-    const submission = await prisma.contactSubmission.create({
-      data: {
-        type: type || "ADMISSION_ENQUIRY",
-        name: fields.name,
-        email: fields.email || null,
-        phone: fields.mobile,
-        subject: fields.course || fields.discipline || "Admission Enquiry",
-        payload: {
-          state: fields.state,
-          city: fields.city,
-          discipline: fields.discipline || null,
-          course: fields.course,
-          consent: fields.agree ?? true,
-        },
-        sourcePath,
-        ipAddress,
-        userAgent,
-      },
-      select: { id: true },
+    const result = await processEnquirySubmission(parsed.data, {
+      sourcePath,
+      ipAddress,
+      userAgent,
     });
 
-    // Forward lead to Meritto / Geeta Lead API relay from server
-    if (env.GEETA_LEAD_API_URL && env.GEETA_LEAD_API_KEY) {
-      try {
-        const leadPayload = new URLSearchParams({
-          api_key: env.GEETA_LEAD_API_KEY,
-          name: fields.name,
-          mobile_number: fields.mobile,
-          state: fields.state,
-          city: fields.city,
-          program: fields.course || fields.discipline || "Admission Enquiry",
-        });
-
-        // Fire-and-forget relay forwarding with timeout to avoid slowing down user response
-        fetch(env.GEETA_LEAD_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: leadPayload,
-          signal: AbortSignal.timeout(5000),
-        }).catch((err) => {
-          serverLogger.error("Failed to push lead to CRM relay", err, { module: "API", action: "merittoRelay" });
-        });
-      } catch (relayErr) {
-        serverLogger.error("Meritto relay exception", relayErr, { module: "API", action: "merittoRelay" });
-      }
-    }
-
     return NextResponse.json(
-      { success: true, leadId: submission.id, message: "Your enquiry has been received." },
+      {
+        success: true,
+        leadId: result.leadId,
+        ...(typeof result.crmDelivered === "boolean"
+          ? { crmDelivered: result.crmDelivered }
+          : {}),
+        message: result.message,
+      },
       { status: 201 }
     );
   } catch (error) {

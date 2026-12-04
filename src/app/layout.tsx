@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { getFooterSettings } from "@/server/services/footer";
 import { getHeaderNavigation } from "@/server/services/navigation";
 import { fetchSocialData } from "@/lib/socialLinks";
+import { getSafeSiteOrigin } from "@/lib/seo/urlSafety";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -24,7 +25,7 @@ const zillaSlab = Zilla_Slab({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://geetauniversity.edu.in"),
+  metadataBase: new URL(getSafeSiteOrigin()),
   title: "Geeta University | Panipat, Delhi NCR",
   description: "Welcome to Geeta University, a premier state university in Panipat, Haryana.",
 };

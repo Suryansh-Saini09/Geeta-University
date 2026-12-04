@@ -68,6 +68,7 @@ export default async function InternationalAdmissionsPage() {
 
       {/* Legacy & Ecosystem */}
       <LegacyEcosystem contextText={sections.legacy_ecosystem?.contextText || "International students benefit from the integrated ecosystem of:"} />
+
     </main>
   );
 }

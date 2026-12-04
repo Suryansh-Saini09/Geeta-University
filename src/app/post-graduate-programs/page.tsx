@@ -6,6 +6,7 @@ import FAQSection from "@/components/programs/FAQSection";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { pgFaqsData } from "@/data/postGraduatePrograms";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
+import { getScholarshipPredictorData } from "@/server/services/scholarshipPredictor";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("post-graduate-programs");
@@ -27,7 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PostGraduateProgramsPage() {
-  const { sections } = await getPublishedAdmissionsPage("post-graduate-programs");
+  const [{ sections }, predictorData] = await Promise.all([
+    getPublishedAdmissionsPage("post-graduate-programs"),
+    getScholarshipPredictorData(),
+  ]);
 
   const heroData = sections.hero;
   const pgSchoolsData = sections.pg_schools;
@@ -41,16 +45,18 @@ export default async function PostGraduateProgramsPage() {
       <PostGraduateHero data={heroData} />
 
       {/* 2. Programs by School & Fee/Scholarship Calculator */}
-      <PostGraduateListSection schoolsData={pgSchoolsData} statsData={statsCardsData} />
+      <PostGraduateListSection
+        schoolsData={pgSchoolsData}
+        statsData={statsCardsData}
+        calculatorData={predictorData}
+      />
 
       {/* 3. Frequently Asked Questions */}
       <section id="faqs" className="w-full scroll-mt-20">
         <FAQSection
           title={faqsData?.title || "Frequently Asked Questions (FAQs)"}
           subtitle={
-            faqsData?.subtitle ||
-            "Find answers to common questions about postgraduate admissions, eligibility, master's courses, and scholarship opportunities at Geeta University."
-          }
+            faqsData?.subtitle           }
           faqs={faqsData?.items || pgFaqsData}
         />
       </section>
@@ -60,6 +66,7 @@ export default async function PostGraduateProgramsPage() {
         id="legacy-ecosystem"
         contextText={legacyData?.contextText || "PG students benefit from the integrated ecosystem of:"}
       />
+
     </div>
   );
 }

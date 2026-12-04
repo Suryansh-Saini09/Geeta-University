@@ -12,9 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = program || humanitiesSchool;
 
   const canonical =
-    locale === "en"
-      ? "https://geetauniversity.edu.in/programs/school-of-humanities"
-      : `https://geetauniversity.edu.in/${locale}/programs/school-of-humanities`;
+    "https://geetauniversity.edu.in/programs/school-of-humanities";
 
   return {
     title: data.seo?.title || data.name,
@@ -22,12 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: data.seo?.keywords,
     alternates: {
       canonical,
-      languages: {
-        en: "https://geetauniversity.edu.in/programs/school-of-humanities",
-        hi: "https://geetauniversity.edu.in/hi/programs/school-of-humanities",
-        fr: "https://geetauniversity.edu.in/fr/programs/school-of-humanities",
-        "x-default": "https://geetauniversity.edu.in/programs/school-of-humanities",
-      },
     },
     openGraph: {
       title: data.seo?.title || data.name,

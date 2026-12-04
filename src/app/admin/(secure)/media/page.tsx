@@ -18,7 +18,9 @@ import {
 } from "lucide-react";
 
 import DeleteMediaButton from "@/components/admin/DeleteMediaButton";
-import { uploadMediaAction } from "@/features/admin/media/actions";
+import { CopyMediaLinkButton } from "@/components/admin/CopyMediaLinkButton";
+import { StorageDiagnosticModal } from "@/components/admin/StorageDiagnosticModal";
+import { MediaUploadForm } from "@/features/admin/media/components/MediaUploadForm";
 import { hasPermission } from "@/server/auth/permissions";
 import { requireAdminSession } from "@/server/auth/session";
 import {
@@ -114,30 +116,33 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
           </p>
         </div>
 
-        {/* View Switcher */}
-        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-          <Link
-            href={buildUrl({ view: "grid" })}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              view === "grid"
-                ? "bg-[#0A1F44] text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <LayoutGrid className="h-3.5 w-3.5" />
-            Grid
-          </Link>
-          <Link
-            href={buildUrl({ view: "table" })}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              view === "table"
-                ? "bg-[#0A1F44] text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <List className="h-3.5 w-3.5" />
-            Table
-          </Link>
+        {/* Action Controls & View Switcher */}
+        <div className="flex items-center gap-3">
+          <StorageDiagnosticModal />
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+            <Link
+              href={buildUrl({ view: "grid" })}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                view === "grid"
+                  ? "bg-[#0A1F44] text-white"
+                  : "text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              Grid
+            </Link>
+            <Link
+              href={buildUrl({ view: "table" })}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                view === "table"
+                  ? "bg-[#0A1F44] text-white"
+                  : "text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              Table
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -240,64 +245,7 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
       </section>
 
       {/* Upload Box (Collapsible/Concise) */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h3 className="mb-3 font-serif text-lg font-bold text-[#0A1F44]">Upload Asset</h3>
-        <form
-          action={uploadMediaAction}
-          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1.5fr_auto] lg:items-end"
-        >
-          <div>
-            <label htmlFor="file" className="mb-1 block text-xs font-semibold text-slate-700">
-              Select File
-            </label>
-            <input
-              id="file"
-              name="file"
-              type="file"
-              accept="image/jpeg,image/png,image/gif,image/webp,image/svg+xml,application/pdf"
-              required
-              className="block w-full rounded-lg border border-slate-200 bg-slate-50 p-2 text-xs"
-            />
-            <p className="mt-1 text-[11px] text-slate-400">
-              JPEG, PNG, WebP, SVG, or PDF · Up to 10 MB (25 MB for PDF)
-            </p>
-          </div>
-
-          <div>
-            <label htmlFor="altText" className="mb-1 block text-xs font-semibold text-slate-700">
-              Alt Text (for accessibility &amp; search)
-            </label>
-            <input
-              id="altText"
-              name="altText"
-              maxLength={300}
-              placeholder="e.g. Geeta University campus entrance"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="caption" className="mb-1 block text-xs font-semibold text-slate-700">
-              Caption (optional)
-            </label>
-            <input
-              id="caption"
-              name="caption"
-              maxLength={500}
-              placeholder="e.g. Annual convocation 2026"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:bg-white"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-[#0A1F44] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#1A3A6B] transition"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            Upload File
-          </button>
-        </form>
-      </section>
+      <MediaUploadForm />
 
       {/* Main Filter & Inventory Card */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
@@ -459,6 +407,17 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
                         </div>
                       ) : null}
 
+                      {/* Status Overlay Badge */}
+                      {asset.storageStatus === "MISSING" ? (
+                        <span className="absolute top-2 left-2 rounded-md bg-rose-600 text-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                          Missing
+                        </span>
+                      ) : asset.storageStatus === "SIZE_MISMATCH" ? (
+                        <span className="absolute top-2 left-2 rounded-md bg-amber-500 text-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                          Mismatch
+                        </span>
+                      ) : null}
+
                       {/* Open Link */}
                       <a
                         href={asset.url}
@@ -490,13 +449,17 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
 
                       {/* Actions */}
                       <div className="mt-3 flex items-center justify-between gap-1 border-t border-slate-100 pt-2">
-                        <Link
-                          href={`/admin/media/${encodeURIComponent(asset.id)}/edit`}
-                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition"
-                        >
-                          <Pencil className="h-3 w-3 text-slate-400" />
-                          Edit
-                        </Link>
+                        <div className="flex items-center gap-1">
+                          <Link
+                            href={`/admin/media/${encodeURIComponent(asset.id)}/edit`}
+                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition"
+                            title="Edit metadata or replace file"
+                          >
+                            <Pencil className="h-3 w-3 text-slate-400" />
+                            Edit
+                          </Link>
+                          <CopyMediaLinkButton url={asset.url} />
+                        </div>
 
                         {hasPermission(session.user.role, "deleteContent") && (
                           <DeleteMediaButton
@@ -585,7 +548,17 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
                         {formattedSize}
                       </td>
                       <td className="px-4 py-3">
-                        {asset.isReferenced || asset.usageCount > 0 ? (
+                        {asset.storageStatus === "MISSING" ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[11px] font-bold text-rose-700">
+                            <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                            Missing Binary
+                          </span>
+                        ) : asset.storageStatus === "SIZE_MISMATCH" ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-700">
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                            Size Mismatch
+                          </span>
+                        ) : asset.isReferenced || asset.usageCount > 0 ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                             In Use ({asset.usageCount})
@@ -597,13 +570,14 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                           <Link
                             href={`/admin/media/${encodeURIComponent(asset.id)}/edit`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
                           >
                             <Pencil className="h-3 w-3 text-slate-400" /> Edit
                           </Link>
+                          <CopyMediaLinkButton url={asset.url} />
 
                           {hasPermission(session.user.role, "deleteContent") && (
                             <DeleteMediaButton

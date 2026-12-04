@@ -24,6 +24,7 @@ interface CourseMainSectionProps {
   subjectsTitle?: string;
   subjectsParagraphs?: string[];
   learningOutcomes?: string[];
+  learningOutcomesTitle?: string;
   admission?: CourseAdmissionProcess;
   programName?: string;
   discipline?: string;
@@ -60,6 +61,7 @@ export default function CourseMainSection({
   subjectsTitle,
   subjectsParagraphs = [],
   learningOutcomes = [],
+  learningOutcomesTitle,
   admission,
   programName,
   discipline,
@@ -412,7 +414,7 @@ export default function CourseMainSection({
                       margin: 0,
                     }}
                   >
-                    Program Learning Outcomes
+                    {learningOutcomesTitle || "Program Learning Outcomes"}
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -677,7 +679,7 @@ export default function CourseMainSection({
                     </div>
 
                     <div className="overflow-x-auto rounded-xl border border-slate-200">
-                      <table className="min-w-full text-left text-sm text-[#334155]">
+                      <table className="min-w-[560px] w-full text-left text-sm text-[#334155]">
                         <thead className="bg-[#0A1F44] text-white text-[13px] uppercase tracking-wider font-semibold">
                           <tr>
                             <th className="px-4 py-3 border-b border-slate-200">Name</th>

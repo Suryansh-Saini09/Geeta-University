@@ -31,11 +31,13 @@ export function invalidateSearchCache(): void {
 }
 
 /**
- * Strips HTML tags, markdown markers, and extraneous whitespace
+ * Strips HTML tags, scripts/styles, markdown markers, and extraneous whitespace
  */
 export function cleanSearchText(text?: string | null): string {
   if (!text) return "";
   return text
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, " ")
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/[#*_`~\[\]()]+/g, " ")
     .replace(/\s+/g, " ")
@@ -103,6 +105,7 @@ export async function upsertSearchDocument(data: {
   description?: string;
   content?: string;
   tags?: string[];
+  createdAt?: Date;
 }): Promise<SearchDocument> {
   const cleanTitle = cleanSearchText(data.title);
   const cleanDesc = cleanSearchText(data.description);
@@ -119,6 +122,7 @@ export async function upsertSearchDocument(data: {
       description: cleanDesc,
       content: cleanContent,
       tags: data.tags || [],
+      ...(data.createdAt ? { createdAt: data.createdAt } : {}),
     },
     create: {
       ...(data.id ? { id: data.id } : {}),
@@ -130,6 +134,7 @@ export async function upsertSearchDocument(data: {
       description: cleanDesc,
       content: cleanContent,
       tags: data.tags || [],
+      ...(data.createdAt ? { createdAt: data.createdAt } : {}),
     },
   });
 

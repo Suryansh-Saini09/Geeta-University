@@ -12,9 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = program || agricultureSchool;
 
   const canonical =
-    locale === "en"
-      ? "https://geetauniversity.edu.in/school-of-agriculture"
-      : `https://geetauniversity.edu.in/${locale}/school-of-agriculture`;
+    "https://geetauniversity.edu.in/school-of-agriculture";
 
   return {
     title: data.seo?.title || data.name,
@@ -22,12 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: data.seo?.keywords,
     alternates: {
       canonical,
-      languages: {
-        en: "https://geetauniversity.edu.in/school-of-agriculture",
-        hi: "https://geetauniversity.edu.in/hi/school-of-agriculture",
-        fr: "https://geetauniversity.edu.in/fr/school-of-agriculture",
-        "x-default": "https://geetauniversity.edu.in/school-of-agriculture",
-      },
     },
     openGraph: {
       title: data.seo?.title || data.name,

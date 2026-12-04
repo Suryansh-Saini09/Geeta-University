@@ -10,9 +10,14 @@ import {
   Users,
 } from "lucide-react";
 
+import type { Metadata } from "next";
 import { getAdminDashboardStats } from "@/server/services/adminDashboard";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Admin CMS Geeta University",
+};
 
 const inventoryConfig = [
   { key: "pages", label: "Managed Pages", href: "/admin/pages", desc: "Custom institutional & dynamic pages" },
@@ -21,6 +26,7 @@ const inventoryConfig = [
   { key: "courseDetailPages", label: "Course Detail Pages", href: "/admin/programs?courseContent=CONFIGURED", desc: "Configured course content and syllabus" },
   { key: "faculty", label: "Faculty Directory", href: "/admin/departments", desc: "Professors & mentors roster" },
   { key: "notices", label: "Official Notices", href: "/admin/notices", desc: "Bulletins & circulars" },
+  { key: "blogs", label: "University Blogs", href: "/admin/blogs", desc: "Editorial articles, drafts & categories" },
   { key: "news", label: "University News", href: "/admin/news", desc: "Campus press & announcements" },
   { key: "events", label: "Campus Events", href: "/admin/events", desc: "Conferences, seminars & festivals" },
   { key: "galleryAlbums", label: "Media Albums", href: "/admin/gallery", desc: "Campus photo collections" },

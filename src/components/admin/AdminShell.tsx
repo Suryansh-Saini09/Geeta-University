@@ -44,6 +44,26 @@ export default function AdminShell({ user, children }: AdminShellProps) {
     }
   }, [pathname]);
 
+  // Handle Escape key and body lock for mobile drawer
+  useEffect(() => {
+    if (!isMobileOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isMobileOpen]);
+
   const toggleCollapsed = () => {
     setIsCollapsed((prev) => {
       const next = !prev;
@@ -184,9 +204,7 @@ export default function AdminShell({ user, children }: AdminShellProps) {
 
             {/* Header Title Context */}
             <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
-              <span>Geeta University</span>
-              <span className="text-slate-300">/</span>
-              <span className="font-semibold text-slate-800">Admin Control Panel</span>
+              <span className="font-semibold text-slate-800">Admin CMS Geeta University</span>
             </div>
           </div>
 
