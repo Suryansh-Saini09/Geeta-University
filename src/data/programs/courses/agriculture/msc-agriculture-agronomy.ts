@@ -281,28 +281,10 @@ export const mscAgricultureAgronomy: CoursePageData = {
 
   testimonials: [
     {
-      name: "Sumit Kadyan & Anuj",
+      name: "Sumit Kadyan",
       role: "M.Sc. Agronomy Alumni",
       text: "The M.Sc. Agronomy training at Geeta University provided us with deep technical insights into soil nutrient management and organic inputs, enabling us to launch our own successful agribusiness venture.",
       image: "/programs/agriculture/testimonial-sumit.webp",
-    },
-    {
-      name: "Deepanshu",
-      role: "Agri-Industry Executive",
-      text: "Practical research on university farmlands and mentorship from senior agronomists gave me the confidence and competitive edge required for top-tier agribusiness roles.",
-      image: "/programs/agriculture/testimonial-deepanshu.webp",
-    },
-    {
-      name: "Manik Verma",
-      role: "Agronomy Scholar",
-      text: "What I like most about my M.Sc. Agriculture journey is the practical exposure. Laboratory research and field trials really helped me understand sustainable crop management better.",
-      image: "/programs/agriculture/testimonial-manik.webp",
-    },
-    {
-      name: "Vikas Sharma",
-      role: "Agriculture Graduate",
-      text: "The faculty of GU makes learning interactive and practical. Even complex agronomy topics like precision farming and GIS feel manageable because of how they explain everything.",
-      image: "/programs/agriculture/testimonial-vikas.webp",
     },
   ],
 
