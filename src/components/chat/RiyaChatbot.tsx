@@ -327,7 +327,11 @@ export default function RiyaChatbot() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
+    <div
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 ${
+        isOpen ? "z-[9995]" : "z-50"
+      }`}
+    >
       <AnimatePresence mode="wait">
         {!isOpen ? (
           <motion.button
