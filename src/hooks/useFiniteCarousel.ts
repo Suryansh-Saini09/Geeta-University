@@ -10,7 +10,7 @@ interface UseFiniteCarouselOptions {
 
 export function useFiniteCarousel({
   totalItems,
-  autoplayInterval = 4000,
+  autoplayInterval = 1500,
   enableAutoplay = true,
 }: UseFiniteCarouselOptions) {
   const containerRef = useRef<HTMLDivElement | null>(null);

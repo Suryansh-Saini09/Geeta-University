@@ -1,6 +1,9 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
+import MerittoEnquiryWidget from "@/components/integrations/MerittoEnquiryWidget";
+import { useMerittoStore } from "@/components/integrations/merittoStore";
 
 type CampusFeature = {
   id: string;
@@ -85,6 +88,7 @@ interface SmartCampusSectionProps {
 }
 
 export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
+  const { activeSlot, openDrawer } = useMerittoStore();
   const heading = data?.heading || "NextGen Smart Campus";
   const eyebrowText = data?.eyebrow || "WELCOME TO THE WORLD OF GEETA UNIVERSITY";
   const descText = data?.description || "It covers 40 acres of land. Geeta University carries the powerful tradition of the Geeta Group of Institutions. Based on the tanets of Karma along with a global outlook, GU blends academic excellence with cutting-edge technology to create an advanced and future-proof learning environment. From ICT-enabled classrooms to smart classes, learning platforms, and transparent digital systems, each interaction at GU is created to be effortless, creative and centred around students. Geeta University stands as the culmination of aspiration, ambition and a commitment to an elite, technology-driven education that prepares students for the jobs of the future.";
@@ -93,7 +97,7 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
   return (
     <section
       aria-labelledby="smart-campus-heading"
-      className="relative overflow-hidden bg-white py-12 md:py-16"
+      className="relative overflow-x-clip bg-white py-12 md:py-16"
     >
       {/* Decorative background */}
       <div
@@ -111,17 +115,18 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
           whileInView="visible"
           viewport={{
             once: true,
-            amount: 0.15,
+            amount: 0.1,
           }}
+          className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-8 xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-x-12"
         >
-          {/* SECTION INTRO */}
+          {/* SECTION INTRO (Top-left on desktop; first on mobile) */}
           <motion.div
             variants={itemVariants}
-            className="mx-auto max-w-5xl text-center"
+            className="text-center lg:col-start-1 lg:row-start-1 lg:text-left"
           >
             <h2
               id="smart-campus-heading"
-              className="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
+              className="font-serif text-3xl font-bold leading-tight sm:text-4xl xl:text-5xl"
               style={{
                 color: "var(--gu-navy)",
               }}
@@ -130,14 +135,14 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
             </h2>
 
             <div
-              className="mx-auto mt-4 h-1 w-16 rounded-full"
+              className="mx-auto mt-4 h-1 w-16 rounded-full lg:mx-0"
               style={{
                 backgroundColor: "var(--gu-gold)",
               }}
             />
 
             {/* Introductory Text */}
-            <div className="mt-8 text-center">
+            <div className="mt-6 lg:mt-7">
               <span
                 className="text-xs font-bold uppercase tracking-[2px]"
                 style={{ color: "var(--gu-gold)" }}
@@ -146,7 +151,7 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
               </span>
 
               <p
-                className="mx-auto mt-4 max-w-4xl text-base leading-8 sm:text-lg"
+                className="mx-auto mt-3 max-w-3xl text-base leading-relaxed sm:text-[17px] sm:leading-8 lg:mx-0 lg:max-w-none"
                 style={{ color: "var(--gu-text-muted)" }}
               >
                 {descText}
@@ -154,10 +159,45 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
             </div>
           </motion.div>
 
-          {/* FEATURE CARDS GRID */}
+          {/* ENROLYX ENQUIRY FORM (Right column on desktop; right below intro on mobile) */}
           <motion.div
             variants={itemVariants}
-            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-16"
+            className="flex w-full justify-center lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:justify-end"
+          >
+            <div
+              id="home-enquiry-form"
+              className="w-full max-w-[430px] overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.22),0_2px_6px_rgba(16,32,58,0.06)] transition-all duration-300 lg:max-w-none"
+            >
+              {activeSlot !== "inline" ? (
+                <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E8871A]/10 text-[#E8871A]">
+                    <Sparkles className="h-6 w-6 text-[#E8871A]" />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-[#0A1F44]">
+                    Application Form Active
+                  </h3>
+                  <p className="mt-1 max-w-[220px] text-xs leading-relaxed text-slate-500">
+                    The admissions portal is currently open in the center popup.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={openDrawer}
+                    className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0A1F44] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#E8871A]"
+                  >
+                    <span>View Active Form</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              ) : (
+                <MerittoEnquiryWidget />
+              )}
+            </div>
+          </motion.div>
+
+          {/* FEATURE CARDS GRID (Bottom-left on desktop; below form on mobile) */}
+          <motion.div
+            variants={itemVariants}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:col-start-1 lg:row-start-2"
           >
             {featureList.map((feature, index) => (
               <motion.div
@@ -177,7 +217,8 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
                   border
                   border-slate-200/90
                   bg-slate-50/70
-                  p-6
+                  p-5
+                  sm:p-6
                   shadow-xs
                   transition-all
                   duration-300

@@ -15,7 +15,7 @@ export const ENROLYX_WIDGET_CONFIG = {
     "https://enrolyx.in/student-widget.js?site=f77c7b7c-ff87-4850-8dda-dff0d1949fd4&utm_source=website&utm_medium=embedded_widget&utm_campaign=admissions",
   SCRIPT_ID: "enrolyx-student-widget-script",
   // Fits cleanly below the navbar on laptop screens without clipping past the fold
-  MAX_HEIGHT: "min(620px, calc(100dvh - 165px))",
+  MAX_HEIGHT: "900px",
 } as const;
 
 // Backwards compatibility alias for existing codebase

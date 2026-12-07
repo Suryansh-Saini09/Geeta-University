@@ -83,7 +83,7 @@ export default function HomeUniverseSection({ data }: HomeUniverseSectionProps) 
   });
 
   return (
-    <section className="relative overflow-hidden bg-[#F5F8FB] py-12 md:py-16">
+    <section className="relative overflow-hidden bg-white py-12 md:py-16">
       {/* Decorative background */}
       <div
         aria-hidden="true"
