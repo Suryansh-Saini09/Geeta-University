@@ -356,7 +356,70 @@ const nextConfig: NextConfig = {
         "/programs/school-of-computer-science-and-engineering",
       ],
 
-      // 3. Other legacy shorthand redirects
+      // 3. Ph.D. programs -> canonical root /<phd-slug> URLs
+      [
+        "/programs/school-of-agricultural-studies/phd-agriculture",
+        "/phd-agriculture",
+      ],
+      [
+        "/programs/school-of-agricultural-sciences/phd-agriculture",
+        "/phd-agriculture",
+      ],
+      ["/programs/agriculture/phd-agriculture", "/phd-agriculture"],
+      [
+        "/programs/sp-bansal-school-of-business/phd-commerce",
+        "/phd-commerce",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/phd-commerce",
+        "/phd-commerce",
+      ],
+      [
+        "/programs/sp-bansal-school-of-business/phd-management",
+        "/phd-management",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/phd-management",
+        "/phd-management",
+      ],
+      [
+        "/programs/school-of-computer-science-and-engineering/phd-computer-application",
+        "/phd-computer-application",
+      ],
+      [
+        "/programs/school-of-computer-science-and-engineering/phd-cse",
+        "/phd-cse",
+      ],
+      [
+        "/programs/school-of-forensic-sciences/phd-forensic-science",
+        "/phd-forensic-science",
+      ],
+      [
+        "/programs/forensic-sciences/phd-forensic-science",
+        "/phd-forensic-science",
+      ],
+      ["/programs/geeta-global-law-school/phd-law", "/phd-law"],
+      ["/programs/law/phd-law", "/phd-law"],
+      [
+        "/programs/school-of-health-and-allied-sciences/phd-nutrition-and-dietetics",
+        "/phd-nutrition-and-dietetics",
+      ],
+      [
+        "/programs/health-sciences/phd-nutrition-and-dietetics",
+        "/phd-nutrition-and-dietetics",
+      ],
+      ["/programs/geeta-institute-of-pharmacy/phd-pharmacy", "/phd-pharmacy"],
+      ["/programs/pharmacy/phd-pharmacy", "/phd-pharmacy"],
+      [
+        "/programs/school-of-humanities-and-social-science/phd-political-science",
+        "/phd-political-science",
+      ],
+      [
+        "/programs/school-of-humanities-and-social-science/phd-psychology",
+        "/phd-psychology",
+      ],
+
+      // 4. Other legacy shorthand redirects
       ["/career-guidance", "/edge/gfs"],
     ];
 

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { phdDisciplines } from "@/data/phdData";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 import { INDIAN_STATES, getCitiesForState } from "@/data/indianLocations";
 import {
   User,
@@ -27,7 +28,16 @@ export interface PhdAboutAndEnquiryProps {
 
 export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {}) {
   const disciplines = data?.disciplines && data.disciplines.length > 0
-    ? data.disciplines.map((d) => (typeof d === "string" ? { name: d, href: "#enquire" } : { name: d.name, href: d.href || "#enquire" }))
+    ? data.disciplines.map((d) => {
+        if (typeof d === "string") {
+          return { name: d, href: "" };
+        }
+        const isNotOffered = /hotel\s*&?\s*tourism/i.test(d.name || "");
+        const normalizedHref = isNotOffered
+          ? ""
+          : getProgramPublicUrl({ href: d.href || "" });
+        return { name: d.name, href: normalizedHref };
+      })
     : phdDisciplines;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -157,18 +167,35 @@ export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {disciplines.map((item, idx) => (
-                  <Link
-                    key={idx}
-                    href={item.href}
-                    className="group flex items-center justify-between rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 transition-all duration-200 hover:border-[#E8871A] hover:bg-[#FFF8F2] hover:shadow-sm"
-                  >
-                    <span className="text-[14.5px] sm:text-[15px] font-semibold text-[#06355F] group-hover:text-[#E8871A] transition-colors leading-snug">
-                      {item.name}
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#E8871A] shrink-0 ml-2" />
-                  </Link>
-                ))}
+                {disciplines.map((item, idx) => {
+                  const hasHref = Boolean(item.href && item.href !== "#");
+                  if (!hasHref) {
+                    return (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                        title="Currently not offered"
+                      >
+                        <span className="text-[14.5px] sm:text-[15px] font-semibold text-[#06355F] leading-snug">
+                          {item.name}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={idx}
+                      href={item.href}
+                      className="group flex items-center justify-between rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 transition-all duration-200 hover:border-[#E8871A] hover:bg-[#FFF8F2] hover:shadow-sm"
+                    >
+                      <span className="text-[14.5px] sm:text-[15px] font-semibold text-[#06355F] group-hover:text-[#E8871A] transition-colors leading-snug">
+                        {item.name}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#E8871A] shrink-0 ml-2" />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>

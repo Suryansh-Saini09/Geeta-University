@@ -18,7 +18,7 @@ export const phdPharmacy: CoursePageData = {
       "Geeta Institute of Pharmacy",
       "Pharmacy Research Admissions",
     ],
-    canonical: "https://geetauniversity.edu.in/phd-pharmacy/",
+    canonical: "https://geetauniversity.edu.in/phd-pharmacy",
   },
 
   hero: {

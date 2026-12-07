@@ -327,7 +327,7 @@ export const initialHomeProgramsOfferedData = {
         },
         {
           name: "Ph.D. — Hotel & Tourism Management",
-          href: "/programs/school-of-hospitality-and-hotel-management",
+          href: "",
         },
       ],
     },

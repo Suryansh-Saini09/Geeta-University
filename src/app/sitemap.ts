@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/server/db/client";
 import { getSafeSiteOrigin } from "@/lib/seo/urlSafety";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 import { serverLogger } from "@/lib/security/logger";
 
 export const dynamic = "force-dynamic";
@@ -116,6 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
         select: {
           slug: true,
+          level: true,
           updatedAt: true,
           department: { select: { slug: true } },
         },
@@ -189,8 +191,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (!SAFE_SLUG_PATTERN.test(p.department.slug) || !SAFE_SLUG_PATTERN.test(p.slug)) {
         continue;
       }
+      const publicPath = getProgramPublicUrl({
+        slug: p.slug,
+        departmentSlug: p.department.slug,
+        level: p.level,
+      });
+      if (!publicPath) continue;
       registerEntry({
-        url: `${baseUrl}/programs/${p.department.slug}/${p.slug}`,
+        url: `${baseUrl}${publicPath}`,
         lastModified: p.updatedAt,
         changeFrequency: "weekly",
         priority: 0.8,

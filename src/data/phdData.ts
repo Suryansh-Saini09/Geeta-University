@@ -32,7 +32,8 @@ export const phdDisciplines: PhdCourse[] = [
   { name: "Ph.D. in Agriculture", href: "/phd-agriculture" },
   { name: "Ph.D. in Political Science", href: "/phd-political-science" },
   { name: "Ph.D. in Psychology", href: "/phd-psychology" },
-  { name: "Ph.D. in Hotel & Tourism Management", href: "#" },
+  { name: "Ph.D. in Hotel & Tourism Management", href: "" },
+  { name: "Ph.D. in Law", href: "/phd-law" },
 ];
 
 export interface PhdDateHighlight {

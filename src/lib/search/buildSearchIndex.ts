@@ -14,6 +14,7 @@ import { allFaqs } from "@/data/faqData";
 import { industryIntegrationHero } from "@/data/industryIntegration";
 import { cleanSearchText } from "./contentExtractor";
 import { resolveCanonicalUrl } from "./urlResolver";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 
 /**
  * Master Search Index Builder
@@ -94,7 +95,12 @@ export function buildSearchIndex(): SearchDocument[] {
   /* ── 2. INDIVIDUAL CANONICAL COURSE PAGES ── */
   // Only iterate through canonical courses to prevent alias duplication
   for (const course of courses) {
-    const href = `/programs/${course.schoolSlug}/${course.slug}`;
+    const href = getProgramPublicUrl({
+      slug: course.slug,
+      schoolSlug: course.schoolSlug,
+      level: course.quickInfo?.level,
+    });
+    if (!href) continue;
     const title = course.hero?.title || course.seo.title;
     const description = course.hero?.description || course.seo.description || course.overview?.paragraphs?.[0] || "";
 

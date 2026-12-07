@@ -490,7 +490,7 @@ export const forensicSciencesSchool: ProgramPageData = {
         {
           name: "Ph.D. Forensic Science",
           program: "Ph.D. Forensic Science",
-          href: "/programs/school-of-forensic-sciences/phd-forensic-science",
+          href: "/phd-forensic-science",
           duration: "Minimum 3 years",
           eligibility:
             "Masters in a relevant discipline with minimum aggregate score of 55%",

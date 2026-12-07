@@ -462,7 +462,7 @@ export const agricultureSchool: ProgramPageData = {
       programs: [
         {
           name: "Ph.D. (Agriculture)",
-          href: "/programs/school-of-agricultural-studies/phd-agriculture",
+          href: "/phd-agriculture",
           duration: "Minimum 3 years",
           eligibility:
             "Master's degree in a relevant discipline with a minimum aggregate score of 55%.",

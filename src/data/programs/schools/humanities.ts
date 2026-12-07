@@ -244,7 +244,7 @@ export const humanitiesSchool: ProgramPageData = {
         {
           name: "Ph.D. (Psychology)",
           program: "Ph.D. (Psychology)",
-          href: "/programs/school-of-humanities-and-social-science/phd-psychology",
+          href: "/phd-psychology",
           duration: "Minimum 3 years",
           eligibility:
             "Master's degree in Psychology or a relevant field with a minimum of 55% aggregate marks (50% for reserved categories).",
@@ -252,7 +252,7 @@ export const humanitiesSchool: ProgramPageData = {
         {
           name: "Ph.D. (Political Science)",
           program: "Ph.D. (Political Science)",
-          href: "/programs/school-of-humanities-and-social-science/phd-political-science",
+          href: "/phd-political-science",
           duration: "Minimum 3 years",
           eligibility:
             "Master's degree in Political Science or a relevant field with a minimum of 55% aggregate marks (50% for reserved categories).",

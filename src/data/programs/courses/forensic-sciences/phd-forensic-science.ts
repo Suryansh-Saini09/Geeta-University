@@ -10,8 +10,7 @@ export const phdForensicScience: CoursePageData = {
     description:
       "Pursue PhD in Forensic Science at Geeta University, leading university in Haryana & Delhi NCR. Advanced labs & research support. Admissions open!",
     keywords: ["Ph.D. Forensic Science"],
-    canonical:
-      "https://geetauniversity.edu.in/phd-forensic-science/",
+    canonical: "https://geetauniversity.edu.in/phd-forensic-science",
     ogImage: "https://geetauniversity.edu.in/",
   },
   hero: {

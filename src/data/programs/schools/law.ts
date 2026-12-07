@@ -470,7 +470,7 @@ export const lawSchool: ProgramPageData = {
           name: "Ph.D. in Law",
           duration: "Minimum 3 years",
           eligibility: "Master's degree in Law (LL.M.) with a minimum of 55% aggregate marks.",
-          href: "/programs/geeta-global-law-school/phd-law",
+          href: "/phd-law",
         },
       ],
     },
