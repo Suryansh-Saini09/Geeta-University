@@ -8,6 +8,7 @@ import {
 } from "../src/lib/search/contentExtractor";
 import { invalidateSearchCache } from "../src/lib/search/searchRepository";
 import { resolveCanonicalUrl } from "../src/lib/search/urlResolver";
+import { getProgramPublicUrl } from "../src/lib/programs/programUrls";
 import {
   BLOG_POST_SEARCH_SELECT,
   BLOG_SEARCH_CATEGORY,
@@ -360,7 +361,12 @@ export async function runSearchReindex(
         continue;
       }
 
-      const href = `/programs/${prog.department.slug}/${prog.slug}`;
+      const href = getProgramPublicUrl({
+        slug: prog.slug,
+        departmentSlug: prog.department.slug,
+        level: prog.level,
+      });
+      if (!href) continue;
       const progContent = extractProgramContent(prog);
 
       registerDoc({

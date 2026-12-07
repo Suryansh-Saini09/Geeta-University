@@ -17,7 +17,7 @@ export const phdAgriculture: CoursePageData = {
       "Best Agriculture Research University in Delhi",
       "Geeta University PhD Agriculture",
     ],
-    canonical: "https://geetauniversity.edu.in/phd-agriculture/",
+    canonical: "https://geetauniversity.edu.in/phd-agriculture",
     ogImage: "https://geetauniversity.edu.in/uploads/all/1731/phd-agri.jpeg",
   },
 

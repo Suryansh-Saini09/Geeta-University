@@ -195,6 +195,7 @@ export const hospitalitySchool: ProgramPageData = {
         {
           name: "Ph.D. (Hotel & Tourism Management)",
           program: "Ph.D. (Hotel & Tourism Management)",
+          href: "",
           duration: "Minimum 3 years",
           eligibility: "Master's degree in a relevant field with a minimum of 55% marks.",
         },

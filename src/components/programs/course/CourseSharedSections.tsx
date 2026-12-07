@@ -7,6 +7,7 @@ import type {
 import type { ProgramPageData } from "@/data/programs/types";
 import { computerScienceSchool } from "@/data/programs/schools/computerScience";
 import { agricultureSchool } from "@/data/programs/schools/agriculture";
+import { commerceSchool } from "@/data/programs/schools/commerce";
 
 import ProgramMentors from "../ProgramMentors";
 import CourseVirtualCampus from "./CourseVirtualCampus";
@@ -32,12 +33,22 @@ export default function CourseSharedSections({
   course,
   school,
 }: CourseSharedSectionsProps) {
+  const slugLower = (course.schoolSlug || "").toLowerCase();
+  const isCommerceOrBusiness =
+    slugLower.includes("commerce") ||
+    slugLower.includes("management") ||
+    slugLower.includes("business") ||
+    slugLower.includes("sp-bansal") ||
+    slugLower === "spbsb";
+
   // Resolve associated school data fallback
-  const resolvedSchool =
-    school ||
-    (course.schoolSlug?.includes("agri")
-      ? agricultureSchool
-      : computerScienceSchool);
+  const defaultSchool = isCommerceOrBusiness
+    ? commerceSchool
+    : slugLower.includes("agri")
+    ? agricultureSchool
+    : computerScienceSchool;
+
+  const resolvedSchool = school || defaultSchool;
 
   const schoolName =
     resolvedSchool?.name || resolvedSchool?.shortName || "Geeta University";
@@ -50,7 +61,7 @@ export default function CourseSharedSections({
       ? resolvedSchool.faculty
       : resolvedSchool?.mentorsSection?.faculty && resolvedSchool.mentorsSection.faculty.length > 0
       ? resolvedSchool.mentorsSection.faculty
-      : agricultureSchool.mentorsSection?.faculty || computerScienceSchool.faculty;
+      : defaultSchool.mentorsSection?.faculty || defaultSchool.faculty || [];
 
   // 2. Highlights of Our Learning Spaces: Shared from department spaces
   const learningSpaces =
@@ -58,7 +69,7 @@ export default function CourseSharedSections({
       ? course.learningSpaces.spaces
       : resolvedSchool?.learningSpaces?.spaces && resolvedSchool.learningSpaces.spaces.length > 0
       ? resolvedSchool.learningSpaces.spaces
-      : agricultureSchool.learningSpaces?.spaces || computerScienceSchool.learningSpaces?.spaces || [];
+      : defaultSchool.learningSpaces?.spaces || [];
 
   // 3. Testimonials: Shared student graduate stories normalized to CourseTestimonial format
   const rawTestimonials =
@@ -66,7 +77,7 @@ export default function CourseSharedSections({
       ? course.testimonials
       : resolvedSchool?.testimonials && resolvedSchool.testimonials.length > 0
       ? resolvedSchool.testimonials
-      : computerScienceSchool.testimonials || [];
+      : defaultSchool.testimonials || [];
 
   const testimonials: CourseTestimonial[] = rawTestimonials.map((t: any) => ({
     name: t.name || t.studentName || "GU Graduate",
@@ -83,7 +94,7 @@ export default function CourseSharedSections({
       ? course.faqs
       : resolvedSchool?.faqs && resolvedSchool.faqs.length > 0
       ? resolvedSchool.faqs
-      : computerScienceSchool.faqs || [];
+      : defaultSchool.faqs || [];
 
   return (
     <>

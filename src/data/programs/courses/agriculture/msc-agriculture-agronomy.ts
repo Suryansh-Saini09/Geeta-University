@@ -271,7 +271,7 @@ export const mscAgricultureAgronomy: CoursePageData = {
     },
     {
       name: "Ph.D. Agriculture",
-      href: "/programs/school-of-agricultural-studies/phd-agriculture",
+      href: "/phd-agriculture",
       duration: "3 Years",
       eligibility:
         "Master's degree in relevant discipline with minimum 55% marks",

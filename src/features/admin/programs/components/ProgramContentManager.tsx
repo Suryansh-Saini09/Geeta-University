@@ -38,6 +38,7 @@ import {
   ProgramSectionStatus,
   calculateProgramCompleteness,
 } from "../programConfig";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 
 /* =========================================================================
    TYPES & PROPS
@@ -146,7 +147,11 @@ export function ProgramContentManager({
 
   const schoolSlug = overview.schoolSlug || program.department.slug || "programs";
   const courseSlug = program.slug;
-  const publicUrl = `/programs/${schoolSlug}/${courseSlug}`;
+  const publicUrl = getProgramPublicUrl({
+    slug: courseSlug,
+    schoolSlug,
+    level: program.level,
+  });
 
   // Synchronize browser history (popstate)
   useEffect(() => {
@@ -305,15 +310,17 @@ export function ProgramContentManager({
                 </div>
               </div>
 
-              <Link
-                href={publicUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center shrink-0 gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-50 hover:text-slate-900 transition-colors"
-              >
-                <ExternalLink className="h-4 w-4 text-slate-400" />
-                View Public Course Page
-              </Link>
+              {publicUrl ? (
+                <Link
+                  href={publicUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center shrink-0 gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                >
+                  <ExternalLink className="h-4 w-4 text-slate-400" />
+                  View Public Course Page
+                </Link>
+              ) : null}
             </div>
 
             {/* Truthful Course Page Completeness Bar */}

@@ -17,8 +17,7 @@ export const phdPoliticalScience: CoursePageData = {
       "UGC approved PhD Political Science",
       "Public Policy and Governance doctoral research",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/programs/school-of-humanities-and-social-science/phd-political-science",
+    canonical: "https://geetauniversity.edu.in/phd-political-science",
     ogImage: "/programs/humanities/phd-political-science/phd-pol.jpeg",
   },
   hero: {

@@ -463,7 +463,8 @@ export default function ProgramCourses({
                             {prog.specialisations.map((specItem, sIdx) => {
                               const isObj = typeof specItem === "object" && specItem !== null;
                               const name = isObj ? specItem.name : specItem;
-                              const href = (isObj && specItem.href) ? specItem.href : prog.href || "#";
+                              const rawHref = (isObj && specItem.href) ? specItem.href : prog.href || "";
+                              const hasHref = Boolean(rawHref && rawHref !== "#");
 
                               return (
                                 <li
@@ -488,20 +489,33 @@ export default function ProgramCourses({
                                       marginTop: 7,
                                     }}
                                   />
-                                  <a
-                                    href={href}
-                                    className="spec-link"
-                                    style={{
-                                      color: "#0A1F44",
-                                      textDecoration: "none",
-                                      fontWeight: 600,
-                                      lineHeight: 1.45,
-                                      display: "inline-block",
-                                      transition: "all 0.2s ease",
-                                    }}
-                                  >
-                                    <span>{name}</span>
-                                  </a>
+                                  {hasHref ? (
+                                    <a
+                                      href={rawHref}
+                                      className="spec-link"
+                                      style={{
+                                        color: "#0A1F44",
+                                        textDecoration: "none",
+                                        fontWeight: 600,
+                                        lineHeight: 1.45,
+                                        display: "inline-block",
+                                        transition: "all 0.2s ease",
+                                      }}
+                                    >
+                                      <span>{name}</span>
+                                    </a>
+                                  ) : (
+                                    <span
+                                      style={{
+                                        color: "#0A1F44",
+                                        fontWeight: 600,
+                                        lineHeight: 1.45,
+                                        display: "inline-block",
+                                      }}
+                                    >
+                                      {name}
+                                    </span>
+                                  )}
                                 </li>
                               );
                             })}

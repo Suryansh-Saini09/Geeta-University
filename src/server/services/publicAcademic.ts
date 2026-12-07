@@ -55,6 +55,7 @@ export const getPublishedDepartment = cache(async function getPublishedDepartmen
                 id: true,
                 slug: true,
                 name: true,
+                level: true,
               },
             },
             faculty: {
@@ -168,7 +169,19 @@ export const getPublishedFacultyMember = cache(async function getPublishedFacult
           where: { slug, status: ContentStatus.PUBLISHED, OR: [{ departmentId: null }, { department: published() }] },
           include: {
             department: { select: { name: true, slug: true } },
-            programs: { where: { program: visibleProgram() }, include: { program: { select: { name: true, slug: true } } } },
+            programs: {
+              where: { program: visibleProgram() },
+              include: {
+                program: {
+                  select: {
+                    name: true,
+                    slug: true,
+                    level: true,
+                    department: { select: { slug: true } },
+                  },
+                },
+              },
+            },
           },
         });
       } catch {

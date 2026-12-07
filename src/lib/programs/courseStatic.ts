@@ -31,6 +31,8 @@ import { mbaMarketing } from "@/data/programs/courses/commerce/mba-marketing";
 import { mbaHumanResourceManagement } from "@/data/programs/courses/commerce/mba-human-resource-management";
 import { mbaPharmaceuticalManagement } from "@/data/programs/courses/commerce/mba-pharmaceutical-management";
 import { mbaSupplyChainManagement } from "@/data/programs/courses/commerce/mba-supply-chain-management-and-logistics";
+import { phdCommerce } from "@/data/programs/courses/commerce/phd-commerce";
+import { phdManagement } from "@/data/programs/courses/commerce/phd-management";
 import { dPharmacy } from "@/data/programs/courses/pharmacy/d-pharmacy";
 import { bPharmacy } from "@/data/programs/courses/pharmacy/b-pharmacy";
 import { mPharmacy } from "@/data/programs/courses/pharmacy/m-pharmacy";
@@ -91,6 +93,8 @@ export const courses: CoursePageData[] = [
   mbaHumanResourceManagement,
   mbaPharmaceuticalManagement,
   mbaSupplyChainManagement,
+  phdCommerce,
+  phdManagement,
   dPharmacy,
   bPharmacy,
   mPharmacy,
@@ -284,6 +288,7 @@ export function transformProgramToCoursePageData(
     hero: { ...defaultHero, ...(overviewData.hero || {}) },
     quickInfo: { ...defaultQuickInfo, ...(overviewData.quickInfo || {}) },
     overview: overviewData.overview || { title: program.name, paragraphs: [program.eligibility || ""] },
+    whatIs: overviewData.whatIs || undefined,
     takeaways: Array.isArray(overviewData.takeaways) ? overviewData.takeaways : [],
     takeawaysTitle: overviewData.takeawaysTitle || undefined,
     subjects: Array.isArray(overviewData.subjects) ? overviewData.subjects : [],
