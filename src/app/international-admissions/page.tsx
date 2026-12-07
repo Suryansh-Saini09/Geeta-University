@@ -11,12 +11,17 @@ import InternationalProgramsAccordion from "@/components/international-admission
 import InternationalEnquiryForm from "@/components/international-admissions/InternationalEnquiryForm";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("international-admissions");
+  const title = await resolveParityTitle(
+    "/international-admissions",
+    seo?.title || "International Admissions 2026 | Geeta University"
+  );
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "International Admissions 2026 | Geeta University",
+    title,
     description:
       seo?.description ||
       "Geeta University offers international students a quality education, recognised degrees, student support, and multicultural campus life in India",
@@ -28,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Geeta University Delhi NCR Panipat",
     ],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "International Admissions 2026 | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Join a lively global community representing 31+ countries & 22 Indian states at Geeta University.",

@@ -48,8 +48,9 @@ export const mbaHumanResourceManagement: CoursePageData = {
     "Focus on AI in HR, talent analytics, diversity & inclusion strategies, and global human capital trends.",
     "Scholarships available based on GUTS test, academic merit, national entrance scores, and sports excellence.",
   ],
+  subjectsTitle: "Program Structure:",
   subjects: [
-    "Organizational behaviour",
+    "Organizational Behavior",
     "Leadership & Team Building",
     "Industrial Relations & Labor Law",
     "Performance Management System",
@@ -108,7 +109,25 @@ export const mbaHumanResourceManagement: CoursePageData = {
   career: {
     title: "CAREER OPPORTUNITIES",
     intro:
-      "Graduates of MBA HR Management hold vital roles across talent acquisition, employee engagement, HR operations, compensation & benefits, and organizational transformation.",
+      "India’s HR tech market is growing rapidly, valued at $1.6 billion in 2023. Careers span HR analytics, talent acquisition, L&D, and labor relations across global firms.",
+    recruiters: [
+      { name: "TCS" },
+      { name: "Infosys" },
+      { name: "Accenture" },
+      { name: "Aditya Birla Group" },
+      { name: "Reliance Industries" },
+      { name: "IBM" },
+      { name: "Wipro" },
+      { name: "Genpact" },
+      { name: "Cognizant" },
+      { name: "HCLTech" },
+      { name: "Capgemini" },
+    ],
+    stats: [
+      { value: "40 LPA", label: "HIGHEST PACKAGE" },
+      { value: "550+", label: "RECRUITERS" },
+      { value: "3500+", label: "JOB OFFERS" },
+    ],
     govtRoles: [
       {
         title: "Public Sector Personnel Officer & HR Manager",

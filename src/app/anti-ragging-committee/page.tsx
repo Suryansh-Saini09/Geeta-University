@@ -2,15 +2,20 @@ import React from "react";
 import type { Metadata } from "next";
 import { Shield, Phone, FileText, AlertTriangle, ExternalLink, Mail, Users } from "lucide-react";
 import { getPublishedAntiRaggingPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAntiRaggingPage();
+  const title = resolveStaticParityTitle(
+    "/anti-ragging-committee",
+    seo?.title || "Anti-Ragging Committee | Geeta University"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Anti-Ragging Committee | Geeta University",
+    title,
     description:
       seo?.description ||
       "National Ragging Prevention Program at Geeta University. View contact details, helplines, and policies against ragging.",
@@ -26,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: seo?.canonical || "https://geetauniversity.edu.in/anti-ragging-committee/",
     },
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Anti-Ragging Committee | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "National Ragging Prevention Program at Geeta University. View contact details, helplines, and policies against ragging.",

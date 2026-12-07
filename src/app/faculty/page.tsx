@@ -1,9 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublishedFaculty } from "@/server/services/publicAcademic";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Faculty | Geeta University" };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: await resolveParityTitle("/faculty", "Faculty | Geeta University"),
+  };
+}
 
 export default async function FacultyPage() {
   const faculty = await getPublishedFaculty();

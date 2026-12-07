@@ -14,6 +14,7 @@ import {
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedMedalPolicyPage } from "@/server/services/pages";
 import type { Metadata } from "next";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
@@ -57,14 +58,19 @@ const WEIGHTAGE_ICON_MAP: Record<string, React.ElementType> = {
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedMedalPolicyPage();
 
+  const title = resolveStaticParityTitle(
+    "/medal-policy",
+    seo?.title || "Geeta University Medal Policy | Convocation Honors & Awards"
+  );
+
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Geeta University Medal Policy | Convocation Honors & Awards",
+    title,
     description:
       seo?.description ||
       "Official policy and regulations for awarding Gold, Silver, Bronze Academic Medals and the prestigious Chancellor’s Medal at the Annual Convocation of Geeta University.",
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Geeta University Medal Policy | Convocation Honors & Awards",
+      title: title.absolute,
       description:
         seo?.description ||
         "Official policy and regulations for awarding Gold, Silver, Bronze Academic Medals and the prestigious Chancellor’s Medal at the Annual Convocation of Geeta University.",

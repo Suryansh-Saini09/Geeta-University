@@ -7,16 +7,21 @@ import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { pgFaqsData } from "@/data/postGraduatePrograms";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
 import { getScholarshipPredictorData } from "@/server/services/scholarshipPredictor";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("post-graduate-programs");
+  const title = resolveStaticParityTitle(
+    "/post-graduate-programs",
+    seo?.title || "Post Graduate & Master's Degree Programs in Delhi NCR | Apply Now | Geeta University"
+  );
   return {
-    title: seo?.title || "Post Graduate & Master's Degree Programs in Delhi NCR | Apply Now | Geeta University",
+    title,
     description:
       seo?.description ||
       "PG & master's degree programs in Delhi NCR at GU, the best university in Haryana. Apply now for admissions with top placements & scholarships.",
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Post Graduate & Master's Degree Programs in Delhi NCR | Apply Now | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "PG & master's degree programs in Delhi NCR at GU, the best university in Haryana. Apply now for admissions with top placements & scholarships.",

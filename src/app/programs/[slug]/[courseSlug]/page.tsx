@@ -8,6 +8,7 @@ import {
 } from "@/lib/programs/courseRepository";
 import { getProgramBySlug } from "@/lib/programs/programRepository";
 import { getLocale } from "@/lib/i18n/getLocale";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export const dynamic = "force-dynamic";
 
@@ -39,16 +40,20 @@ export async function generateMetadata({
   }
 
   const canonical = `https://geetauniversity.edu.in/programs/${slug}/${courseSlug}`;
+  const title = await resolveParityTitle(
+    `/programs/${slug}/${courseSlug}`,
+    course.seo.title
+  );
 
   return {
-    title: course.seo.title,
+    title,
     description: course.seo.description,
     keywords: course.seo.keywords,
     alternates: {
       canonical,
     },
     openGraph: {
-      title: course.seo.title,
+      title: title.absolute,
       description: course.seo.description,
       images: course.seo.ogImage ? [{ url: course.seo.ogImage }] : undefined,
     },

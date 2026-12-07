@@ -3,15 +3,20 @@ import type { Metadata } from "next";
 
 import GeetaInNewsClient from "@/components/geeta-in-news/GeetaInNewsClient";
 import { getPublishedGeetaInNewsPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedGeetaInNewsPage();
+  const title = resolveStaticParityTitle(
+    "/geeta-in-news",
+    seo?.title || "Geeta in News | Media Coverage & Press Clippings | Geeta University"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Geeta in News | Media Coverage & Press Clippings | Geeta University",
+    title,
     description:
       seo?.description ||
       "Explore Geeta University's presence across national and regional news publications including Dainik Bhaskar, Amar Ujala, Punjab Kesari, and more.",
@@ -24,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Panipat University News",
     ],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Geeta in News | Media Coverage & Press Clippings | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Explore Geeta University's presence across national and regional news publications.",

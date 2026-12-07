@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 
 import GlobalEdgeContent from "@/components/edge/GlobalEdgeContent";
 import { getEdgePageDataAsync } from "@/lib/edge/edgeRepository";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageData = await getEdgePageDataAsync("gu-global-edge");
   if (!pageData) return {};
 
   return {
-    title: pageData.seo.title,
+    title: resolveStaticParityTitle("/gu-global-edge", pageData.seo.title),
     description: pageData.seo.description,
     keywords: pageData.seo.keywords,
   };

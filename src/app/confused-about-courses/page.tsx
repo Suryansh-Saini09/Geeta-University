@@ -4,16 +4,21 @@ import ConfusedHero from "@/components/confused-about-courses/ConfusedHero";
 import ConfusedContentSections from "@/components/confused-about-courses/ConfusedContentSections";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("confused-about-courses");
+  const title = resolveStaticParityTitle(
+    "/confused-about-courses",
+    seo?.title || "Are You Confused About Courses? | Geeta University Career Guidance"
+  );
   return {
-    title: seo?.title || "Are You Confused About Courses? | Geeta University Career Guidance",
+    title,
     description:
       seo?.description ||
       "Confused about courses? Geeta University guides you to the best programs in engineering, management, law, and more. Find your perfect career fit now!",
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Are You Confused About Courses? | Geeta University Career Guidance",
+      title: title.absolute,
       description:
         seo?.description ||
         "Confused about courses? Geeta University guides you to the best programs in engineering, management, law, and more. Find your perfect career fit now!",

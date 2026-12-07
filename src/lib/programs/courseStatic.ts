@@ -23,6 +23,9 @@ import { bcom } from "@/data/programs/courses/commerce/bcom";
 import { bcomInternationalAccounting } from "@/data/programs/courses/commerce/bcom-international-accounting";
 import { bcomAuditingAndTaxation } from "@/data/programs/courses/commerce/bcom-auditing-and-taxation";
 import { bcomBankingAndInsurance } from "@/data/programs/courses/commerce/bcom-banking-and-insurance";
+import { mbaAIForBusiness } from "@/data/programs/courses/commerce/mba-ai-for-business";
+import { mbaDigitalMarketing } from "@/data/programs/courses/commerce/mba-digital-marketing";
+import { mbaEntrepreneurshipFamilyBusiness } from "@/data/programs/courses/commerce/mba-entrepreneurship-family-business";
 import { mbaFinance } from "@/data/programs/courses/commerce/mba-finance";
 import { mbaMarketing } from "@/data/programs/courses/commerce/mba-marketing";
 import { mbaHumanResourceManagement } from "@/data/programs/courses/commerce/mba-human-resource-management";
@@ -80,6 +83,9 @@ export const courses: CoursePageData[] = [
   bcomInternationalAccounting,
   bcomAuditingAndTaxation,
   bcomBankingAndInsurance,
+  mbaAIForBusiness,
+  mbaDigitalMarketing,
+  mbaEntrepreneurshipFamilyBusiness,
   mbaFinance,
   mbaMarketing,
   mbaHumanResourceManagement,
@@ -148,6 +154,8 @@ export function normalizeCourseSlug(slug: string): string {
   if (s === "bba-hrm") return "bba-human-resource-management";
   if (s === "bba-import-export" || s === "bba-export-import") return "bba-export-and-import-management";
   if (s === "bba-banking-finance") return "bba-banking-and-finance";
+  if (s === "mba-ai" || s === "mba-artificial-intelligence-for-business") return "mba-ai-for-business";
+  if (s === "mba-entrepreneurship-and-family-business") return "mba-entrepreneurship-family-business";
   if (s === "mba-hrm" || s === "mba-hr") return "mba-human-resource-management";
   if (s === "mba-pharma" || s === "mba-pharmaceutical") return "mba-pharmaceutical-management";
   if (

@@ -6,6 +6,7 @@ import {
   getEdgePageDataAsync,
   getDynamicEdgeSlugs,
 } from "@/lib/edge/edgeRepository";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 interface PageProps {
   params: Promise<{
@@ -32,7 +33,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: pageData.seo.title,
+    title: resolveStaticParityTitle(`/edge/${slug}`, pageData.seo.title),
     description: pageData.seo.description,
     keywords: pageData.seo.keywords,
   };

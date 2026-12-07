@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSafeSiteOrigin, resolveSafeCanonicalUrl } from "@/lib/seo/urlSafety";
+import { getExactParityTitle } from "@/lib/seo/parityTitles";
 import { buildBlogExcerptText } from "./blogContent";
 import { isValidBlogCompatibilityMediaPath, selectBlogMediaImage, type BlogMediaLike } from "./blogMedia";
 
@@ -51,16 +52,19 @@ export function buildBlogIndexMetadata(params: {
   const baseUrl = getSafeSiteOrigin();
   const page = params.page && params.page > 1 ? params.page : 1;
   const pageSuffix = page > 1 ? ` - Page ${page}` : "";
-  const title = `${params.seoTitle?.trim() || `${params.blogTitle}: Courses, Admissions & Career Guides`}${pageSuffix}`;
+  const canonicalPath = page > 1 ? `/blog/page/${page}` : "/blog";
+  const parityTitle = getExactParityTitle(canonicalPath);
+  const title =
+    parityTitle ??
+    `${params.seoTitle?.trim() || `${params.blogTitle}: Courses, Admissions & Career Guides`}${pageSuffix}`;
   const description =
     params.seoDescription?.trim() ||
     "Explore the Geeta University blog for expert insights on courses, admissions, exam results, and career paths across engineering, management, law, and more.";
-  const canonicalPath = page > 1 ? `/blog/page/${page}` : "/blog";
   const canonical = `${baseUrl}${canonicalPath}`;
   const image = resolveSafeBlogSocialImageUrl(params.ogImageUrl, params.heroMedia, params.blogTitle);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
     openGraph: {
@@ -163,15 +167,19 @@ export function buildBlogCategoryMetadata(params: {
   const baseUrl = getSafeSiteOrigin();
   const page = params.page && params.page > 1 ? params.page : 1;
   const pageSuffix = page > 1 ? ` - Page ${page}` : "";
-  const title = `${params.seoTitle?.trim() || `${params.name} - ${params.blogTitle || "Geeta University Blog"}`}${pageSuffix}`;
+  const categoryPath = page > 1 ? `/blog/category/${params.slug}/page/${page}` : `/blog/category/${params.slug}`;
+  const parityTitle = getExactParityTitle(categoryPath);
+  const title =
+    parityTitle ??
+    `${params.seoTitle?.trim() || `${params.name} - ${params.blogTitle || "Geeta University"}`}${pageSuffix}`;
   const description =
     params.seoDescription?.trim() ||
     params.description?.trim() ||
     `Read articles in ${params.name} from Geeta University.`;
-  const canonical = `${baseUrl}${page > 1 ? `/blog/category/${params.slug}/page/${page}` : `/blog/category/${params.slug}`}`;
+  const canonical = `${baseUrl}${categoryPath}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
     robots: {

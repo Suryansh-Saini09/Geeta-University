@@ -14,17 +14,22 @@ import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { phdFaqsData } from "@/data/phdData";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
 import { prisma } from "@/server/db/client";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("phd");
+  const title = await resolveParityTitle(
+    "/phd",
+    seo?.title || "PhD in Private University in India | Best Research Programs at GU"
+  );
   return {
-    title: seo?.title || "PhD in Private University in India | Best Research Programs at GU",
+    title,
     description:
       seo?.description ||
       "Enroll in a UGC-compliant PhD at a leading private university with expert faculty, advanced labs, and interdisciplinary research opportunities. Apply Now!",
     keywords: (seo?.keywords as string[]) || ["PhD in Private University in India", "Best Research Programs at GU"],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "PhD in Private University in India | Best Research Programs at GU",
+      title: title.absolute,
       description:
         seo?.description ||
         "Enroll in a UGC-compliant PhD at a leading private university with expert faculty, advanced labs, and interdisciplinary research opportunities. Apply Now!",

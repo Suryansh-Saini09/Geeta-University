@@ -3,8 +3,12 @@ import type { Metadata } from "next";
 import { ArrowRight, MapPin } from "lucide-react";
 
 import { getPublishedEvents } from "@/server/services/events";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
-export const metadata: Metadata = { title: "Events | Geeta University", description: "Events at Geeta University." };
+export const metadata: Metadata = {
+  title: resolveStaticParityTitle("/events", "Events | Geeta University"),
+  description: "Events at Geeta University.",
+};
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

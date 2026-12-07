@@ -48,6 +48,7 @@ export const mbaSupplyChainManagement: CoursePageData = {
     "Focus on e-commerce fulfillment, reverse logistics, lean manufacturing, and AI-driven demand forecasting.",
     "Scholarships available based on GUTS test, academic merit, national entrance scores, and sports excellence.",
   ],
+  subjectsTitle: "Program Structure:",
   subjects: [
     "Supply Chain Planning",
     "Procurement & Vendor Mgmt",
@@ -109,6 +110,24 @@ export const mbaSupplyChainManagement: CoursePageData = {
     title: "CAREER OPPORTUNITIES",
     intro:
       "Global supply chain roles are growing with AI-driven optimization and e-commerce logistics. India’s logistics sector is expected to reach $380 billion by 2025.",
+    recruiters: [
+      { name: "DHL" },
+      { name: "Blue Dart" },
+      { name: "Amazon" },
+      { name: "FedEx" },
+      { name: "Flipkart" },
+      { name: "Maersk" },
+      { name: "Reliance Retail" },
+      { name: "Tata Motors" },
+      { name: "HUL" },
+      { name: "GATI" },
+      { name: "Mahindra Logistics" },
+    ],
+    stats: [
+      { value: "40 LPA", label: "HIGHEST PACKAGE" },
+      { value: "550+", label: "RECRUITERS" },
+      { value: "3500+", label: "JOB OFFERS" },
+    ],
     govtRoles: [
       {
         title: "Public Sector Logistics & Procurement Officer",

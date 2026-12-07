@@ -2,11 +2,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import ProgramPage from "@/components/programs/ProgramPage";
-import {
-  getProgramBySlug,
-  getAllProgramSlugs,
-} from "@/lib/programs/programRepository";
+import { getProgramBySlug, getAllProgramSlugs } from "@/lib/programs/programRepository";
 import { getLocale } from "@/lib/i18n/getLocale";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -38,9 +36,13 @@ export async function generateMetadata({
   }
 
   const canonical = `https://geetauniversity.edu.in/programs/${slug}`;
+  const title = await resolveParityTitle(
+    `/programs/${slug}`,
+    program.seo?.title || program.name
+  );
 
   return {
-    title: program.seo?.title || program.name,
+    title,
     description: program.seo?.description || program.hero?.description,
     keywords: program.seo?.keywords,
     alternates: {

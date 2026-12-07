@@ -9,12 +9,14 @@ interface AdmissionFormWrapperProps {
   initialDiscipline?: string;
   initialCourse?: string;
   className?: string;
+  maxHeight?: string;
 }
 
 export default function AdmissionFormWrapper({
   initialDiscipline,
   initialCourse,
   className = "",
+  maxHeight,
 }: AdmissionFormWrapperProps) {
   const { activeSlot, openDrawer } = useMerittoStore();
 
@@ -46,7 +48,7 @@ export default function AdmissionFormWrapper({
         </div>
       ) : (
         /* Default: Official Enrolyx Student Enquiry Widget */
-        <MerittoEnquiryWidget />
+        <MerittoEnquiryWidget maxHeight={maxHeight} />
       )}
     </div>
   );
