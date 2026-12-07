@@ -279,13 +279,75 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
-      {
-        source: "/about",
-        destination: "/about-us",
-        permanent: true,
-      },
+    // 301 permanent redirects preserving legacy blog & pre-cutover hyperlinks
+    const permanentRedirectPairs: ReadonlyArray<readonly [string, string]> = [
+      ["/about", "/about-us"],
+
+      // 1. Legacy program paths missing the /programs prefix
+      [
+        "/school-of-commerce-and-business-management/bba",
+        "/programs/school-of-commerce-and-business-management/bba",
+      ],
+      [
+        "/school-of-computer-science-and-engineering/btech-cse",
+        "/programs/school-of-computer-science-and-engineering/btech-cse",
+      ],
+      [
+        "/school-of-forensic-sciences/bsc-forensic-science",
+        "/programs/school-of-forensic-sciences/bsc-forensic-science",
+      ],
+      [
+        "/school-of-forensic-sciences/msc-forensic-science",
+        "/programs/school-of-forensic-sciences/msc-forensic-science",
+      ],
+
+      // 2. Changed / consolidated program URLs -> closest active program or parent school
+      [
+        "/programs/geeta-institute-of-pharmacy/m-pharmacy-in-pharmaceutical-chemistry",
+        "/programs/geeta-institute-of-pharmacy/m-pharmacy",
+      ],
+      [
+        "/programs/geeta-institute-of-pharmacy/m-pharmacy-in-pharmacology",
+        "/programs/geeta-institute-of-pharmacy/m-pharmacy",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/mba-ai-for-business",
+        "/programs/school-of-commerce-and-business-management",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/mba-digital-marketing",
+        "/programs/school-of-commerce-and-business-management",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/mba-entrepreneurship-family-business",
+        "/programs/school-of-commerce-and-business-management",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/mba-executive",
+        "/programs/school-of-commerce-and-business-management",
+      ],
+      [
+        "/programs/school-of-computer-science-and-engineering/niat-upskilling",
+        "/programs/school-of-computer-science-and-engineering",
+      ],
+
+      // 3. Legacy top-level shorthand pages -> matching active Next.js routes
+      ["/best-programs-after-10th", "/programs"],
+      ["/best-programs-after-12th", "/programs-after-12th"],
+      ["/career-guidance", "/edge/gfs"],
+      ["/infrastructure", "/campus-life"],
+      ["/international-student", "/international-admissions"],
+      ["/phd-admissions-2025", "/phd"],
+      ["/recent-placements", "/placements"],
+      ["/scholarships", "/fee-and-scholarship"],
+      ["/spbschool", "/programs/sp-bansal-school-of-business"],
     ];
+
+    return permanentRedirectPairs.map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
   },
 };
 
