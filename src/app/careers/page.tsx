@@ -6,15 +6,20 @@ import CareersForm from "@/components/careers/CareersForm";
 import CareersFAQ from "@/components/careers/CareersFAQ";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedCareersPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedCareersPage();
+  const title = resolveStaticParityTitle(
+    "/careers",
+    seo?.title || "Careers at Geeta University | Join Top Private University in Haryana"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Careers at Geeta University | Join Top Private University in Haryana",
+    title,
     description:
       seo?.description ||
       "Explore career opportunities at Geeta University. Join our team of educators, researchers, and professionals in a top private university in Haryana, Delhi NCR. Apply online now!",
@@ -26,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Teaching Jobs Haryana",
     ],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Careers at Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Explore career opportunities at Geeta University. Join our team of educators and professionals.",

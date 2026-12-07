@@ -59,7 +59,7 @@ async function seedNavigation() {
           heading: "",
           sortOrder: 1,
           links: [
-            { label: "School of Commerce & Business Management", href: "/programs/school-of-management-and-business-studies", sortOrder: 0 },
+            { label: "School of Commerce & Business Management", href: "/programs/school-of-commerce-and-business-management", sortOrder: 0 },
             { label: "SP Bansal School of Business", href: "/programs/sp-bansal-school-of-business", sortOrder: 1 },
             { label: "Geeta Global Law School", href: "/programs/geeta-global-law-school", sortOrder: 2 },
           ],

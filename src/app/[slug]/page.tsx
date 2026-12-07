@@ -14,6 +14,7 @@ import {
 import { getLocale } from "@/lib/i18n/getLocale";
 import { getPublishedPageBySlug } from "@/server/services/pages";
 import { parsePageSections } from "@/validations/page";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const dynamic = "force-dynamic";
 
@@ -53,16 +54,17 @@ export async function generateMetadata({
   const course = await getCourseByDirectSlug(slug);
   if (course) {
     const canonical = `https://geetauniversity.edu.in/${course.slug}`;
+    const title = resolveStaticParityTitle(`/${slug}`, course.seo.title);
 
     return {
-      title: course.seo.title,
+      title,
       description: course.seo.description,
       keywords: course.seo.keywords,
       alternates: {
         canonical,
       },
       openGraph: {
-        title: course.seo.title,
+        title: title.absolute,
         description: course.seo.description,
         images: course.seo.ogImage ? [{ url: course.seo.ogImage }] : undefined,
       },
@@ -72,16 +74,17 @@ export async function generateMetadata({
   const school = await getProgramBySlug(slug, locale);
   if (school) {
     const canonical = `https://geetauniversity.edu.in/${slug}`;
+    const title = resolveStaticParityTitle(`/${slug}`, school.seo?.title || school.name);
 
     return {
-      title: school.seo?.title || school.name,
+      title,
       description: school.seo?.description || school.hero?.description,
       keywords: school.seo?.keywords,
       alternates: {
         canonical,
       },
       openGraph: {
-        title: school.seo?.title || school.name,
+        title: title.absolute,
         description: school.seo?.description || school.hero?.description,
         images: school.hero?.image ? [{ url: school.hero.image }] : undefined,
       },
@@ -92,7 +95,7 @@ export async function generateMetadata({
     const page = await getPublishedPageBySlug(slug);
     if (page) {
       return {
-        title: page.seo?.title ?? page.title,
+        title: resolveStaticParityTitle(`/${slug}`, page.seo?.title ?? page.title),
         description: page.seo?.description ?? undefined,
         robots: page.seo?.noIndex ? { index: false, follow: false } : undefined,
       };

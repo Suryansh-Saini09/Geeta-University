@@ -2,6 +2,7 @@ import { getPublishedAboutPage } from "@/server/services/pages";
 import { getLocale } from "@/lib/i18n/getLocale";
 import AboutPageClient from "@/components/about/AboutPageClient";
 import type { Metadata } from "next";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
@@ -17,9 +18,13 @@ export async function generateMetadata(): Promise<Metadata> {
     : undefined;
 
   const canonical = "https://geetauniversity.edu.in/about-us";
+  const title = resolveStaticParityTitle(
+    "/about-us",
+    seo.title || seo.metaTitle || "About Us | Geeta University"
+  );
 
   return {
-    title: seo.title || seo.metaTitle || "About Us | Geeta University",
+    title,
     description:
       seo.description ||
       seo.metaDescription ||
@@ -29,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical,
     },
     openGraph: {
-      title: seo.ogTitle || seo.title || "About Us | Geeta University",
+      title: title.absolute,
       description:
         seo.ogDescription ||
         seo.description ||

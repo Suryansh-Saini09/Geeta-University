@@ -7,15 +7,20 @@ import TeachingPedagogyGrid from "@/components/teaching-learning-practices/Teach
 import IndustryEcosystemSection from "@/components/industry-integration/IndustryEcosystemSection";
 import TeachingCTA from "@/components/teaching-learning-practices/TeachingCTA";
 import { getPublishedTeachingPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedTeachingPage();
+  const title = resolveStaticParityTitle(
+    "/teaching-learning-practices",
+    seo?.title || "Teaching & Learning Practices | Geeta University"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Teaching & Learning Practices | Geeta University",
+    title,
     description:
       seo?.description ||
       "Discover innovative teaching and learning practices at Geeta University including active learning, flipped classrooms, concept mapping, and peer instruction.",
@@ -29,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Geeta University Panipat Delhi NCR",
     ],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Teaching & Learning Practices | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Transforming higher education with student-oriented learning, IIT/IIM faculty mentorship, and active learning frameworks.",

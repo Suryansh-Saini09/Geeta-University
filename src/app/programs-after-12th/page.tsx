@@ -7,16 +7,21 @@ import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { ugFaqsData } from "@/data/programsAfter12";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
 import { getScholarshipPredictorData } from "@/server/services/scholarshipPredictor";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("programs-after-12th");
+  const title = await resolveParityTitle(
+    "/programs-after-12th",
+    seo?.title || "UG & Diploma Programs After 12th in Delhi NCR | Apply Now | Geeta University"
+  );
   return {
-    title: seo?.title || "UG & Diploma Programs After 12th in Delhi NCR | Apply Now | Geeta University",
+    title,
     description:
       seo?.description ||
       "Undergraduate & diploma programs at GU, the best university in Haryana. Get 100% scholarships, global internships & high placement packages.",
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "UG & Diploma Programs After 12th in Delhi NCR | Apply Now | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Undergraduate & diploma programs at GU, the best university in Haryana. Get 100% scholarships, global internships & high placement packages.",

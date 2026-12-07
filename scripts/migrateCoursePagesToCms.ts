@@ -38,6 +38,8 @@ function normalizeCourseSlug(slug: string): string {
   if (s === "bba-hrm") return "bba-human-resource-management";
   if (s === "bba-import-export" || s === "bba-export-import") return "bba-export-and-import-management";
   if (s === "bba-banking-finance") return "bba-banking-and-finance";
+  if (s === "mba-ai" || s === "mba-artificial-intelligence-for-business") return "mba-ai-for-business";
+  if (s === "mba-entrepreneurship-and-family-business") return "mba-entrepreneurship-family-business";
   if (s === "mba-hrm" || s === "mba-hr") return "mba-human-resource-management";
   if (s === "mba-pharma" || s === "mba-pharmaceutical") return "mba-pharmaceutical-management";
   if (s === "mba-supply-chain-management" || s === "mba-scm" || s === "mba-logistics") return "mba-supply-chain-management-and-logistics";

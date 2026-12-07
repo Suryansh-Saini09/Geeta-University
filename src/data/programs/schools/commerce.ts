@@ -804,11 +804,54 @@ export const commerceSchool: ProgramPageData = {
       level: "Postgraduate",
       duration: "2 years",
       eligibility:
-        "Passed B.Com. with a minimum of 50% marks in the qualifying exam.",
+        "Passed a Bachelor’s degree of minimum 3 years duration with at least 50% marks.",
       programs: [
+        {
+          name: "MBA (Master of Business Administration)",
+          program: "MBA (Master of Business Administration)",
+          href: "/programs/sp-bansal-school-of-business",
+          duration: "2 Years (4 Semesters)",
+          eligibility:
+            "Passed a Bachelor’s degree of minimum 3 years duration with at least 50% marks",
+          specialisations: [
+            {
+              name: "MBA in Artificial Intelligence for Business",
+              href: "/programs/school-of-commerce-and-business-management/mba-ai-for-business",
+            },
+            {
+              name: "MBA in Digital Marketing",
+              href: "/programs/school-of-commerce-and-business-management/mba-digital-marketing",
+            },
+            {
+              name: "MBA (Finance)",
+              href: "/programs/school-of-commerce-and-business-management/mba-finance",
+            },
+            {
+              name: "MBA (Marketing)",
+              href: "/programs/school-of-commerce-and-business-management/mba-marketing",
+            },
+            {
+              name: "MBA (Human Resource Management)",
+              href: "/programs/school-of-commerce-and-business-management/mba-human-resource-management",
+            },
+            {
+              name: "MBA (Supply Chain Management & Logistics)",
+              href: "/programs/school-of-commerce-and-business-management/mba-supply-chain-management-and-logistics",
+            },
+            {
+              name: "MBA in Entrepreneurship & Family Business",
+              href: "/programs/school-of-commerce-and-business-management/mba-entrepreneurship-family-business",
+            },
+            {
+              name: "MBA (Pharmaceutical Management)",
+              href: "/programs/school-of-commerce-and-business-management/mba-pharmaceutical-management",
+            },
+          ],
+        },
         {
           name: "M.Com. (Master of Commerce)",
           program: "M.Com. (Master of Commerce)",
+          href: "/programs/school-of-commerce-and-business-management/mcom",
           duration: "2 years",
           eligibility:
             "Passed B.Com. with a minimum of 50% marks in the qualifying exam",

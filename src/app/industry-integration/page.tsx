@@ -5,10 +5,14 @@ import IndustryIntegrationHero from "@/components/industry-integration/IndustryI
 import IndustryPartnersGrid from "@/components/industry-integration/IndustryPartnersGrid";
 import IndustryEcosystemSection from "@/components/industry-integration/IndustryEcosystemSection";
 import IndustryIntegrationCTA from "@/components/industry-integration/IndustryIntegrationCTA";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://geetauniversity.edu.in"),
-  title: "Industry Integration | Geeta University",
+  title: resolveStaticParityTitle(
+    "/industry-integration",
+    "Industry Integration | Geeta University"
+  ),
   description:
     "Discover how Geeta University integrates with leading industries, tech hubs, and agricultural research societies for student success and corporate readiness.",
   keywords: [

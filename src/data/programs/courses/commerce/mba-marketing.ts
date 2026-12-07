@@ -46,8 +46,9 @@ export const mbaMarketing: CoursePageData = {
     "Global perspective with international marketing trends, cross-cultural consumer insights, and trade studies.",
     "Scholarships available based on GUTS test, academic merit, national entrance scores, and sports excellence.",
   ],
+  subjectsTitle: "Program Structure:",
   subjects: [
-    "Consumer behaviour",
+    "Consumer Behaviour",
     "Service Marketing",
     "Sales & Distribution Management",
     "B2B Marketing",
@@ -63,7 +64,7 @@ export const mbaMarketing: CoursePageData = {
     "Analyze market research to inform business decisions",
     "Implement branding and positioning techniques",
     "Lead digital transformation in marketing",
-    "Understand global consumer behaviour trends",
+    "Understand global consumer behavior trends",
   ],
   admission: {
     eligibility:
@@ -106,7 +107,26 @@ export const mbaMarketing: CoursePageData = {
   career: {
     title: "CAREER OPPORTUNITIES",
     intro:
-      "Graduates of MBA Marketing have dynamic career paths in brand management, digital marketing, market research, sales strategy, product management, and corporate communications.",
+      "India’s digital ad industry is growing at over 30% annually. Career prospects include roles in digital marketing, brand management, market research, and product development across industries.",
+    recruiters: [
+      { name: "Unilever" },
+      { name: "Amazon" },
+      { name: "Nestle" },
+      { name: "Flipkart" },
+      { name: "Google" },
+      { name: "Ogilvy" },
+      { name: "Zomato" },
+      { name: "Tata Motors" },
+      { name: "Reliance Retail" },
+      { name: "L'Oréal" },
+      { name: "BYJU'S" },
+      { name: "Wipro" },
+    ],
+    stats: [
+      { value: "40 LPA", label: "HIGHEST PACKAGE" },
+      { value: "550+", label: "RECRUITERS" },
+      { value: "3500+", label: "JOB OFFERS" },
+    ],
     govtRoles: [
       {
         title: "Public Relations Officer & Communications Specialist",

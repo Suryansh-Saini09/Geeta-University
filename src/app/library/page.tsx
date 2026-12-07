@@ -8,15 +8,20 @@ import LibraryDigitalResources from "@/components/library/LibraryDigitalResource
 import LibraryInfoAndPolicy from "@/components/library/LibraryInfoAndPolicy";
 import LibraryContactLibrarian from "@/components/library/LibraryContactLibrarian";
 import { getPublishedLibraryPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedLibraryPage();
+  const title = resolveStaticParityTitle(
+    "/library",
+    seo?.title || "Central Library & Knowledge Resource Center - Geeta University"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Central Library & Knowledge Resource Center - Geeta University",
+    title,
     description:
       seo?.description ||
       "Explore Geeta University Central Library. Access over 25,000 physical books, 1,00,000+ e-books, and 1,000+ subscribed IEEE, ASME, and ELSEVIER e-journals.",
@@ -29,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Library Timings Naultha",
     ],
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Central Library & Knowledge Resource Center - Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "25,000+ physical books, 1,00,000+ e-books, and 1,000+ global e-journals open 360 days a year.",

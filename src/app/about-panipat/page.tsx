@@ -10,15 +10,17 @@ import {
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedAboutPanipatPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAboutPanipatPage();
+  const title = resolveStaticParityTitle("/about-panipat", seo?.title || "About Panipat");
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "About Panipat",
+    title,
     description:
       seo?.description ||
       "Explore the rich history, three major battles, famous landmarks, geography, and textile heritage of Panipat, Haryana — the proud home of Geeta University.",
@@ -36,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: seo?.canonical || "https://geetauniversity.edu.in/about-panipat/",
     },
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "About Panipat",
+      title: title.absolute,
       description:
         seo?.description ||
         "Explore the rich history, three major battles, famous landmarks, geography, and textile heritage of Panipat, Haryana — the proud home of Geeta University.",

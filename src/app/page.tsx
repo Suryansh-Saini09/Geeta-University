@@ -17,6 +17,7 @@ import IndustryIntegrationSection from "@/components/home/IndustryIntegrationSec
 import StarPerformancesSection from "@/components/home/StarPerformancesSection";
 
 import type { Metadata } from "next";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
@@ -32,16 +33,20 @@ export async function generateMetadata(): Promise<Metadata> {
     : undefined;
 
   const canonical = "https://geetauniversity.edu.in";
+  const title = resolveStaticParityTitle(
+    "/",
+    seo.title || seo.metaTitle || "Geeta University | Top Private University in Haryana"
+  );
 
   return {
-    title: seo.title || seo.metaTitle || "Geeta University | Top Private University in Haryana",
+    title,
     description: seo.description || seo.metaDescription || "Geeta University offers industry-ready degree programs with modern labs, top faculty and placement support.",
     keywords,
     alternates: {
       canonical,
     },
     openGraph: {
-      title: seo.ogTitle || seo.title || "Geeta University | Top Private University in Haryana",
+      title: title.absolute,
       description: seo.ogDescription || seo.description || "Geeta University offers industry-ready degree programs with modern labs and placement support.",
       images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
     },

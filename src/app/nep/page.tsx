@@ -4,6 +4,7 @@ import Image from "next/image";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getEdgePageDataAsync } from "@/lib/edge/edgeRepository";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pageData = await getEdgePageDataAsync("nep");
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: pageData.seo.title,
+    title: resolveStaticParityTitle("/nep", pageData.seo.title),
     description: pageData.seo.description,
     keywords: pageData.seo.keywords,
   };
