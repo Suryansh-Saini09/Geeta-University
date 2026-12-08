@@ -1287,6 +1287,24 @@
     "category": "IMAGE"
   },
   {
+    "url": "/edge/gth/ajay.webp",
+    "fileName": "ajay.webp",
+    "directory": "edge/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 36032,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/edge/gth/anshul-saxena.webp",
+    "fileName": "anshul-saxena.webp",
+    "directory": "edge/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 249714,
+    "category": "IMAGE"
+  },
+  {
     "url": "/edge/gth/campus.webp",
     "fileName": "campus.webp",
     "directory": "edge/gth",
@@ -1320,6 +1338,15 @@
     "extension": "webp",
     "mimeType": "image/webp",
     "sizeBytes": 73732,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/edge/gth/kishore.webp",
+    "fileName": "kishore.webp",
+    "directory": "edge/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 77146,
     "category": "IMAGE"
   },
   {
@@ -1365,6 +1392,15 @@
     "extension": "jpg",
     "mimeType": "image/jpeg",
     "sizeBytes": 99970,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/edge/gth/shivshankar.png",
+    "fileName": "shivshankar.png",
+    "directory": "edge/gth",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 97611,
     "category": "IMAGE"
   },
   {
@@ -2430,6 +2466,15 @@
     "category": "IMAGE"
   },
   {
+    "url": "/images/riya-avatar.webp",
+    "fileName": "riya-avatar.webp",
+    "directory": "images",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 16864,
+    "category": "IMAGE"
+  },
+  {
     "url": "/industry-integration/campus-ecosystem.webp",
     "fileName": "campus-ecosystem.webp",
     "directory": "industry-integration",
@@ -3168,12 +3213,30 @@
     "category": "IMAGE"
   },
   {
+    "url": "/programs/agriculture/dr-anu.webp",
+    "fileName": "dr-anu.webp",
+    "directory": "programs/agriculture",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 8026,
+    "category": "IMAGE"
+  },
+  {
     "url": "/programs/agriculture/educational-visit.webp",
     "fileName": "educational-visit.webp",
     "directory": "programs/agriculture",
     "extension": "webp",
     "mimeType": "image/webp",
     "sizeBytes": 120334,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/programs/agriculture/gyan-sirohi.webp",
+    "fileName": "gyan-sirohi.webp",
+    "directory": "programs/agriculture",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 77982,
     "category": "IMAGE"
   },
   {
@@ -3291,6 +3354,24 @@
     "extension": "webp",
     "mimeType": "image/webp",
     "sizeBytes": 30578,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/programs/agriculture/msc-agriculture-agronomy/anu.webp",
+    "fileName": "anu.webp",
+    "directory": "programs/agriculture/msc-agriculture-agronomy",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 8026,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/programs/agriculture/msc-agriculture-agronomy/gyan-sirohi.webp",
+    "fileName": "gyan-sirohi.webp",
+    "directory": "programs/agriculture/msc-agriculture-agronomy",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 77982,
     "category": "IMAGE"
   },
   {
@@ -10890,6 +10971,15 @@
     "category": "IMAGE"
   },
   {
+    "url": "/uploads/all/1203/ICC_Report.xlsx",
+    "fileName": "ICC_Report.xlsx",
+    "directory": "uploads/all/1203",
+    "extension": "xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "sizeBytes": 15449,
+    "category": "PDF"
+  },
+  {
     "url": "/uploads/all/1204/NSS-Details.pdf",
     "fileName": "NSS-Details.pdf",
     "directory": "uploads/all/1204",
@@ -14373,6 +14463,15 @@
     "category": "IMAGE"
   },
   {
+    "url": "/uploads/all/209/new-building-3-1024x504.webp",
+    "fileName": "new-building-3-1024x504.webp",
+    "directory": "uploads/all/209",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 396152,
+    "category": "IMAGE"
+  },
+  {
     "url": "/uploads/all/21/hero-1024x682.webp",
     "fileName": "hero-1024x682.webp",
     "directory": "uploads/all/21",
@@ -14892,6 +14991,15 @@
     "extension": "webp",
     "mimeType": "image/webp",
     "sizeBytes": 41170,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/2219/mba.webp",
+    "fileName": "mba.webp",
+    "directory": "uploads/all/2219",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 23386,
     "category": "IMAGE"
   },
   {
@@ -16350,6 +16458,618 @@
     "extension": "jpg",
     "mimeType": "image/jpeg",
     "sizeBytes": 473097,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3027/SDG2_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG2_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3027",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 297405,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3028/SDG3_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG3_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3028",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 420209,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3030/SDG5_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG5_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3030",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 305356,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3033/SDG4_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG4_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3033",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1110582,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3034/SDG6_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG6_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3034",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 243953,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3035/SDG7_Activity_Report-Geeta-University.pdf",
+    "fileName": "SDG7_Activity_Report-Geeta-University.pdf",
+    "directory": "uploads/all/3035",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 208240,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3036/SDG9_Activity_Report_Geeta_University.pdf",
+    "fileName": "SDG9_Activity_Report_Geeta_University.pdf",
+    "directory": "uploads/all/3036",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 390835,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3037/SDG11_Activity_Report-Geeta-University.pdf",
+    "fileName": "SDG11_Activity_Report-Geeta-University.pdf",
+    "directory": "uploads/all/3037",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 321887,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3038/SDG13_Activity_Report-Geeta-University.pdf",
+    "fileName": "SDG13_Activity_Report-Geeta-University.pdf",
+    "directory": "uploads/all/3038",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 296668,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3039/SDG15_Activity_Report-_Geeta-University.pdf",
+    "fileName": "SDG15_Activity_Report-_Geeta-University.pdf",
+    "directory": "uploads/all/3039",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 284416,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3040/SDG16_Activity_Report-_Geeta-University.pdf",
+    "fileName": "SDG16_Activity_Report-_Geeta-University.pdf",
+    "directory": "uploads/all/3040",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 292384,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3041/SDG1_Activity_Report-Geeta-University.pdf",
+    "fileName": "SDG1_Activity_Report-Geeta-University.pdf",
+    "directory": "uploads/all/3041",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 208352,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3050/RED03336.JPG",
+    "fileName": "RED03336.JPG",
+    "directory": "uploads/all/3050",
+    "extension": "jpg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 395116,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3051/RED03436.JPG",
+    "fileName": "RED03436.JPG",
+    "directory": "uploads/all/3051",
+    "extension": "jpg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 392776,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3052/RED03470.JPG",
+    "fileName": "RED03470.JPG",
+    "directory": "uploads/all/3052",
+    "extension": "jpg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 392388,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3057/SDG8_Activity_Report_Geeta_University-final.pdf",
+    "fileName": "SDG8_Activity_Report_Geeta_University-final.pdf",
+    "directory": "uploads/all/3057",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 399609,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3058/SDG10_Activity_Report_Geeta_University-final.pdf",
+    "fileName": "SDG10_Activity_Report_Geeta_University-final.pdf",
+    "directory": "uploads/all/3058",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 391401,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3059/SDG12_Activity_Report_Geeta_University-final.pdf",
+    "fileName": "SDG12_Activity_Report_Geeta_University-final.pdf",
+    "directory": "uploads/all/3059",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 72575,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3060/SDG14_Activity_Report_Geeta_University-final.pdf",
+    "fileName": "SDG14_Activity_Report_Geeta_University-final.pdf",
+    "directory": "uploads/all/3060",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 76035,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3061/SDG17_Activity_Report_Geeta_University-final.pdf",
+    "fileName": "SDG17_Activity_Report_Geeta_University-final.pdf",
+    "directory": "uploads/all/3061",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 271568,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3074/3rd-International-Conference.pdf",
+    "fileName": "3rd-International-Conference.pdf",
+    "directory": "uploads/all/3074",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 5759361,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3075/3rd-International-Conference-25th,26th-April-2025.pdf",
+    "fileName": "3rd-International-Conference-25th,26th-April-2025.pdf",
+    "directory": "uploads/all/3075",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1300256,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3076/Event-Report-2nd-Police-Summit-July-2025.docx",
+    "fileName": "Event-Report-2nd-Police-Summit-July-2025.docx",
+    "directory": "uploads/all/3076",
+    "extension": "docx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "sizeBytes": 1858368,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3080/Hands-on-workshop-event-perfoma.pdf",
+    "fileName": "Hands-on-workshop-event-perfoma.pdf",
+    "directory": "uploads/all/3080",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 3300942,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3081/2026_Lifelong_Learning_Policy.pdf",
+    "fileName": "2026_Lifelong_Learning_Policy.pdf",
+    "directory": "uploads/all/3081",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 262149,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3082/Access_to_and_Sharing_of_Sports_Facilities_Policy_SOP_Format.pdf",
+    "fileName": "Access_to_and_Sharing_of_Sports_Facilities_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3082",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 224755,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3083/Collaborations_with_Health_Institutions_Policy_SOP_Format.pdf",
+    "fileName": "Collaborations_with_Health_Institutions_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3083",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 198350,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3084/Free_Sexual_and_Reproductive_Health_Services_Policy_SOP_Format.pdf",
+    "fileName": "Free_Sexual_and_Reproductive_Health_Services_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3084",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 200914,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3085/Health_Outreach_and_Community_Health_Services_Policy_SOP_Format.pdf",
+    "fileName": "Health_Outreach_and_Community_Health_Services_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3085",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 222468,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3086/Policymaker_and_Lawmaker_Outreach_Policy_SOP_Format.pdf",
+    "fileName": "Policymaker_and_Lawmaker_Outreach_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3086",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 233057,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3087/Smoke-Free_Campus_Policy_SOP_Format.pdf",
+    "fileName": "Smoke-Free_Campus_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3087",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 225320,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3088/Staff_Mental_Health_Well-being_Policy_SOP_Format.pdf",
+    "fileName": "Staff_Mental_Health_Well-being_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3088",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 237522,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3089/Student_Mental_Health_Well-being_Policy_SOP_Format.pdf",
+    "fileName": "Student_Mental_Health_Well-being_Policy_SOP_Format.pdf",
+    "directory": "uploads/all/3089",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 227840,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3090/University_Policy_on_Anti-Corruption_and_Anti-Bribery.pdf",
+    "fileName": "University_Policy_on_Anti-Corruption_and_Anti-Bribery.pdf",
+    "directory": "uploads/all/3090",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 251723,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3100/1.jpeg",
+    "fileName": "1.jpeg",
+    "directory": "uploads/all/3100",
+    "extension": "jpeg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 168446,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3101/2.jpeg",
+    "fileName": "2.jpeg",
+    "directory": "uploads/all/3101",
+    "extension": "jpeg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 139929,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3102/3.jpeg",
+    "fileName": "3.jpeg",
+    "directory": "uploads/all/3102",
+    "extension": "jpeg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 202740,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3103/4.jpeg",
+    "fileName": "4.jpeg",
+    "directory": "uploads/all/3103",
+    "extension": "jpeg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 152549,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3104/5.jpeg",
+    "fileName": "5.jpeg",
+    "directory": "uploads/all/3104",
+    "extension": "jpeg",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 208849,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3107/Employee_Grievance_and_Pay_Appeal_Procedure_GU.pdf",
+    "fileName": "Employee_Grievance_and_Pay_Appeal_Procedure_GU.pdf",
+    "directory": "uploads/all/3107",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 191345,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3108/Gender_Pay_Gap_Measurement_and_Monitoring_Procedure_GU-(2).pdf",
+    "fileName": "Gender_Pay_Gap_Measurement_and_Monitoring_Procedure_GU-(2).pdf",
+    "directory": "uploads/all/3108",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 266303,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3109/Policy_Against_Forced_Labour_GU_Format.pdf",
+    "fileName": "Policy_Against_Forced_Labour_GU_Format.pdf",
+    "directory": "uploads/all/3109",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 208131,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3110/Policy_on_Equal_Opportunity_GU_Format.pdf",
+    "fileName": "Policy_on_Equal_Opportunity_GU_Format.pdf",
+    "directory": "uploads/all/3110",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 223527,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3111/Policy_on_Freedom_of_Association_GU_Format.pdf",
+    "fileName": "Policy_on_Freedom_of_Association_GU_Format.pdf",
+    "directory": "uploads/all/3111",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 213611,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3112/Policy_on_Living_Wage_GU_Format.pdf",
+    "fileName": "Policy_on_Living_Wage_GU_Format.pdf",
+    "directory": "uploads/all/3112",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 208879,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3113/Policy_Outsourced_Contract_Workers_GU_Format.pdf",
+    "fileName": "Policy_Outsourced_Contract_Workers_GU_Format.pdf",
+    "directory": "uploads/all/3113",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 208700,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3114/Policy_Pay_Equity_GU_Format.pdf",
+    "fileName": "Policy_Pay_Equity_GU_Format.pdf",
+    "directory": "uploads/all/3114",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 221610,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3115/MB3301.pdf",
+    "fileName": "MB3301.pdf",
+    "directory": "uploads/all/3115",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 122059,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3116/Faculty-Hand-Book-final-draft.pdf",
+    "fileName": "Faculty-Hand-Book-final-draft.pdf",
+    "directory": "uploads/all/3116",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1719733,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3117/SOP_Food_Waste_Mess_GU_Format.pdf",
+    "fileName": "SOP_Food_Waste_Mess_GU_Format.pdf",
+    "directory": "uploads/all/3117",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 231440,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3118/Academic_Freedom_Policy_GU_Format_Edited.pdf",
+    "fileName": "Academic_Freedom_Policy_GU_Format_Edited.pdf",
+    "directory": "uploads/all/3118",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 217070,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/all/3121/goal_01_no_poverty.png",
+    "fileName": "goal_01_no_poverty.png",
+    "directory": "uploads/all/3121",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 41570,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3122/goal_02_zero_hunger.png",
+    "fileName": "goal_02_zero_hunger.png",
+    "directory": "uploads/all/3122",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 38900,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3123/goal_03_good_health_wellbeing.png",
+    "fileName": "goal_03_good_health_wellbeing.png",
+    "directory": "uploads/all/3123",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 38449,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3124/goal_04_quality_education.png",
+    "fileName": "goal_04_quality_education.png",
+    "directory": "uploads/all/3124",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 40589,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3125/goal_05_gender_equality.png",
+    "fileName": "goal_05_gender_equality.png",
+    "directory": "uploads/all/3125",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 31728,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3126/goal_06_clean_water_sanitation.png",
+    "fileName": "goal_06_clean_water_sanitation.png",
+    "directory": "uploads/all/3126",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 39778,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3127/goal_07_affordable_clean_energy.png",
+    "fileName": "goal_07_affordable_clean_energy.png",
+    "directory": "uploads/all/3127",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 38479,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3128/goal_08_decent_work_economic_growth.png",
+    "fileName": "goal_08_decent_work_economic_growth.png",
+    "directory": "uploads/all/3128",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 30221,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3129/goal_09_industry_innovation_infrastructure.png",
+    "fileName": "goal_09_industry_innovation_infrastructure.png",
+    "directory": "uploads/all/3129",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 32204,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3130/goal_10_reduced_inequalities.png",
+    "fileName": "goal_10_reduced_inequalities.png",
+    "directory": "uploads/all/3130",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 35556,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3131/goal_11_sustainable_cities_communities.png",
+    "fileName": "goal_11_sustainable_cities_communities.png",
+    "directory": "uploads/all/3131",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 39587,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3132/goal_12_responsible_consumption_production.png",
+    "fileName": "goal_12_responsible_consumption_production.png",
+    "directory": "uploads/all/3132",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 37195,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3133/goal_13_climate_action.png",
+    "fileName": "goal_13_climate_action.png",
+    "directory": "uploads/all/3133",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 37742,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3134/goal_14_life_below_water.png",
+    "fileName": "goal_14_life_below_water.png",
+    "directory": "uploads/all/3134",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 38636,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3135/goal_15_life_on_land.png",
+    "fileName": "goal_15_life_on_land.png",
+    "directory": "uploads/all/3135",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 37632,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3136/goal_16_peace_justice_strong_institutions.png",
+    "fileName": "goal_16_peace_justice_strong_institutions.png",
+    "directory": "uploads/all/3136",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 30989,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/all/3137/goal_17_partnerships_for_the_goals.png",
+    "fileName": "goal_17_partnerships_for_the_goals.png",
+    "directory": "uploads/all/3137",
+    "extension": "png",
+    "mimeType": "image/png",
+    "sizeBytes": 40146,
     "category": "IMAGE"
   },
   {
@@ -21948,6 +22668,699 @@
     "extension": "jpg",
     "mimeType": "image/jpeg",
     "sizeBytes": 203152,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/documents/03-soft-copies-ugc-supporting-documents.pdf",
+    "fileName": "03-soft-copies-ugc-supporting-documents.pdf",
+    "directory": "uploads/cms/documents",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 25395846,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/cms/media/library/hm-brochure.pdf",
+    "fileName": "hm-brochure.pdf",
+    "directory": "uploads/cms/media/library",
+    "extension": "pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 15359374,
+    "category": "PDF"
+  },
+  {
+    "url": "/uploads/cms/media/library/scholarship-gu.webp",
+    "fileName": "scholarship-gu.webp",
+    "directory": "uploads/cms/media/library",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 80404,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/about-geeta-university/campus-life-12.webp",
+    "fileName": "campus-life-12.webp",
+    "directory": "uploads/cms/pages/about-geeta-university",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 151498,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university.webp",
+    "fileName": "geeta_university.webp",
+    "directory": "uploads/cms/pages/about-geeta-university",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 81094,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university2.webp",
+    "fileName": "geeta_university2.webp",
+    "directory": "uploads/cms/pages/about-geeta-university",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 78516,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university3.webp",
+    "fileName": "geeta_university3.webp",
+    "directory": "uploads/cms/pages/about-geeta-university",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 81912,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/about-geeta-university/new-building-3.webp",
+    "fileName": "new-building-3.webp",
+    "directory": "uploads/cms/pages/about-geeta-university",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 177642,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-gallery-1g4a9757.webp",
+    "fileName": "gth-gallery-1g4a9757.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 216352,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-gallery-dsc-8738.webp",
+    "fileName": "gth-gallery-dsc-8738.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 157482,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-gallery-red03539.webp",
+    "fileName": "gth-gallery-red03539.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 112870,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-gallery-red06544.webp",
+    "fileName": "gth-gallery-red06544.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 153272,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red01413.webp",
+    "fileName": "gth-hackforge-red01413.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 77926,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red01442.webp",
+    "fileName": "gth-hackforge-red01442.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 38424,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red01528.webp",
+    "fileName": "gth-hackforge-red01528.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 125234,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red06507.webp",
+    "fileName": "gth-hackforge-red06507.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 101330,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red06530.webp",
+    "fileName": "gth-hackforge-red06530.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 88028,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-hackforge-red06817.webp",
+    "fileName": "gth-hackforge-red06817.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 149234,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-nexhack-red03336.webp",
+    "fileName": "gth-nexhack-red03336.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 126824,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-nexhack-red03436.webp",
+    "fileName": "gth-nexhack-red03436.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 130800,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/gth/gth-nexhack-red03470.webp",
+    "fileName": "gth-nexhack-red03470.webp",
+    "directory": "uploads/cms/pages/gth",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 123022,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/blood-camp.webp",
+    "fileName": "blood-camp.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 10962,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/gwithgreen.webp",
+    "fileName": "gwithgreen.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37144,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/hygiene.webp",
+    "fileName": "hygiene.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 17534,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/pollution.webp",
+    "fileName": "pollution.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 16070,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/public-1024x682.webp",
+    "fileName": "public-1024x682.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 42298,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/safeguard-enviroment.webp",
+    "fileName": "safeguard-enviroment.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 60272,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/institutional-social-responsibility/social-1024x576.webp",
+    "fileName": "social-1024x576.webp",
+    "directory": "uploads/cms/pages/institutional-social-responsibility",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 23634,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/national-and-international-conferences/img9-cropd.webp",
+    "fileName": "img9-cropd.webp",
+    "directory": "uploads/cms/pages/national-and-international-conferences",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 169024,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/national-and-international-conferences/inter_confe-1.webp",
+    "fileName": "inter_confe-1.webp",
+    "directory": "uploads/cms/pages/national-and-international-conferences",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 28412,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/national-and-international-conferences/international-conference-2021.webp",
+    "fileName": "international-conference-2021.webp",
+    "directory": "uploads/cms/pages/national-and-international-conferences",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 239034,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/national-and-international-conferences/ncft2020.webp",
+    "fileName": "ncft2020.webp",
+    "directory": "uploads/cms/pages/national-and-international-conferences",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 168486,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/shared/campus.webp",
+    "fileName": "campus.webp",
+    "directory": "uploads/cms/pages/shared",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 173164,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/shared/f-block-1-full.webp",
+    "fileName": "f-block-1-full.webp",
+    "directory": "uploads/cms/pages/shared",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 221952,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/shared/new-building-3-1-full.webp",
+    "fileName": "new-building-3-1-full.webp",
+    "directory": "uploads/cms/pages/shared",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 153988,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/aws-300x180.webp",
+    "fileName": "aws-300x180.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 6950,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/aws-skill-centre-banner.webp",
+    "fileName": "aws-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 11262,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/cisco-logo-png-1-300x159.webp",
+    "fileName": "cisco-logo-png-1-300x159.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 5162,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/cisco-skill-centre-banner.webp",
+    "fileName": "cisco-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 38640,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/comptia-e1648891105697-300x84.webp",
+    "fileName": "comptia-e1648891105697-300x84.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3464,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/comptia-skill-centre-banner.webp",
+    "fileName": "comptia-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37292,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/ec-council-logo-2-300x84.webp",
+    "fileName": "ec-council-logo-2-300x84.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3526,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/ec-council-skill-centre-banner.webp",
+    "fileName": "ec-council-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 17194,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/github_logo-300x123.webp",
+    "fileName": "github_logo-300x123.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 1690,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/github-skill-centre-banner.webp",
+    "fileName": "github-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 6670,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/google-cloud-logo-300x169.webp",
+    "fileName": "google-cloud-logo-300x169.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3506,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/google-cloud-skill-centre-banner.webp",
+    "fileName": "google-cloud-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 19580,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/hub1-300x87.webp",
+    "fileName": "hub1-300x87.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 4372,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/hubspot-skill-centre-banner.webp",
+    "fileName": "hubspot-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 9866,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/micro-azure-300x87.webp",
+    "fileName": "micro-azure-300x87.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 4150,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/microsoft-azure-skill-centre-banner.webp",
+    "fileName": "microsoft-azure-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 12102,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/oracle_logo-300x93.webp",
+    "fileName": "oracle_logo-300x93.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 2530,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/oracle-skill-centre-banner.webp",
+    "fileName": "oracle-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 24948,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/red-hat-logo-300x169.webp",
+    "fileName": "red-hat-logo-300x169.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3180,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/redhat-skill-centre-banner.webp",
+    "fileName": "redhat-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 20402,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/skill-centre.webp",
+    "fileName": "skill-centre.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 15040,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/vmware-300x150.webp",
+    "fileName": "vmware-300x150.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 2058,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/skill-centre/vmware-skill-centre-banner.webp",
+    "fileName": "vmware-skill-centre-banner.webp",
+    "directory": "uploads/cms/pages/skill-centre",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 8778,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/adv_excl.webp",
+    "fileName": "adv_excl.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 66768,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/ai-workshop-banner.webp",
+    "fileName": "ai-workshop-banner.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 48620,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/cloud-min-2048x1365.webp",
+    "fileName": "cloud-min-2048x1365.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 44014,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/etabs-structural-workshop.webp",
+    "fileName": "etabs-structural-workshop.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 56048,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/event-full.webp",
+    "fileName": "event-full.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 157406,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/event.webp",
+    "fileName": "event.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 154102,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/expert-1.webp",
+    "fileName": "expert-1.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 137610,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/g-care-research-methodology.webp",
+    "fileName": "g-care-research-methodology.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 43834,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/himesh-1.webp",
+    "fileName": "himesh-1.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 154880,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/problem-solve-actual.webp",
+    "fileName": "problem-solve-actual.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 96854,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/problem.webp",
+    "fileName": "problem.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 66264,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/technical-events/student-rszd.webp",
+    "fileName": "student-rszd.webp",
+    "directory": "uploads/cms/pages/technical-events",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 227282,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/pages/vision-and-mission/compass-rose-over-a-hazy-campus-sunrise-full.webp",
+    "fileName": "compass-rose-over-a-hazy-campus-sunrise-full.webp",
+    "directory": "uploads/cms/pages/vision-and-mission",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37188,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/phd-management/paavni-sharma.webp",
+    "fileName": "paavni-sharma.webp",
+    "directory": "uploads/cms/programs/phd-management",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 23870,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/phd-management/parmod-sharma.webp",
+    "fileName": "parmod-sharma.webp",
+    "directory": "uploads/cms/programs/phd-management",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 30302,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/phd-management/rohit-goswami.webp",
+    "fileName": "rohit-goswami.webp",
+    "directory": "uploads/cms/programs/phd-management",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 68540,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/phd-management/tarun-kumar.webp",
+    "fileName": "tarun-kumar.webp",
+    "directory": "uploads/cms/programs/phd-management",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 8962,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/testimonial-deepanshu.webp",
+    "fileName": "testimonial-deepanshu.webp",
+    "directory": "uploads/cms/programs",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 10650,
+    "category": "IMAGE"
+  },
+  {
+    "url": "/uploads/cms/programs/yashika-full.webp",
+    "fileName": "yashika-full.webp",
+    "directory": "uploads/cms/programs",
+    "extension": "webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 100250,
     "category": "IMAGE"
   },
   {

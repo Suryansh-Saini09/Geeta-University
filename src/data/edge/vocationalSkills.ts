@@ -25,7 +25,7 @@ export const vocationalSkillsPage: EdgePageData = {
       "At Geeta University, we believe that a degree should come with something more — skills that get you hired. That’s why we offer every student — across all programs and disciplines — access to our mandatory Vocational Skills Bucket, Courses rendered by expert professionals. They’re delivered by industry professionals, domain experts, certified trainers, and practitioners who bring real-world experience into every classroom.",
     image: "/edge/vocational-skills/1.jpg",
     videoUrl: "https://www.youtube.com/embed/QCYAZbd5m7Q?autoplay=1",
-    videoThumb: "https://img.youtube.com/vi/QCYAZbd5m7Q/maxresdefault.jpg",
+    videoThumb: "https://img.youtube.com/vi/QCYAZbd5m7Q/hqdefault.jpg",
   },
 
   features: [

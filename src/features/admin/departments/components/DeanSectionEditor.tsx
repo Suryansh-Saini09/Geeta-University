@@ -134,7 +134,7 @@ export function DeanSectionEditor({
                   type="text"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
-                  placeholder="/images/faculty/dean.jpg or image URL"
+                  placeholder="Select or paste a portrait image path..."
                   className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none transition focus:border-slate-300 focus:bg-white"
                 />
                 <button

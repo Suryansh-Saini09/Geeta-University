@@ -403,7 +403,7 @@ export const phdCommerce: CoursePageData = {
     description:
       "Join Geeta University’s research-driven doctoral community and advance your scholarly and industry leadership career.",
     applyUrl: "https://admissions.geetauniversity.edu.in/",
-    brochureUrl: "https://geetauniversity.edu.in/uploads/all/1892/GU-Brochure-2026-27.pdf",
+    brochureUrl: "/uploads/all/1892/GU-Brochure-2026-27.pdf",
     helpline: "+91 92787 68000",
   },
 };

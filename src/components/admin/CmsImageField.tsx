@@ -46,7 +46,7 @@ export function CmsImageField({
   contentArea = "cms",
   section = "general",
   profile,
-  placeholder = "/images/example.webp",
+  placeholder = "Select or paste a media image path...",
   helpText,
   allowClear = true,
   compact = false,

@@ -33,7 +33,7 @@ export function TestimonialsSectionEditor({
             role: "Software Development Engineer",
             company: "Tech Giant / Top MNC",
             text: "My education and practical lab mentorship at Geeta University completely prepared me for high-scale enterprise engineering.",
-            image: "/images/testimonials/default-avatar.webp",
+            image: "",
           },
         ]
   );

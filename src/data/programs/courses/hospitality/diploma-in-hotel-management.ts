@@ -192,7 +192,7 @@ export const diplomaHotelManagement: CoursePageData = {
     {
       name: "Yashika",
       role: "Diploma in Hotel Management Student",
-      image: "/programs/hotel-management/yashika-full.webp",
+      image: "/uploads/cms/programs/yashika-full.webp",
       text: "My journey in the Diploma in Hotel Management program at Geeta University helped me develop professional skills required in the hospitality industry. The practical sessions, workshops, and interactive learning environment enhanced my understanding of hotel operations, food and beverage services, and guest management. The university’s industry-focused approach prepared me for real-world hospitality careers.",
     },
   ],

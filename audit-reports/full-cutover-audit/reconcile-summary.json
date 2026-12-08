@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-08T10:30:03.605Z",
+  "publicFilesCount": 2604,
+  "publicManifestCount": 2604,
+  "localStorageMediaCount": 14,
+  "mediaAssetDbCount": 110,
+  "blogMediaDbCount": 439,
+  "totalUnionEntries": 3100,
+  "cmsReportedInUseCount": 27,
+  "trueUsedInUnifiedCatalogCount": 2257,
+  "unregisteredInPublicVsMediaAsset": 2503,
+  "unregisteredInManifestAndMediaAsset": 0,
+  "ghostMediaAssetCount": 0,
+  "brokenLocalDbOrCodeRefCount": 96,
+  "unusedDiskCount": 368,
+  "unusedDiskMB": 95.56,
+  "largeImagesOver500KbCount": 148,
+  "dbLegacyHotlinkCount": 0,
+  "srcLegacyHotlinkCount": 0
+}

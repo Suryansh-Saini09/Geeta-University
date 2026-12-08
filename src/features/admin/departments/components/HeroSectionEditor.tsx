@@ -187,7 +187,7 @@ export function HeroSectionEditor({
                 onAltChange={(alt) => setImageAlt(alt)}
                 contentArea="departments"
                 section="hero"
-                placeholder="/images/schools/hero-banner.webp"
+                placeholder="Select or paste a hero banner image path..."
                 helpText="High-resolution primary banner image for the school/department."
               />
             </div>

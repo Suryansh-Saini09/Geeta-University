@@ -40,7 +40,7 @@ export function CmsDocumentField({
   section = "policies",
   required = false,
   helpText,
-  placeholder = "https://geetauniversity.edu.in/uploads/.../policy.pdf",
+  placeholder = "Select or paste a PDF document path...",
   modalTitle = "Select Policy Document (PDF)",
   compact = false,
 }: CmsDocumentFieldProps) {

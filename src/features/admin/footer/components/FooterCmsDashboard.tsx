@@ -897,7 +897,7 @@ export default function FooterCmsDashboard({
                 onAltChange={(alt) => setBrandingForm((b) => ({ ...b, logoAlt: alt }))}
                 contentArea="footer"
                 section="branding"
-                placeholder="/images/logo.webp"
+                placeholder="Select or paste a footer logo path..."
                 helpText="Official logo displayed in the footer branding column."
               />
             </div>

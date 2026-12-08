@@ -122,7 +122,7 @@ export function BrochureSectionEditor({
                   type="text"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
-                  placeholder="https://geetauniversity.edu.in/uploads/pdf/GU-Brochure.pdf"
+                  placeholder="Select or paste a brochure PDF path..."
                   className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-mono outline-none transition focus:border-slate-300 focus:bg-white"
                 />
                 <button

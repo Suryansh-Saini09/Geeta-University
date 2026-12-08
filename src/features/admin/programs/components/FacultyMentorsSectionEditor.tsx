@@ -33,7 +33,7 @@ export function FacultyMentorsSectionEditor({
             designation: "Professor & Academic Lead",
             qualification: "Ph.D. in Subject Domain",
             department: "School Faculty",
-            image: "/images/faculty/default-portrait.webp",
+            image: "",
             description: "Over 15 years of higher education teaching and research experience.",
           },
         ]

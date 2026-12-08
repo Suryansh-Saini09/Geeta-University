@@ -42,7 +42,7 @@ export function LearningSpacesSectionEditor({
           {
             title: "Advanced Computer Lab",
             description: "Equipped with high-performance workstations and modern software suites.",
-            image: "/images/learning-spaces/lab-1.webp",
+            image: "",
           },
         ]
   );

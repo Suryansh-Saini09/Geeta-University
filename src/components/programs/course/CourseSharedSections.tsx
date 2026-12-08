@@ -161,8 +161,7 @@ export default function CourseSharedSections({
                 description:
                   "Take the next step towards academic and professional excellence at Geeta University.",
                 applyUrl: "https://admissions.geetauniversity.edu.in/",
-                brochureUrl:
-                  "https://geetauniversity.edu.in/uploads/all/1892/GU-Brochure-2026-27.pdf",
+                brochureUrl: "/uploads/all/1892/GU-Brochure-2026-27.pdf",
                 helpline: "+91 92787 68000",
               }
         }

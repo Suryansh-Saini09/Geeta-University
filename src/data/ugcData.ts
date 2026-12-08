@@ -61,8 +61,7 @@ export const ugcDocuments: UGCDocument[] = [
     filename: "03-Soft Copies of the documents in support of the information.pdf",
     description:
       "Compiled evidentiary proof, land titles, building safety approvals, laboratory inventories, library catalogs, and faculty credentials.",
-    fileUrl:
-      "https://geetauniversity.edu.in/public/uploads/pdf/03-Soft-Copies-of-the-documents-in-support-of-the-information_compressed-compressed.pdf",
+    fileUrl: "/uploads/cms/documents/03-soft-copies-ugc-supporting-documents.pdf",
     fileType: "PDF Document",
     iconName: "FolderCheck",
   },

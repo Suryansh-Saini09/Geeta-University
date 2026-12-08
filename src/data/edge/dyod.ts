@@ -26,7 +26,7 @@ export const dyodPage: EdgePageData = {
       "At Geeta University, you get the freedom to choose your unique career pathway matching your dreams and aspirations. Our flexible and student-driven academic framework is built on the provisions of NEP 2020. It empowers you to choose from a wide selection of core electives, open electives and passion programs. You can now fulfil your ambitions and follow your interests while achieving your evolving career goals. Choose a discipline that interests you, plan a relevant career path, learn at your own pace, and achieve your objective.",
     image: "/edge/dyod/8.png",
     videoUrl: "https://www.youtube.com/embed/9JTPnv7xVhg?autoplay=1",
-    videoThumb: "https://img.youtube.com/vi/9JTPnv7xVhg/maxresdefault.jpg",
+    videoThumb: "https://img.youtube.com/vi/9JTPnv7xVhg/hqdefault.jpg",
     // ctaText: "Apply Now",
     ctaLink: "https://admissions.geetauniversity.edu.in/",
   },

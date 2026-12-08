@@ -24,8 +24,8 @@ export const gthPage: EdgePageData = {
     title: "FUTURE-READY LEARNING STARTS HERE",
     description:
       "In a world driven by technology, innovation, and global competition, Geeta Technical Hub (GTH) stands as the beating heart of Geeta University, redefining technical education through skill-based learning, industry alignment, and global certifications. GTH is Geeta University's dedicated innovation and technical skill ecosystem that bridges the gap between classroom education and real-world industry needs. It empowers students across all streams-Engineering, Management, Commerce, Humanities-with hands-on training in emerging technologies like AI, Cybersecurity, Full Stack Development, Cloud, Digital Marketing, and more.",
-    image: "https://geetauniversity.edu.in/uploads/all/1976/imgg.webp",
-    videoThumb: "https://geetauniversity.edu.in/uploads/all/1980/2.webp",
+    image: "/edge/gth/imgg.webp",
+    videoThumb: "/edge/gth/2.webp",
     videoUrl: "https://www.youtube.com/embed/tXkeHJxOtT0?si=t54pfx5T5i7SsBYK",
     ctaLink: "https://admissions.geetauniversity.edu.in/",
   },
@@ -65,7 +65,7 @@ export const gthPage: EdgePageData = {
     title: "Mr. Pankaj Bajaj",
     designation: "Chief Operating Officer, Geeta Technical Hub (GTH)",
     organization: "Geeta University",
-    image: "https://geetauniversity.edu.in/uploads/all/3063/pankaj-sir.png",
+    image: "/edge/gth/pankaj_bajaj.png",
     shortBio:
       "Mr. Pankaj Bajaj works as the Chief Operating Officer of Geeta Technical Hub (GTH) at Geeta University. He has over 18 years of experience in academic leadership, technical training and career readiness.",
     fullBio: [
@@ -136,7 +136,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Anshul Saxena is a Technical Trainer specializing in Data Analytics. His area of specialization focuses on data-driven analysis and practical analytical problem-solving.",
-        image: "https://geetauniversity.edu.in/uploads/all/2877/anshul-saxena.webp",
+        image: "/edge/gth/anshul-saxena.webp",
       },
       {
         name: "Mr. Himanshu Arora",
@@ -152,7 +152,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Nagendra Kishore Girajala is a Project Manager with expertise in Operating Systems, Cloud Computing, and Data Engineering. His professional certifications include Google Cloud Associate Cloud Engineer, SnowPro Associate, GitHub Copilot, and Excel.",
-        image: "https://geetauniversity.edu.in/uploads/all/2904/kishore.webp",
+        image: "/edge/gth/kishore.webp",
       },
       {
         name: "Mr. Manikanta",
@@ -200,7 +200,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Ram Mohan Dixit is a Technical Trainer with over three years of professional experience in technical training and skill development. He currently teaches both Front-End Development and Back-End Development, helping students gain practical knowledge of modern web technologies. His primary area of specialization is the MERN Stack - MongoDB, Express.js, React.js, and Node.js - enabling him to provide comprehensive training in Full-Stack Web Development. He is also proficient in teaching Artificial Intelligence concepts and tools and specializes in placement-oriented training, including technical interview preparation, aptitude development, resume building, mock interviews, and preparing students according to current industry requirements.",
-        image: "https://geetauniversity.edu.in/uploads/all/2889/rammohan-dixit.webp",
+        image: "/edge/gth/ram-dixit.webp",
       },
       {
         name: "Mr. Sai Satheesh",
@@ -264,7 +264,7 @@ export const gthPage: EdgePageData = {
         role: "Software Developer",
         description:
           "Ajay Kumar is an Assistant Software Developer at Geeta University, specializing in software and web development. He has a strong interest in Artificial Intelligence, Machine Learning, Data Science, and full-stack development. He has worked on academic and industry-oriented projects involving web applications and data-driven solutions, gaining practical experience in software development. He is passionate about building practical, scalable, and innovative technology solutions that address real-world challenges.",
-        image: "https://geetauniversity.edu.in/uploads/all/2905/ajay.webp",
+        image: "/edge/gth/ajay.webp",
       },
       {
         name: "Mr. Shivshankar Kumar Chaudhary",
@@ -272,7 +272,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Shivshankar Kumar Chaudhary is a Technical Trainer with 2.5 years of professional experience in technical education and training. He specializes in Data Structures and Algorithms (DSA). He focuses on developing students' problem-solving, programming, logical thinking, and algorithmic skills through coding and efficient problem-solving techniques. With a strong interest in competitive programming, he continuously enhances his technical expertise. He is also a Knight of LeetCode, demonstrating proficiency in coding and algorithmic problem-solving.",
-        image: "https://geetauniversity.edu.in/uploads/all/2908/shivshankar.png",
+        image: "/edge/gth/shivshankar.png",
       },
     ],
   },
@@ -288,21 +288,21 @@ export const gthPage: EdgePageData = {
           subtitle: "AWS · Microsoft · Red Hat · Cisco",
           description:
             "We offer globally recognized certifications from AWS, Microsoft, Red Hat, Cisco, and more-boosting student skills, enhancing resumes, and opening doors to international job opportunities and higher education.",
-          image: "https://geetauniversity.edu.in/uploads/all/1320/11-(1).png",
+          image: "/uploads/all/1320/11-(1).png",
         },
         {
           title: "Placement Readiness",
           subtitle: "Aptitude · Coding Tests · Mock Interviews",
           description:
             "At GTH, placement prep begins Day 1 with aptitude training, coding tests, mock interviews, resume reviews, and SFIT guidance-ensuring top offers from companies like Flipkart, Deloitte, Codways, and TCS.",
-          image: "https://geetauniversity.edu.in/uploads/all/1321/11-(2).png",
+          image: "/uploads/all/1321/11-(2).png",
         },
         {
           title: "Innovation & Product Building",
           subtitle: "HackForge · AI Tools · Full Stack Apps",
           description:
             "At GTH, students build real-world tech solutions via HackForge and skill centers-developing AI tools, cybersecurity apps, and full stack projects like resume parsers, smart dashboards, and cloud-deployed applications.",
-          image: "https://geetauniversity.edu.in/uploads/all/1322/11-(3).png",
+          image: "/uploads/all/1322/11-(3).png",
         },
       ],
     },
@@ -312,7 +312,7 @@ export const gthPage: EdgePageData = {
       features: [
         {
           title: "Skill Centers at GTH",
-          image: "https://geetauniversity.edu.in/uploads/all/1315/6.png",
+          image: "/edge/gth/6.png",
         },
         {
           title: "Programs & Trainings",
@@ -337,17 +337,17 @@ export const gthPage: EdgePageData = {
     playlist: [
       {
         title: "Pallavi: Practical Learning at GTH",
-        thumbnail: "https://geetauniversity.edu.in/uploads/all/1977/3.webp",
+        thumbnail: "/edge/gth/3.webp",
         videoUrl: "https://www.youtube.com/embed/wgHK4pCOjv0?si=-nVmcm91b0NhzpZ1",
       },
       {
         title: "Rahul: Coding Excellence & Projects",
-        thumbnail: "https://geetauniversity.edu.in/uploads/all/1978/4.webp",
+        thumbnail: "/edge/gth/4.webp",
         videoUrl: "https://www.youtube.com/embed/Z-sBgj9ALrw?si=0Xzof8DovnQnBBEk",
       },
       {
         title: "Megha: Career Transformation at GTH",
-        thumbnail: "https://geetauniversity.edu.in/uploads/all/1979/5.webp",
+        thumbnail: "/edge/gth/5.webp",
         videoUrl: "https://www.youtube.com/embed/qnAl4okwzBc?si=nBOTQ48E3NXYI2IW",
       },
     ],
@@ -357,18 +357,18 @@ export const gthPage: EdgePageData = {
     title: "INNOVATION & OUTREACH",
     subtitle: "Where Learning Meets Action",
     items: [
-      { src: "https://geetauniversity.edu.in/uploads/all/1917/nexhack.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/1919/RED03468.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/1918/RED03444.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/1915/8.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/1914/7.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/1916/9.jpg" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3043/1G4A9757.JPG" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3044/DSC_8738.JPG" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3045/RED03539.JPG" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3046/RED01528.JPG" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3050/RED03336.JPG" },
-      { src: "https://geetauniversity.edu.in/uploads/all/3056/RED06544.JPG" },
+      { src: "/edge/gth/nexhack.jpg" },
+      { src: "/edge/gth/RED03468.jpg" },
+      { src: "/edge/gth/RED03444.jpg" },
+      { src: "/edge/gth/8.jpg" },
+      { src: "/edge/gth/7.jpg" },
+      { src: "/edge/gth/9.jpg" },
+      { src: "/uploads/cms/pages/gth/gth-gallery-1g4a9757.webp" },
+      { src: "/uploads/cms/pages/gth/gth-gallery-dsc-8738.webp" },
+      { src: "/uploads/cms/pages/gth/gth-gallery-red03539.webp" },
+      { src: "/uploads/cms/pages/gth/gth-hackforge-red01528.webp" },
+      { src: "/uploads/cms/pages/gth/gth-nexhack-red03336.webp" },
+      { src: "/uploads/cms/pages/gth/gth-gallery-red06544.webp" },
     ],
   },
 
@@ -384,9 +384,9 @@ export const gthPage: EdgePageData = {
         description:
           "HackForge 1.0 was a 24-hour internal hackathon that brought together 90 teams and 280 participants for an intensive innovation experience. Students collaborated to brainstorm ideas, develop project concepts, tackle technical challenges, and create practical solutions under tight deadlines. The event encouraged hands-on learning, creative thinking, teamwork, and the application of technical knowledge to real-world problems.",
         gallery: [
-          "https://geetauniversity.edu.in/uploads/all/3047/RED06507.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3053/RED06530.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3049/RED06817.JPG",
+          "/uploads/cms/pages/gth/gth-hackforge-red06507.webp",
+          "/uploads/cms/pages/gth/gth-hackforge-red06530.webp",
+          "/uploads/cms/pages/gth/gth-hackforge-red06817.webp",
         ],
       },
       {
@@ -396,9 +396,9 @@ export const gthPage: EdgePageData = {
         description:
           "With 144 teams and around 500 participants, HackForge 2.0 expanded the scale of GTH's internal hackathon experience. During the 24-hour event, students explored innovative ideas, worked on technology-driven projects, and strengthened their coding, collaboration, and problem-solving skills. The larger participation reflected a growing culture of innovation, experimentation, and peer learning within the university.",
         gallery: [
-          "https://geetauniversity.edu.in/uploads/all/3055/RED01413.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3054/RED01442.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3046/RED01528.JPG",
+          "/uploads/cms/pages/gth/gth-hackforge-red01413.webp",
+          "/uploads/cms/pages/gth/gth-hackforge-red01442.webp",
+          "/uploads/cms/pages/gth/gth-hackforge-red01528.webp",
         ],
       },
       {
@@ -408,9 +408,9 @@ export const gthPage: EdgePageData = {
         description:
           "Inspired by Minecraft and themed “Hack the Next Dimension” NexHack 1.0 was a national-level 24-hour hackathon organised by Geeta Technical Hub and the School of Computer Science and Engineering, powered by CodeForge Society. The 2025 edition brought together 160+ teams from 23+ states, creating a platform for coding, prototyping, and creative problem-solving. Participants explored technology-focused tracks and presented innovative solutions, with teams representing institutes including IIT Delhi, NSUT, ABES, Galgotias University, and Chandigarh University.",
         gallery: [
-          "https://geetauniversity.edu.in/uploads/all/3052/RED03470.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3050/RED03336.JPG",
-          "https://geetauniversity.edu.in/uploads/all/3051/RED03436.JPG",
+          "/uploads/cms/pages/gth/gth-nexhack-red03470.webp",
+          "/uploads/cms/pages/gth/gth-nexhack-red03336.webp",
+          "/uploads/cms/pages/gth/gth-nexhack-red03436.webp",
         ],
       },
       {

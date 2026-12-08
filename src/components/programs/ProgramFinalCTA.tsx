@@ -17,7 +17,7 @@ export default function ProgramFinalCTA({ cta, schoolName }: ProgramFinalCTAProp
     : "";
   const heading = cta?.heading || (normalizedSchool ? `Ready to Join ${normalizedSchool} at Geeta University?` : "Ready to Join Geeta University?");
   const applyLink = cta?.applyLink || "https://admissions.geetauniversity.edu.in/";
-  const contactLink = "https://geetauniversity.edu.in/contact-us";
+  const contactLink = "/contact-us";
 
   return (
     <section style={{ background: "#E8871A", padding: "54px 24px", textAlign: "center" }}>

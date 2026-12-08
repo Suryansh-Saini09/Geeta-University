@@ -189,7 +189,7 @@ export function InstitutionalSeoEditor({
             label="Social Share Image (og:image)"
             value={ogImage}
             onChange={(url) => onChange({ ...seoData, ogImage: url })}
-            placeholder="/images/og-share.webp"
+            placeholder="Select or paste an Open Graph image path..."
             helpText="Recommended dimensions: 1200 x 630 pixels (JPG or WebP)."
           />
         </div>

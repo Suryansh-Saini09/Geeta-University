@@ -73,7 +73,7 @@ export async function createProgramAction(formData: FormData) {
     },
     hero: {
       title: parsed.data.name,
-      image: "/images/programs/default-hero.webp",
+      image: "/uploads/cms/pages/shared/new-building-3-1-full.webp",
       ctaText: "Apply Now",
       ctaLink: "/admissions",
     },

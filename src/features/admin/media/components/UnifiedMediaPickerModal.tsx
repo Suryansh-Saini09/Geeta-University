@@ -11,6 +11,9 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Film,
+  FolderOpen,
+  ImageOff,
 } from "lucide-react";
 import {
   getMediaLibraryItemsAction,
@@ -30,7 +33,7 @@ interface UnifiedMediaPickerModalProps {
   onClose: () => void;
   onSelect: (url: string, altText?: string, fileName?: string) => void;
   initialAssets?: MediaAssetItem[];
-  kind?: "ALL" | "IMAGE" | "PDF";
+  kind?: "ALL" | "IMAGE" | "PDF" | "VIDEO";
   title?: string;
 }
 
@@ -44,7 +47,10 @@ export function UnifiedMediaPickerModal({
 }: UnifiedMediaPickerModalProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedAsset, setSelectedAsset] = useState<MediaLibraryItem | null>(null);
-  const [activeCategory, setActiveCategory] = useState<"ALL" | "IMAGE" | "PDF">(kind);
+  const [activeCategory, setActiveCategory] = useState<"ALL" | "IMAGE" | "PDF" | "VIDEO">(kind);
+  const [selectedDirectory, setSelectedDirectory] = useState<string>("ALL");
+  const [directories, setDirectories] = useState<string[]>([]);
+  const [brokenUrls, setBrokenUrls] = useState<Set<string>>(() => new Set());
 
   const [items, setItems] = useState<MediaLibraryItem[]>([]);
   const [page, setPage] = useState(1);
@@ -55,17 +61,29 @@ export function UnifiedMediaPickerModal({
 
   const [, startTransition] = useTransition();
 
-  const fetchItems = (query: string, category: "ALL" | "IMAGE" | "PDF", pageNum: number) => {
+  useEffect(() => {
+    setActiveCategory(kind);
+  }, [kind]);
+
+  const fetchItems = (
+    query: string,
+    category: "ALL" | "IMAGE" | "PDF" | "VIDEO",
+    pageNum: number,
+    dir: string = selectedDirectory
+  ) => {
     setLoading(true);
     setError(null);
     startTransition(async () => {
       try {
-        const res = await getMediaLibraryItemsAction(query, category, pageNum, 24);
+        const res = await getMediaLibraryItemsAction(query, category, pageNum, 24, dir);
         if (res.success) {
           setItems(res.items);
           setTotalCount(res.totalCount);
           setTotalPages(res.totalPages);
           setPage(res.page);
+          if (Array.isArray(res.directories)) {
+            setDirectories(res.directories);
+          }
         } else {
           setError(res.error || "Failed to load media assets");
         }
@@ -81,14 +99,15 @@ export function UnifiedMediaPickerModal({
     if (isOpen) {
       setSelectedAsset(null);
       setPage(1);
-      fetchItems(searchTerm, activeCategory, 1);
+      setBrokenUrls(new Set());
+      fetchItems(searchTerm, activeCategory, 1, selectedDirectory);
     }
-  }, [isOpen, activeCategory]);
+  }, [isOpen, activeCategory, selectedDirectory]);
 
   const handleSearchChange = (val: string) => {
     setSearchTerm(val);
     setPage(1);
-    fetchItems(val, activeCategory, 1);
+    fetchItems(val, activeCategory, 1, selectedDirectory);
   };
 
   const handleConfirm = () => {
@@ -126,8 +145,8 @@ export function UnifiedMediaPickerModal({
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-slate-100 px-6 py-3 bg-white">
-          <div className="relative flex-1">
+        <div className="flex flex-col gap-3 border-b border-slate-100 px-6 py-3 bg-white lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex-1 min-w-0">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
             <input
               type="text"
@@ -138,25 +157,53 @@ export function UnifiedMediaPickerModal({
             />
           </div>
 
-          <div className="flex items-center gap-1.5 self-start sm:self-auto">
-            {(["ALL", "IMAGE", "PDF"] as const).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(cat);
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex items-center">
+              <FolderOpen className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400" />
+              <select
+                aria-label="Filter by folder"
+                value={selectedDirectory}
+                onChange={(e) => {
+                  const nextDir = e.target.value;
+                  setSelectedDirectory(nextDir);
                   setPage(1);
-                  fetchItems(searchTerm, cat, 1);
                 }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activeCategory === cat
-                    ? "bg-[#0A1F44] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                className="rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-6 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:border-slate-400 focus:bg-white"
               >
-                {cat === "ALL" ? "All Assets" : cat === "IMAGE" ? "Images Only" : "PDFs Only"}
-              </button>
-            ))}
+                <option value="ALL">All Folders</option>
+                {directories.map((dir) => (
+                  <option key={dir} value={dir}>
+                    /{dir}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(["ALL", "IMAGE", "PDF", "VIDEO"] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(cat);
+                    setPage(1);
+                  }}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                    activeCategory === cat
+                      ? "bg-[#0A1F44] text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  {cat === "ALL"
+                    ? "All"
+                    : cat === "IMAGE"
+                    ? "Images"
+                    : cat === "PDF"
+                    ? "PDFs"
+                    : "Videos"}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -183,13 +230,15 @@ export function UnifiedMediaPickerModal({
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {items.map((asset) => {
                 const isSelected = selectedAsset?.url === asset.url;
+                const lowerUrl = asset.url.toLowerCase();
+                const isVideo =
+                  asset.mimeType.startsWith("video/") ||
+                  /\.(mp4|webm|mov|m4v)$/.test(lowerUrl);
                 const isImg =
-                  asset.mimeType.startsWith("image/") ||
-                  asset.url.endsWith(".webp") ||
-                  asset.url.endsWith(".jpg") ||
-                  asset.url.endsWith(".jpeg") ||
-                  asset.url.endsWith(".png") ||
-                  asset.url.endsWith(".svg");
+                  !isVideo &&
+                  (asset.mimeType.startsWith("image/") ||
+                    /\.(webp|jpe?g|png|svg|gif|avif|ico)$/.test(lowerUrl));
+                const isBroken = brokenUrls.has(asset.url);
 
                 return (
                   <button
@@ -203,19 +252,35 @@ export function UnifiedMediaPickerModal({
                     }`}
                   >
                     <div className="aspect-square w-full overflow-hidden bg-slate-100 relative flex items-center justify-center">
-                      {isImg ? (
+                      {isImg && !isBroken ? (
                         <img
                           src={asset.url}
                           alt={asset.altText || asset.fileName}
                           className="h-full w-full object-cover transition group-hover:scale-105"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLElement).style.display = "none";
+                          onError={() => {
+                            setBrokenUrls((prev) => {
+                              const next = new Set(prev);
+                              next.add(asset.url);
+                              return next;
+                            });
                           }}
                         />
+                      ) : isImg && isBroken ? (
+                        <div className="flex flex-col items-center justify-center gap-1 p-2 text-amber-700 bg-amber-50/80 h-full w-full">
+                          <ImageOff className="h-6 w-6 text-amber-600" />
+                          <span className="text-[10px] font-bold uppercase tracking-wide">
+                            Missing File
+                          </span>
+                        </div>
+                      ) : isVideo ? (
+                        <div className="flex flex-col items-center gap-1 p-2 text-slate-600">
+                          <Film className="h-8 w-8 text-[#0A1F44]" />
+                          <span className="text-[10px] font-bold uppercase">VIDEO</span>
+                        </div>
                       ) : (
                         <div className="flex flex-col items-center gap-1 p-2 text-slate-500">
                           <FileText className="h-8 w-8 text-rose-500" />
-                          <span className="text-[10px] font-bold uppercase">PDF</span>
+                          <span className="text-[10px] font-bold uppercase">PDF / DOC</span>
                         </div>
                       )}
 

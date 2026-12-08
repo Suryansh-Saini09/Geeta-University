@@ -714,7 +714,7 @@ export const healthSciencesSchool: ProgramPageData = {
     title: "Want to know more?",
     description:
       "Get comprehensive details on Nutrition & Dietetics programs, including curriculum, faculty, facilities, and placement opportunities.",
-    fileUrl: "https://geetauniversity.edu.in/uploads/all/2692/Health-Sciences-Brochure.pdf",
+    fileUrl: "/uploads/all/1892/GU-Brochure-2026-27.pdf",
     fileName: "Health_Science_Brochure.pdf",
   },
 
