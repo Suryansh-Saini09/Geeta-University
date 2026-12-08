@@ -444,7 +444,10 @@ export function buildSearchIndex(): SearchDocument[] {
       category: "About",
       subcategory: "Sustainability & SDGs",
       keywords: ["sdg", `sdg ${goal.number}`, goal.name.toLowerCase(), "sustainability"],
-  /* ── 10. PHASE-2 MIGRATED INSTITUTIONAL PAGES ── */
+    });
+  }
+
+  /* ── 11. PHASE-2 MIGRATED INSTITUTIONAL PAGES ── */
   for (const page of MIGRATED_PAGES_DATA) {
     const contentText = page.sections
       .map((s) => JSON.stringify(s.body))

@@ -199,6 +199,11 @@ const sitemapData: SitemapCategory[] = [
         description: "Foreign exchange programs, dual degrees, and international immersion.",
       },
       {
+        title: "GU Incubator",
+        href: "/gu-incubator",
+        description: "Pre-incubation, incubation, mentorship, and startup ecosystem support.",
+      },
+      {
         title: "XEdge Program",
         href: "/xedge",
         description: "Next-gen career readiness and industry immersion ecosystem.",
@@ -353,6 +358,11 @@ const sitemapData: SitemapCategory[] = [
         title: "UGC Approvals & Regulatory Compliance",
         href: "/ugc",
         description: "Government recognitions, statutory approvals, and UGC documents.",
+      },
+      {
+        title: "Sustainable Development Goals (SDGs)",
+        href: "/sdg",
+        description: "UN SDG initiatives, sustainability reports, and institutional activities.",
       },
       {
         title: "Anti-Ragging Committee",
