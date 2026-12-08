@@ -154,6 +154,7 @@ export const DEFAULT_PRIMARY_NAV: NavEntry[] = [
           { label: "Design Your Own Degree", href: "/edge/dyod" },
           { label: "Geeta Finishing School", href: "/edge/gfs" },
           { label: "Geeta Technical Hub", href: "/edge/gth" },
+          { label: "GU Incubator", href: "/gu-incubator" },
         ],
       },
       {

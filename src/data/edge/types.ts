@@ -130,6 +130,7 @@ export interface EdgeFeatureGridSection {
   columns?: 2 | 3 | 4 | 5;
   layoutStyle?: "cards" | "numbered" | "minimal" | "badges" | "split";
   features: EdgeFeatureItem[];
+  closingLines?: string[];
 }
 
 export interface EdgeTrainingStage {

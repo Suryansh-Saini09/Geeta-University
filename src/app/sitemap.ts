@@ -3,6 +3,7 @@ import { prisma } from "@/server/db/client";
 import { getSafeSiteOrigin } from "@/lib/seo/urlSafety";
 import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 import { serverLogger } from "@/lib/security/logger";
+import { SDG_GOALS, getAllSdgTopicParams } from "@/data/sdgData";
 
 export const dynamic = "force-dynamic";
 
@@ -61,6 +62,7 @@ const STATIC_ROUTE_SPECS: Array<{
   { path: "/faculty", changeFrequency: "monthly", priority: 0.75 },
   { path: "/geeta-in-news", changeFrequency: "daily", priority: 0.8 },
   { path: "/gu-global-edge", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/gu-incubator", changeFrequency: "monthly", priority: 0.85 },
   { path: "/nep", changeFrequency: "monthly", priority: 0.8 },
   { path: "/xedge", changeFrequency: "monthly", priority: 0.8 },
   { path: "/edge/dyod", changeFrequency: "monthly", priority: 0.8 },
@@ -68,6 +70,7 @@ const STATIC_ROUTE_SPECS: Array<{
   { path: "/edge/gth", changeFrequency: "monthly", priority: 0.8 },
   { path: "/edge/vocational-skills", changeFrequency: "monthly", priority: 0.8 },
   { path: "/icnfpr", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sdg", changeFrequency: "weekly", priority: 0.85 },
   { path: "/sitemap", changeFrequency: "monthly", priority: 0.5 },
 ];
 
@@ -94,6 +97,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: spec.changeFrequency,
       priority: spec.priority,
+    });
+  }
+
+  for (const goal of SDG_GOALS) {
+    registerEntry({
+      url: `${baseUrl}/sdg/${goal.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  for (const { goal, topic } of getAllSdgTopicParams()) {
+    registerEntry({
+      url: `${baseUrl}/sdg/${goal}/${topic}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 

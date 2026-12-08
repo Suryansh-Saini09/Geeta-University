@@ -28,6 +28,7 @@ export const VALID_STATIC_ROUTES = new Set([
   "/gallery",
   "/geeta-in-news",
   "/gu-global-edge",
+  "/gu-incubator",
   "/guts",
   "/how-to-reach-us",
   "/industry-integration",
@@ -48,6 +49,7 @@ export const VALID_STATIC_ROUTES = new Set([
   "/programs-after-12th",
   "/scholarship",
   "/scholarship-predictor",
+  "/sdg",
   "/skill-centre",
   "/teaching-learning-practices",
   "/technical-events",
@@ -340,6 +342,11 @@ export function resolveCanonicalUrl(
 
   // 8. Check Department Routes (/departments/[slug])
   if (pathPart.startsWith("/departments/")) {
+    return { valid: true, canonicalUrl: pathPart };
+  }
+
+  // 8b. Check SDG Routes (/sdg/[goal] and /sdg/[goal]/[topic])
+  if (pathPart.startsWith("/sdg/")) {
     return { valid: true, canonicalUrl: pathPart };
   }
 
