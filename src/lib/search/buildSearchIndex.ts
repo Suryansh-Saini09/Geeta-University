@@ -12,6 +12,7 @@ import { gutsScholarshipSlabs } from "@/data/gutsData";
 import { INTERNATIONAL_HERO } from "@/data/internationalAdmissions";
 import { allFaqs } from "@/data/faqData";
 import { industryIntegrationHero } from "@/data/industryIntegration";
+import { MIGRATED_PAGES_DATA } from "@/data/migratedInstitutionalPages";
 import { cleanSearchText } from "./contentExtractor";
 import { resolveCanonicalUrl } from "./urlResolver";
 import { getProgramPublicUrl } from "@/lib/programs/programUrls";
@@ -408,6 +409,23 @@ export function buildSearchIndex(): SearchDocument[] {
     subcategory: "Location & City",
     keywords: ["about panipat", "panipat city", "delhi ncr", "nh44", "location"],
   });
+
+  /* ── 10. PHASE-2 MIGRATED INSTITUTIONAL PAGES ── */
+  for (const page of MIGRATED_PAGES_DATA) {
+    const contentText = page.sections
+      .map((s) => JSON.stringify(s.body))
+      .join(" ");
+    addDoc({
+      id: `page-${page.slug}`,
+      title: page.pageTitle,
+      description: page.seo.description,
+      content: `${page.seo.title} ${contentText}`,
+      href: `/${page.slug}`,
+      category: "About",
+      subcategory: page.pageTitle,
+      keywords: page.seo.keywords,
+    });
+  }
 
   return documents;
 }
