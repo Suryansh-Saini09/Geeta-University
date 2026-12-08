@@ -26,8 +26,7 @@ export const phdComputerScience: CoursePageData = {
       "Doctoral Research in Computer Science",
       "Geeta University PhD CSE",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/programs/school-of-computer-science-and-engineering/phd-cse",
+    canonical: "https://geetauniversity.edu.in/phd-cse",
   },
   hero: {
     title: "Ph.D in Computer Science & Engineering",

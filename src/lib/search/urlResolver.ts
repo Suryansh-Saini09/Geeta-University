@@ -6,12 +6,15 @@
 
 import { ALIAS_TO_CANONICAL, getProgramBySlugSync } from "@/lib/programs/programStatic";
 import { getCourseBySlugSync, normalizeSchoolSlug, normalizeCourseSlug } from "@/lib/programs/courseStatic";
+import { getProgramPublicUrl, isPhdSlug } from "@/lib/programs/programUrls";
 
 // Valid top-level static routes implemented in src/app
 export const VALID_STATIC_ROUTES = new Set([
   "/",
   "/about-us",
+  "/about-geeta-university",
   "/about-panipat",
+  "/admissions",
   "/advisory-board",
   "/anti-ragging-committee",
   "/campus-life",
@@ -29,9 +32,13 @@ export const VALID_STATIC_ROUTES = new Set([
   "/guts",
   "/how-to-reach-us",
   "/industry-integration",
+  "/institutional-social-responsibility",
   "/international-admissions",
+  "/leadership",
   "/library",
+  "/map",
   "/medal-policy",
+  "/national-and-international-conferences",
   "/nep",
   "/phd",
   "/placements",
@@ -43,8 +50,11 @@ export const VALID_STATIC_ROUTES = new Set([
   "/scholarship",
   "/scholarship-predictor",
   "/sdg",
+  "/skill-centre",
   "/teaching-learning-practices",
+  "/technical-events",
   "/ugc",
+  "/vision-and-mission",
   "/xedge",
 ]);
 
@@ -235,7 +245,7 @@ export function resolveCanonicalUrl(
   }
 
   // 3. Resolve Legacy / Known Redirects
-  if (pathPart === "/about" || pathPart === "/about-geeta-university") {
+  if (pathPart === "/about") {
     pathPart = "/about-us";
   }
 
@@ -300,18 +310,31 @@ export function resolveCanonicalUrl(
       const courseData = getCourseBySlugSync(normSchool, normCourse) || getCourseBySlugSync(rawSchool, rawCourse);
 
       if (courseData) {
-        // Return canonical course URL
+        const canonicalUrl = getProgramPublicUrl({
+          slug: courseData.slug,
+          schoolSlug: courseData.schoolSlug,
+          level: courseData.quickInfo?.level,
+        });
+        if (!canonicalUrl) {
+          return { valid: false, canonicalUrl: "", reason: "Program is not offered" };
+        }
         return {
           valid: true,
-          canonicalUrl: `/programs/${courseData.schoolSlug}/${courseData.slug}`,
+          canonicalUrl,
         };
       }
 
       // If normalized match found
       if (normSchool && normCourse) {
+        const canonicalUrl = isPhdSlug(normCourse)
+          ? getProgramPublicUrl({ slug: normCourse, schoolSlug: normSchool })
+          : `/programs/${normSchool}/${normCourse}`;
+        if (!canonicalUrl) {
+          return { valid: false, canonicalUrl: "", reason: "Program is not offered" };
+        }
         return {
           valid: true,
-          canonicalUrl: `/programs/${normSchool}/${normCourse}`,
+          canonicalUrl,
         };
       }
     }

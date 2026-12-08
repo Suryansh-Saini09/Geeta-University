@@ -7,13 +7,18 @@ import LegacyEcosystemSection from "@/components/fee-and-scholarship/LegacyEcosy
 import FeeFaqAndCTA from "@/components/fee-and-scholarship/FeeFaqAndCTA";
 import { getPublishedAdmissionsPage } from "@/server/services/pages";
 import { getScholarshipPredictorData } from "@/server/services/scholarshipPredictor";
+import { resolveParityTitle } from "@/lib/seo/parityTitles";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdmissionsPage("fee-and-scholarship");
+  const title = await resolveParityTitle(
+    "/fee-and-scholarship",
+    seo?.title || "Fees & Scholarships | Affordable Quality Education at Geeta University"
+  );
   return {
-    title: seo?.title || "Fees & Scholarships | Affordable Quality Education at Geeta University",
+    title,
     description:
       seo?.description ||
       "Explore Geeta University fee structure and scholarship options offering financial support, merit-based benefits, hostel charges, and affordable quality education.",

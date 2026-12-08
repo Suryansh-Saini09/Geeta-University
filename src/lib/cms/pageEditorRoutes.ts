@@ -54,6 +54,15 @@ export const STANDARD_INSTITUTIONAL_PAGE_SLUGS = [
   "terms-and-conditions",
   "disclaimer",
   "scholarship",
+  "about-geeta-university",
+  "admissions",
+  "institutional-social-responsibility",
+  "leadership",
+  "map",
+  "national-and-international-conferences",
+  "skill-centre",
+  "technical-events",
+  "vision-and-mission",
 ] as const;
 
 

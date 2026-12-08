@@ -22,9 +22,13 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // Always strip any client-supplied x-is-standalone-route header to prevent client spoofing
+  // Always strip any client-supplied internal headers to prevent client spoofing
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete("x-is-standalone-route");
+  requestHeaders.delete("x-original-pathname");
+
+  // Preserve original requested pathname before next.config.ts afterFiles rewrites
+  requestHeaders.set("x-original-pathname", pathname);
 
   // Exclusively derive standalone route status from verified server-side pathname
   const isStandalone =

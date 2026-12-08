@@ -44,7 +44,7 @@ export default function DeanNoteCard({ dean, schoolName }: DeanNoteCardProps) {
 
   return (
     <>
-      <div className="mt-8 sm:mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-5 sm:p-6 lg:p-7 shadow-[0_4px_20px_rgba(10,31,68,0.04)] transition-all duration-300 hover:border-[#E8871A]/50 hover:shadow-[0_12px_32px_rgba(10,31,68,0.08)]">
+      <div className="mt-2 overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-5 sm:p-6 lg:p-7 shadow-[0_4px_20px_rgba(10,31,68,0.04)] transition-all duration-300 hover:border-[#E8871A]/50 hover:shadow-[0_12px_32px_rgba(10,31,68,0.08)]">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6 lg:gap-8">
           {/* Dean Photo */}
           {dean.image && (

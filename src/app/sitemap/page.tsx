@@ -1,27 +1,11 @@
-"use client";
+import type { Metadata } from "next";
+import SitemapClient from "@/components/sitemap/SitemapClient";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import {
-  MapPin,
-  GraduationCap,
-  BookOpen,
-  Sparkles,
-  Search,
-  Building2,
-  FileText,
-  Award,
-  ChevronRight,
-  ShieldCheck,
-  Compass,
-  Briefcase,
-  Users2,
-  MessageSquareCheck,
-  Globe,
-  ExternalLink,
-} from "lucide-react";
-import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+export const metadata: Metadata = {
+  title: resolveStaticParityTitle("/sitemap", "sitemap - Best Private University in Haryana Delhi NCR - Geeta University"),
+  description: "Browse the complete Geeta University sitemap across schools, programs, admissions, campus life, and institutional resources.",
+};
 
 interface SitemapItem {
   title: string;
@@ -518,4 +502,6 @@ export default function SitemapPage() {
       <LegacyEcosystem id="legacy-ecosystem" />
     </div>
   );
+export default function Page() {
+  return <SitemapClient />;
 }

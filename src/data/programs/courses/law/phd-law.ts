@@ -12,8 +12,7 @@ export const phdLaw: CoursePageData = {
     keywords: [
       "Ph.D in Law",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/phd-law/",
+    canonical: "https://geetauniversity.edu.in/phd-law",
   },
   hero: {
     title: "Ph.D in Law",

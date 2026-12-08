@@ -17,8 +17,7 @@ export const phdPsychology: CoursePageData = {
       "UGC approved PhD Psychology",
       "Indigenous Psychology research",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/programs/school-of-humanities-and-social-science/phd-psychology",
+    canonical: "https://geetauniversity.edu.in/phd-psychology",
     ogImage: "/programs/humanities/phd-psychology/phd-psyco.jpeg",
   },
   hero: {

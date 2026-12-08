@@ -46,12 +46,13 @@ export const mbaFinance: CoursePageData = {
     "Comprehensive coverage of investment analysis, corporate finance, derivatives trading, portfolio and risk management.",
     "Scholarships available based on GUTS, merit percentage, national entrance exams, and sports achievements.",
   ],
+  subjectsTitle: "Program Structure:",
   subjects: [
     "Financial Statement Analysis",
     "Working Capital Management",
     "Security Analysis",
     "Portfolio Management",
-    "behavioural Finance",
+    "Behavioral Finance",
     "Corporate Finance",
     "Financial Markets & Institutions",
     "Wealth Management",
@@ -106,7 +107,25 @@ export const mbaFinance: CoursePageData = {
   career: {
     title: "CAREER OPPORTUNITIES",
     intro:
-      "Graduates of MBA Finance have diverse high-growth career avenues across corporate finance, investment banking, risk management, wealth management, and financial analytics.",
+      "With India’s financial services sector projected to reach $1.5 trillion by 2030, finance professionals are in high demand. Roles in investment banking, financial analysis, portfolio management, and fintech await skilled graduates.",
+    recruiters: [
+      { name: "Goldman Sachs" },
+      { name: "Deloitte" },
+      { name: "JP Morgan Chase" },
+      { name: "ICICI Bank" },
+      { name: "HDFC Bank" },
+      { name: "Axis Bank" },
+      { name: "PwC" },
+      { name: "KPMG" },
+      { name: "Infosys" },
+      { name: "Tata Capital" },
+      { name: "Bajaj Finserv" },
+    ],
+    stats: [
+      { value: "40 LPA", label: "HIGHEST PACKAGE" },
+      { value: "550+", label: "RECRUITERS" },
+      { value: "3500+", label: "JOB OFFERS" },
+    ],
     govtRoles: [
       {
         title: "Public Sector Bank Manager & Financial Specialist",

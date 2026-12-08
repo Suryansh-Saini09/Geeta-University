@@ -205,6 +205,7 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  htmlLimitedBots: /.*/,
   async headers() {
     const isDev = process.env.NODE_ENV === "development";
     const cspDirectives = [
@@ -278,11 +279,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    // 301 permanent redirects preserving legacy blog & pre-cutover hyperlinks
-    const permanentRedirectPairs: ReadonlyArray<readonly [string, string]> = [
-      ["/about", "/about-us"],
-
+  async rewrites() {
+    // Serve exact legacy URL slugs at HTTP 200 without moving/renaming app folders
+    const legacyRewritePairs: ReadonlyArray<readonly [string, string]> = [
       // 1. Legacy program paths missing the /programs prefix
       [
         "/school-of-commerce-and-business-management/bba",
@@ -301,7 +300,45 @@ const nextConfig: NextConfig = {
         "/programs/school-of-forensic-sciences/msc-forensic-science",
       ],
 
-      // 2. Changed / consolidated program URLs -> closest active program or parent school
+      // 2. Legacy top-level shorthand slugs mapped to active Next.js routes
+      ["/best-programs-after-10th", "/programs"],
+      ["/best-programs-after-12th", "/programs-after-12th"],
+      ["/infrastructure", "/campus-life"],
+      ["/international-student", "/international-admissions"],
+      ["/phd-admissions-2025", "/phd"],
+      ["/recent-placements", "/placements"],
+      ["/scholarships", "/fee-and-scholarship"],
+      ["/spbschool", "/programs/sp-bansal-school-of-business"],
+
+      // 3. Equivalent non-SDG legacy slugs preserved at HTTP 200
+      ["/faculties", "/faculty"],
+      ["/school-of-engineering", "/programs/school-of-computer-science-and-engineering"],
+    ];
+
+    return {
+      afterFiles: legacyRewritePairs.map(([source, destination]) => ({
+        source,
+        destination,
+      })),
+    };
+  },
+  async redirects() {
+    // 301 permanent redirects preserving legacy blog & discontinued program hyperlinks
+    const permanentRedirectPairs: ReadonlyArray<readonly [string, string]> = [
+      ["/about", "/about-us"],
+
+      // 1. Legacy blog redirects (301 parity with old site)
+      [
+        "/blog/cbse-board-result-out-2026-how-geeta-university-can-shape-your-future",
+        "/blog/cbse-board-result-out-student-guide",
+      ],
+      [
+        "/blog/phd-in-business-management",
+        "/blog/phd-in-business-management-eligibility",
+      ],
+      ["/blog/all-blogs", "/blog"],
+
+      // 2. Discontinued / consolidated program URLs -> closest active program or parent school
       [
         "/programs/geeta-institute-of-pharmacy/m-pharmacy-in-pharmaceutical-chemistry",
         "/programs/geeta-institute-of-pharmacy/m-pharmacy",
@@ -309,18 +346,6 @@ const nextConfig: NextConfig = {
       [
         "/programs/geeta-institute-of-pharmacy/m-pharmacy-in-pharmacology",
         "/programs/geeta-institute-of-pharmacy/m-pharmacy",
-      ],
-      [
-        "/programs/school-of-commerce-and-business-management/mba-ai-for-business",
-        "/programs/school-of-commerce-and-business-management",
-      ],
-      [
-        "/programs/school-of-commerce-and-business-management/mba-digital-marketing",
-        "/programs/school-of-commerce-and-business-management",
-      ],
-      [
-        "/programs/school-of-commerce-and-business-management/mba-entrepreneurship-family-business",
-        "/programs/school-of-commerce-and-business-management",
       ],
       [
         "/programs/school-of-commerce-and-business-management/mba-executive",
@@ -331,16 +356,71 @@ const nextConfig: NextConfig = {
         "/programs/school-of-computer-science-and-engineering",
       ],
 
-      // 3. Legacy top-level shorthand pages -> matching active Next.js routes
-      ["/best-programs-after-10th", "/programs"],
-      ["/best-programs-after-12th", "/programs-after-12th"],
+      // 3. Ph.D. programs -> canonical root /<phd-slug> URLs
+      [
+        "/programs/school-of-agricultural-studies/phd-agriculture",
+        "/phd-agriculture",
+      ],
+      [
+        "/programs/school-of-agricultural-sciences/phd-agriculture",
+        "/phd-agriculture",
+      ],
+      ["/programs/agriculture/phd-agriculture", "/phd-agriculture"],
+      [
+        "/programs/sp-bansal-school-of-business/phd-commerce",
+        "/phd-commerce",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/phd-commerce",
+        "/phd-commerce",
+      ],
+      [
+        "/programs/sp-bansal-school-of-business/phd-management",
+        "/phd-management",
+      ],
+      [
+        "/programs/school-of-commerce-and-business-management/phd-management",
+        "/phd-management",
+      ],
+      [
+        "/programs/school-of-computer-science-and-engineering/phd-computer-application",
+        "/phd-computer-application",
+      ],
+      [
+        "/programs/school-of-computer-science-and-engineering/phd-cse",
+        "/phd-cse",
+      ],
+      [
+        "/programs/school-of-forensic-sciences/phd-forensic-science",
+        "/phd-forensic-science",
+      ],
+      [
+        "/programs/forensic-sciences/phd-forensic-science",
+        "/phd-forensic-science",
+      ],
+      ["/programs/geeta-global-law-school/phd-law", "/phd-law"],
+      ["/programs/law/phd-law", "/phd-law"],
+      [
+        "/programs/school-of-health-and-allied-sciences/phd-nutrition-and-dietetics",
+        "/phd-nutrition-and-dietetics",
+      ],
+      [
+        "/programs/health-sciences/phd-nutrition-and-dietetics",
+        "/phd-nutrition-and-dietetics",
+      ],
+      ["/programs/geeta-institute-of-pharmacy/phd-pharmacy", "/phd-pharmacy"],
+      ["/programs/pharmacy/phd-pharmacy", "/phd-pharmacy"],
+      [
+        "/programs/school-of-humanities-and-social-science/phd-political-science",
+        "/phd-political-science",
+      ],
+      [
+        "/programs/school-of-humanities-and-social-science/phd-psychology",
+        "/phd-psychology",
+      ],
+
+      // 4. Other legacy shorthand redirects
       ["/career-guidance", "/edge/gfs"],
-      ["/infrastructure", "/campus-life"],
-      ["/international-student", "/international-admissions"],
-      ["/phd-admissions-2025", "/phd"],
-      ["/recent-placements", "/placements"],
-      ["/scholarships", "/fee-and-scholarship"],
-      ["/spbschool", "/programs/sp-bansal-school-of-business"],
     ];
 
     return permanentRedirectPairs.map(([source, destination]) => ({

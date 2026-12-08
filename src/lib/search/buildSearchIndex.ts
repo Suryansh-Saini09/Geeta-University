@@ -13,8 +13,10 @@ import { INTERNATIONAL_HERO } from "@/data/internationalAdmissions";
 import { allFaqs } from "@/data/faqData";
 import { industryIntegrationHero } from "@/data/industryIntegration";
 import { SDG_GOALS } from "@/data/sdgData";
+import { MIGRATED_PAGES_DATA } from "@/data/migratedInstitutionalPages";
 import { cleanSearchText } from "./contentExtractor";
 import { resolveCanonicalUrl } from "./urlResolver";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 
 /**
  * Master Search Index Builder
@@ -95,7 +97,12 @@ export function buildSearchIndex(): SearchDocument[] {
   /* ── 2. INDIVIDUAL CANONICAL COURSE PAGES ── */
   // Only iterate through canonical courses to prevent alias duplication
   for (const course of courses) {
-    const href = `/programs/${course.schoolSlug}/${course.slug}`;
+    const href = getProgramPublicUrl({
+      slug: course.slug,
+      schoolSlug: course.schoolSlug,
+      level: course.quickInfo?.level,
+    });
+    if (!href) continue;
     const title = course.hero?.title || course.seo.title;
     const description = course.hero?.description || course.seo.description || course.overview?.paragraphs?.[0] || "";
 
@@ -437,6 +444,20 @@ export function buildSearchIndex(): SearchDocument[] {
       category: "About",
       subcategory: "Sustainability & SDGs",
       keywords: ["sdg", `sdg ${goal.number}`, goal.name.toLowerCase(), "sustainability"],
+  /* ── 10. PHASE-2 MIGRATED INSTITUTIONAL PAGES ── */
+  for (const page of MIGRATED_PAGES_DATA) {
+    const contentText = page.sections
+      .map((s) => JSON.stringify(s.body))
+      .join(" ");
+    addDoc({
+      id: `page-${page.slug}`,
+      title: page.pageTitle,
+      description: page.seo.description,
+      content: `${page.seo.title} ${contentText}`,
+      href: `/${page.slug}`,
+      category: "About",
+      subcategory: page.pageTitle,
+      keywords: page.seo.keywords,
     });
   }
 

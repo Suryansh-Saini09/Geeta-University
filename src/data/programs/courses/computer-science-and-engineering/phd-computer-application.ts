@@ -27,8 +27,7 @@ export const phdComputerApplication: CoursePageData = {
       "Doctoral Program in Computer Science",
       "Geeta University PhD",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/programs/school-of-computer-science-and-engineering/phd-computer-application",
+    canonical: "https://geetauniversity.edu.in/phd-computer-application",
   },
   hero: {
     title:

@@ -1,0 +1,783 @@
+{
+  "https://geetauniversity.edu.in/uploads/all/252/conversions/new-building-3-(1)-full.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/252/conversions/new-building-3-(1)-full.webp",
+    "url": "/uploads/cms/pages/shared/new-building-3-1-full.webp",
+    "storageKey": "uploads/cms/pages/shared/new-building-3-1-full.webp",
+    "fileName": "new-building-3-1-full.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 153988,
+    "width": 1920,
+    "height": 944,
+    "alt": "Campus view of educational institution in Panipat",
+    "pages": [
+      "/about-geeta-university",
+      "/admissions",
+      "/map"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/images/12.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/images/12.webp",
+    "url": "/uploads/cms/pages/about-geeta-university/campus-life-12.webp",
+    "storageKey": "uploads/cms/pages/about-geeta-university/campus-life-12.webp",
+    "fileName": "campus-life-12.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 151498,
+    "width": 1604,
+    "height": 1603,
+    "alt": "Geeta Campus life",
+    "pages": [
+      "/about-geeta-university"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/images/geeta_university.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/images/geeta_university.webp",
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university.webp",
+    "storageKey": "uploads/cms/pages/about-geeta-university/geeta_university.webp",
+    "fileName": "geeta_university.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 81094,
+    "width": 800,
+    "height": 461,
+    "alt": "Geeta University Campus View",
+    "pages": [
+      "/about-geeta-university"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/images/geeta_university2.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/images/geeta_university2.webp",
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university2.webp",
+    "storageKey": "uploads/cms/pages/about-geeta-university/geeta_university2.webp",
+    "fileName": "geeta_university2.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 78516,
+    "width": 800,
+    "height": 461,
+    "alt": "University Buildings",
+    "pages": [
+      "/about-geeta-university"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/images/geeta_university3.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/images/geeta_university3.webp",
+    "url": "/uploads/cms/pages/about-geeta-university/geeta_university3.webp",
+    "storageKey": "uploads/cms/pages/about-geeta-university/geeta_university3.webp",
+    "fileName": "geeta_university3.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 81912,
+    "width": 800,
+    "height": 461,
+    "alt": "Campus Facilities",
+    "pages": [
+      "/about-geeta-university"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/images/new-building-3.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/images/new-building-3.webp",
+    "url": "/uploads/cms/pages/about-geeta-university/new-building-3.webp",
+    "storageKey": "uploads/cms/pages/about-geeta-university/new-building-3.webp",
+    "fileName": "new-building-3.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 177642,
+    "width": 1920,
+    "height": 944,
+    "alt": "Campus view of educational institution in Panipat",
+    "pages": [
+      "/about-geeta-university"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/2080/campus.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/2080/campus.webp",
+    "url": "/uploads/cms/pages/shared/campus.webp",
+    "storageKey": "uploads/cms/pages/shared/campus.webp",
+    "fileName": "campus.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 173164,
+    "width": 1920,
+    "height": 1579,
+    "alt": "Geeta Group Campus",
+    "pages": [
+      "/about-geeta-university",
+      "/admissions",
+      "/institutional-social-responsibility",
+      "/map",
+      "/national-and-international-conferences",
+      "/skill-centre",
+      "/technical-events",
+      "/vision-and-mission"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/253/conversions/f-block-(1)-full.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/253/conversions/f-block-(1)-full.webp",
+    "url": "/uploads/cms/pages/shared/f-block-1-full.webp",
+    "storageKey": "uploads/cms/pages/shared/f-block-1-full.webp",
+    "fileName": "f-block-1-full.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 221952,
+    "width": 1432,
+    "height": 1096,
+    "alt": "Campus view of educational institution in Panipat",
+    "pages": [
+      "/institutional-social-responsibility",
+      "/leadership",
+      "/national-and-international-conferences"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/254/safeguard-enviroment.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/254/safeguard-enviroment.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/safeguard-enviroment.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/safeguard-enviroment.webp",
+    "fileName": "safeguard-enviroment.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 60272,
+    "width": 1600,
+    "height": 1065,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/257/gwithgreen.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/257/gwithgreen.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/gwithgreen.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/gwithgreen.webp",
+    "fileName": "gwithgreen.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37144,
+    "width": 1000,
+    "height": 666,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/256/blood-camp.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/256/blood-camp.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/blood-camp.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/blood-camp.webp",
+    "fileName": "blood-camp.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 10962,
+    "width": 450,
+    "height": 450,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/255/social-1024x576.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/255/social-1024x576.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/social-1024x576.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/social-1024x576.webp",
+    "fileName": "social-1024x576.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 23634,
+    "width": 1024,
+    "height": 576,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/258/hygiene.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/258/hygiene.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/hygiene.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/hygiene.webp",
+    "fileName": "hygiene.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 17534,
+    "width": 600,
+    "height": 400,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/259/pollution.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/259/pollution.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/pollution.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/pollution.webp",
+    "fileName": "pollution.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 16070,
+    "width": 600,
+    "height": 401,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/260/public-1024x682.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/260/public-1024x682.webp",
+    "url": "/uploads/cms/pages/institutional-social-responsibility/public-1024x682.webp",
+    "storageKey": "uploads/cms/pages/institutional-social-responsibility/public-1024x682.webp",
+    "fileName": "public-1024x682.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 42298,
+    "width": 1024,
+    "height": 682,
+    "alt": "GitHub",
+    "pages": [
+      "/institutional-social-responsibility"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/390/inter_confe-1.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/390/inter_confe-1.jpg",
+    "url": "/uploads/cms/pages/national-and-international-conferences/inter_confe-1.webp",
+    "storageKey": "uploads/cms/pages/national-and-international-conferences/inter_confe-1.webp",
+    "fileName": "inter_confe-1.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 28412,
+    "width": 514,
+    "height": 280,
+    "alt": "inter_confe 1",
+    "pages": [
+      "/national-and-international-conferences"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/391/image.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/391/image.webp",
+    "url": "/uploads/cms/pages/national-and-international-conferences/international-conference-2021.webp",
+    "storageKey": "uploads/cms/pages/national-and-international-conferences/international-conference-2021.webp",
+    "fileName": "international-conference-2021.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 239034,
+    "width": 1920,
+    "height": 1372,
+    "alt": "international conference 2021",
+    "pages": [
+      "/national-and-international-conferences"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/392/img9-cropd.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/392/img9-cropd.jpg",
+    "url": "/uploads/cms/pages/national-and-international-conferences/img9-cropd.webp",
+    "storageKey": "uploads/cms/pages/national-and-international-conferences/img9-cropd.webp",
+    "fileName": "img9-cropd.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 169024,
+    "width": 1818,
+    "height": 1512,
+    "alt": "img9 cropd",
+    "pages": [
+      "/national-and-international-conferences"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/393/ncft2020.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/393/ncft2020.webp",
+    "url": "/uploads/cms/pages/national-and-international-conferences/ncft2020.webp",
+    "storageKey": "uploads/cms/pages/national-and-international-conferences/ncft2020.webp",
+    "fileName": "ncft2020.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 168486,
+    "width": 1654,
+    "height": 1433,
+    "alt": "ncft2020",
+    "pages": [
+      "/national-and-international-conferences"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/50/skill-centre.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/50/skill-centre.jpg",
+    "url": "/uploads/cms/pages/skill-centre/skill-centre.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/skill-centre.webp",
+    "fileName": "skill-centre.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 15040,
+    "width": 787,
+    "height": 582,
+    "alt": "CompTIA",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/330/GitHub_Logo-300x123.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/330/GitHub_Logo-300x123.png",
+    "url": "/uploads/cms/pages/skill-centre/github_logo-300x123.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/github_logo-300x123.webp",
+    "fileName": "github_logo-300x123.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 1690,
+    "width": 300,
+    "height": 123,
+    "alt": "github_logo 300x123",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/346/1.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/346/1.jpg",
+    "url": "/uploads/cms/pages/skill-centre/github-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/github-skill-centre-banner.webp",
+    "fileName": "github-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 6670,
+    "width": 800,
+    "height": 450,
+    "alt": "github skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/331/hub1-300x87.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/331/hub1-300x87.png",
+    "url": "/uploads/cms/pages/skill-centre/hub1-300x87.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/hub1-300x87.webp",
+    "fileName": "hub1-300x87.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 4372,
+    "width": 300,
+    "height": 87,
+    "alt": "Skills Centre Logo",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/347/2.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/347/2.jpg",
+    "url": "/uploads/cms/pages/skill-centre/hubspot-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/hubspot-skill-centre-banner.webp",
+    "fileName": "hubspot-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 9866,
+    "width": 800,
+    "height": 450,
+    "alt": "hubspot skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/332/aws-300x180.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/332/aws-300x180.png",
+    "url": "/uploads/cms/pages/skill-centre/aws-300x180.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/aws-300x180.webp",
+    "fileName": "aws-300x180.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 6950,
+    "width": 300,
+    "height": 180,
+    "alt": "aws 300x180",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/348/3.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/348/3.jpg",
+    "url": "/uploads/cms/pages/skill-centre/aws-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/aws-skill-centre-banner.webp",
+    "fileName": "aws-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 11262,
+    "width": 800,
+    "height": 450,
+    "alt": "AWS",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/333/Red-Hat-logo-300x169.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/333/Red-Hat-logo-300x169.png",
+    "url": "/uploads/cms/pages/skill-centre/red-hat-logo-300x169.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/red-hat-logo-300x169.webp",
+    "fileName": "red-hat-logo-300x169.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3180,
+    "width": 300,
+    "height": 169,
+    "alt": "red hat logo 300x169",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/349/4.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/349/4.jpg",
+    "url": "/uploads/cms/pages/skill-centre/redhat-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/redhat-skill-centre-banner.webp",
+    "fileName": "redhat-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 20402,
+    "width": 800,
+    "height": 450,
+    "alt": "redhat skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/335/cisco-logo-png-1-300x159.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/335/cisco-logo-png-1-300x159.png",
+    "url": "/uploads/cms/pages/skill-centre/cisco-logo-png-1-300x159.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/cisco-logo-png-1-300x159.webp",
+    "fileName": "cisco-logo-png-1-300x159.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 5162,
+    "width": 300,
+    "height": 159,
+    "alt": "cisco logo png 1 300x159",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/350/5.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/350/5.jpg",
+    "url": "/uploads/cms/pages/skill-centre/cisco-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/cisco-skill-centre-banner.webp",
+    "fileName": "cisco-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 38640,
+    "width": 800,
+    "height": 450,
+    "alt": "cisco skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/336/comptia-e1648891105697-300x84.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/336/comptia-e1648891105697-300x84.png",
+    "url": "/uploads/cms/pages/skill-centre/comptia-e1648891105697-300x84.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/comptia-e1648891105697-300x84.webp",
+    "fileName": "comptia-e1648891105697-300x84.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3464,
+    "width": 300,
+    "height": 84,
+    "alt": "comptia e1648891105697 300x84",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/351/comtia-back-(1).jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/351/comtia-back-(1).jpg",
+    "url": "/uploads/cms/pages/skill-centre/comptia-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/comptia-skill-centre-banner.webp",
+    "fileName": "comptia-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37292,
+    "width": 1456,
+    "height": 760,
+    "alt": "comptia skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/337/Google-Cloud-Logo-300x169.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/337/Google-Cloud-Logo-300x169.png",
+    "url": "/uploads/cms/pages/skill-centre/google-cloud-logo-300x169.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/google-cloud-logo-300x169.webp",
+    "fileName": "google-cloud-logo-300x169.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3506,
+    "width": 300,
+    "height": 169,
+    "alt": "google cloud logo 300x169",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/352/7.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/352/7.jpg",
+    "url": "/uploads/cms/pages/skill-centre/google-cloud-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/google-cloud-skill-centre-banner.webp",
+    "fileName": "google-cloud-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 19580,
+    "width": 800,
+    "height": 450,
+    "alt": "google cloud skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/338/micro-azure-300x87.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/338/micro-azure-300x87.png",
+    "url": "/uploads/cms/pages/skill-centre/micro-azure-300x87.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/micro-azure-300x87.webp",
+    "fileName": "micro-azure-300x87.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 4150,
+    "width": 300,
+    "height": 87,
+    "alt": "micro azure 300x87",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/353/8.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/353/8.jpg",
+    "url": "/uploads/cms/pages/skill-centre/microsoft-azure-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/microsoft-azure-skill-centre-banner.webp",
+    "fileName": "microsoft-azure-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 12102,
+    "width": 800,
+    "height": 450,
+    "alt": "microsoft azure skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/339/EC-Council-logo-2-300x84.png": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/339/EC-Council-logo-2-300x84.png",
+    "url": "/uploads/cms/pages/skill-centre/ec-council-logo-2-300x84.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/ec-council-logo-2-300x84.webp",
+    "fileName": "ec-council-logo-2-300x84.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 3526,
+    "width": 300,
+    "height": 84,
+    "alt": "ec council logo 2 300x84",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/354/9.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/354/9.jpg",
+    "url": "/uploads/cms/pages/skill-centre/ec-council-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/ec-council-skill-centre-banner.webp",
+    "fileName": "ec-council-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 17194,
+    "width": 800,
+    "height": 450,
+    "alt": "ec council skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/340/VMware-300x150.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/340/VMware-300x150.jpg",
+    "url": "/uploads/cms/pages/skill-centre/vmware-300x150.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/vmware-300x150.webp",
+    "fileName": "vmware-300x150.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 2058,
+    "width": 300,
+    "height": 150,
+    "alt": "vmware 300x150",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/355/10.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/355/10.jpg",
+    "url": "/uploads/cms/pages/skill-centre/vmware-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/vmware-skill-centre-banner.webp",
+    "fileName": "vmware-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 8778,
+    "width": 800,
+    "height": 450,
+    "alt": "vmware skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/342/Oracle_Logo-300x93.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/342/Oracle_Logo-300x93.jpg",
+    "url": "/uploads/cms/pages/skill-centre/oracle_logo-300x93.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/oracle_logo-300x93.webp",
+    "fileName": "oracle_logo-300x93.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 2530,
+    "width": 300,
+    "height": 93,
+    "alt": "oracle_logo 300x93",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/356/11.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/356/11.jpg",
+    "url": "/uploads/cms/pages/skill-centre/oracle-skill-centre-banner.webp",
+    "storageKey": "uploads/cms/pages/skill-centre/oracle-skill-centre-banner.webp",
+    "fileName": "oracle-skill-centre-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 24948,
+    "width": 800,
+    "height": 450,
+    "alt": "oracle skill centre banner",
+    "pages": [
+      "/skill-centre"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/394/conversions/event-full.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/394/conversions/event-full.webp",
+    "url": "/uploads/cms/pages/technical-events/event-full.webp",
+    "storageKey": "uploads/cms/pages/technical-events/event-full.webp",
+    "fileName": "event-full.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 157406,
+    "width": 1152,
+    "height": 864,
+    "alt": "Campus view of educational institution in Panipat",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/394/event.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/394/event.jpg",
+    "url": "/uploads/cms/pages/technical-events/event.webp",
+    "storageKey": "uploads/cms/pages/technical-events/event.webp",
+    "fileName": "event.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 154102,
+    "width": 1152,
+    "height": 864,
+    "alt": "event",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/398/expert-1.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/398/expert-1.jpg",
+    "url": "/uploads/cms/pages/technical-events/expert-1.webp",
+    "storageKey": "uploads/cms/pages/technical-events/expert-1.webp",
+    "fileName": "expert-1.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 137610,
+    "width": 1920,
+    "height": 1081,
+    "alt": "expert 1",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/400/himesh-1.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/400/himesh-1.jpg",
+    "url": "/uploads/cms/pages/technical-events/himesh-1.webp",
+    "storageKey": "uploads/cms/pages/technical-events/himesh-1.webp",
+    "fileName": "himesh-1.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 154880,
+    "width": 1280,
+    "height": 960,
+    "alt": "Entrepreneurial Skills Event",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/397/cloud-min-2048x1365.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/397/cloud-min-2048x1365.jpg",
+    "url": "/uploads/cms/pages/technical-events/cloud-min-2048x1365.webp",
+    "storageKey": "uploads/cms/pages/technical-events/cloud-min-2048x1365.webp",
+    "fileName": "cloud-min-2048x1365.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 44014,
+    "width": 1920,
+    "height": 1280,
+    "alt": "cloud min 2048x1365",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/404/student-rszd.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/404/student-rszd.jpg",
+    "url": "/uploads/cms/pages/technical-events/student-rszd.webp",
+    "storageKey": "uploads/cms/pages/technical-events/student-rszd.webp",
+    "fileName": "student-rszd.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 227282,
+    "width": 1920,
+    "height": 1281,
+    "alt": "student rszd",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/402/problem.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/402/problem.jpg",
+    "url": "/uploads/cms/pages/technical-events/problem.webp",
+    "storageKey": "uploads/cms/pages/technical-events/problem.webp",
+    "fileName": "problem.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 66264,
+    "width": 1280,
+    "height": 720,
+    "alt": "problem",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/403/problem-solve-actual.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/403/problem-solve-actual.jpg",
+    "url": "/uploads/cms/pages/technical-events/problem-solve-actual.webp",
+    "storageKey": "uploads/cms/pages/technical-events/problem-solve-actual.webp",
+    "fileName": "problem-solve-actual.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 96854,
+    "width": 1156,
+    "height": 827,
+    "alt": "problem solve actual",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/395/4380747.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/395/4380747.webp",
+    "url": "/uploads/cms/pages/technical-events/ai-workshop-banner.webp",
+    "storageKey": "uploads/cms/pages/technical-events/ai-workshop-banner.webp",
+    "fileName": "ai-workshop-banner.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 48620,
+    "width": 1920,
+    "height": 1920,
+    "alt": "ai workshop banner",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/399/eytabs.jpg": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/399/eytabs.jpg",
+    "url": "/uploads/cms/pages/technical-events/etabs-structural-workshop.webp",
+    "storageKey": "uploads/cms/pages/technical-events/etabs-structural-workshop.webp",
+    "fileName": "etabs-structural-workshop.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 56048,
+    "width": 1359,
+    "height": 611,
+    "alt": "etabs structural workshop",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/396/adv_excl.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/396/adv_excl.webp",
+    "url": "/uploads/cms/pages/technical-events/adv_excl.webp",
+    "storageKey": "uploads/cms/pages/technical-events/adv_excl.webp",
+    "fileName": "adv_excl.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 66768,
+    "width": 1280,
+    "height": 578,
+    "alt": "adv_excl",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/401/img32.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/401/img32.webp",
+    "url": "/uploads/cms/pages/technical-events/g-care-research-methodology.webp",
+    "storageKey": "uploads/cms/pages/technical-events/g-care-research-methodology.webp",
+    "fileName": "g-care-research-methodology.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 43834,
+    "width": 1174,
+    "height": 577,
+    "alt": "g care research methodology",
+    "pages": [
+      "/technical-events"
+    ]
+  },
+  "https://geetauniversity.edu.in/uploads/all/3120/conversions/Compass-Rose-Over-a-Hazy-Campus-Sunrise-full.webp": {
+    "sourceUrl": "https://geetauniversity.edu.in/uploads/all/3120/conversions/Compass-Rose-Over-a-Hazy-Campus-Sunrise-full.webp",
+    "url": "/uploads/cms/pages/vision-and-mission/compass-rose-over-a-hazy-campus-sunrise-full.webp",
+    "storageKey": "uploads/cms/pages/vision-and-mission/compass-rose-over-a-hazy-campus-sunrise-full.webp",
+    "fileName": "compass-rose-over-a-hazy-campus-sunrise-full.webp",
+    "mimeType": "image/webp",
+    "sizeBytes": 37188,
+    "width": 1672,
+    "height": 941,
+    "alt": "Campus view of educational institution in Panipat",
+    "pages": [
+      "/vision-and-mission"
+    ]
+  }
+}

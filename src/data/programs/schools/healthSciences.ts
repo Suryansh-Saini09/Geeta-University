@@ -768,7 +768,7 @@ export const healthSciencesSchool: ProgramPageData = {
       programs: [
         {
           name: "Ph.D. (Nutrition & Dietetics)",
-          href: "/programs/school-of-health-and-allied-sciences/phd-nutrition-and-dietetics",
+          href: "/phd-nutrition-and-dietetics",
         },
       ],
     },

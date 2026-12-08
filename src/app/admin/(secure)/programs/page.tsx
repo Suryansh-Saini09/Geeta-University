@@ -19,6 +19,7 @@ import {
   getAdminPrograms,
   getProgramDepartmentOptions,
 } from "@/server/services/programs";
+import { getProgramPublicUrl } from "@/lib/programs/programUrls";
 
 export const dynamic = "force-dynamic";
 
@@ -314,7 +315,11 @@ export default async function AdminProgramsPage({
               <tbody className="divide-y divide-slate-200 bg-white text-sm">
                 {programs.map((program) => {
                   const schoolSlug = program.department.slug || "programs";
-                  const publicUrl = `/programs/${schoolSlug}/${program.slug}`;
+                  const publicUrl = getProgramPublicUrl({
+                    slug: program.slug,
+                    departmentSlug: schoolSlug,
+                    level: program.level,
+                  });
                   return (
                     <tr
                       key={program.id}
@@ -391,18 +396,20 @@ export default async function AdminProgramsPage({
                             Edit
                           </Link>
 
-                          <Link
-                            href={publicUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Preview Public Page"
-                            className="text-slate-400 transition-colors hover:text-slate-900"
-                          >
-                            <span className="sr-only">Preview</span>
-                            <div className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-slate-100">
-                              <ExternalLink className="h-4 w-4" />
-                            </div>
-                          </Link>
+                          {publicUrl ? (
+                            <Link
+                              href={publicUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Preview Public Page"
+                              className="text-slate-400 transition-colors hover:text-slate-900"
+                            >
+                              <span className="sr-only">Preview</span>
+                              <div className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-slate-100">
+                                <ExternalLink className="h-4 w-4" />
+                              </div>
+                            </Link>
+                          ) : null}
 
                           {program.status !== "ARCHIVED" ? (
                             <ArchiveProgramButton

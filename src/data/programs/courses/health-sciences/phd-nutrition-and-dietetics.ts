@@ -15,8 +15,7 @@ export const phdNutritionAndDietetics: CoursePageData = {
       "PhD Nutrition and Dietetics Delhi",
       "Geeta University PhD Nutrition",
     ],
-    canonical:
-      "https://geetauniversity.edu.in/programs/school-of-health-and-allied-sciences/phd-nutrition-and-dietetics",
+    canonical: "https://geetauniversity.edu.in/phd-nutrition-and-dietetics",
   },
   hero: {
     title: "PhD in Nutrition & Dietetics",

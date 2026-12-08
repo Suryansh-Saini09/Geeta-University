@@ -27,6 +27,8 @@ export default function ProgramAbout({ about, intro, visionMission, dean, school
 
   if (!data) return null;
 
+  const hasDean = Boolean(dean && dean.name && dean.message && (dean as any).isVisible !== false);
+
   return (
     <section id="About" className="w-full bg-[#FFFFFF] text-[#1A1A2E] py-10 sm:py-14 border-b border-slate-200/80">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -118,17 +120,20 @@ export default function ProgramAbout({ about, intro, visionMission, dean, school
 
             {/* Vision & Mission Section */}
             <VisionMissionSection data={visionMission} />
+
+            {/* Leadership Note Card inside left column so no blank void appears beside sticky form */}
+            {hasDean && <DeanNoteCard dean={dean} schoolName={schoolTitle} />}
           </div>
 
           {/* Right Column: Sticky Enquire Now Admission Form */}
           <div className="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-28">
-            <AdmissionFormWrapper initialDiscipline={schoolTitle} />
+            <AdmissionFormWrapper
+              initialDiscipline={schoolTitle}
+              maxHeight={hasDean ? "none" : "min(520px, calc(100dvh - 150px))"}
+            />
           </div>
 
         </div>
-
-        {/* Leadership Note Card - Full Width */}
-        {dean && (dean as any).isVisible !== false && <DeanNoteCard dean={dean} schoolName={schoolTitle} />}
       </div>
     </section>
   );

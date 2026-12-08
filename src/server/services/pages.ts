@@ -1522,6 +1522,65 @@ export const getPublishedScholarshipPage = cache(async function getPublishedScho
   )();
 });
 
+export const getPublishedInstitutionalPage = cache(async function getPublishedInstitutionalPage(
+  slug: string,
+  locale: string = DEFAULT_LOCALE
+) {
+  return unstable_cache(
+    async () => {
+      try {
+        const [sections, pageRecord] = await Promise.all([
+          prisma.pageSection.findMany({
+            where: { pageSlug: slug, status: "PUBLISHED" },
+            orderBy: { sortOrder: "asc" },
+          }),
+          prisma.page.findUnique({
+            where: { slug },
+            include: { seo: true },
+          }),
+        ]);
+
+        const sectionMap: Record<string, any> = {};
+        sections.forEach((sec: any) => {
+          sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
+        });
+        normalizeInstitutionalSectionMedia(sectionMap);
+
+        const localizedSeo = pageRecord?.seo
+          ? {
+              ...pageRecord.seo,
+              title: getLocalizedField(pageRecord.seo, "title", locale),
+              description: getLocalizedField(pageRecord.seo, "description", locale),
+              ogTitle: getLocalizedField(pageRecord.seo, "ogTitle", locale),
+            }
+          : null;
+
+        return {
+          page: pageRecord,
+          sections: sectionMap,
+          seo: localizedSeo,
+        };
+      } catch (err: any) {
+        serverLogger.error(`[CMS DB ERROR] getPublishedInstitutionalPage("${slug}") failed`, err, {
+          module: "pages",
+          action: "getPublishedInstitutionalPage",
+          slug,
+        });
+        return {
+          page: null,
+          sections: {},
+          seo: null,
+        };
+      }
+    },
+    ["institutional-page", slug, locale],
+    {
+      revalidate: DEFAULT_CACHE_TTL,
+      tags: [CACHE_TAGS.page(slug), CACHE_TAGS.pages],
+    }
+  )();
+});
+
 
 
 

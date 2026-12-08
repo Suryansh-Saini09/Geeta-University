@@ -14,44 +14,44 @@ export interface SchoolProgramGroup {
 export const pgSchoolsData: SchoolProgramGroup[] = [
   {
     schoolName: "School of Commerce & Business Management",
-    schoolHref: "/programs/school-of-management-and-business-studies",
+    schoolHref: "/programs/school-of-commerce-and-business-management",
     badge: "Top Placement",
     programs: [
       {
         name: "MBA (AI For Business)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-ai-for-business",
       },
       {
         name: "MBA (Digital Marketing)",
-        href: "/programs/school-of-management-and-business-studies",
-      },
-      {
-        name: "MBA (FinTech)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-digital-marketing",
       },
       {
         name: "MBA (Finance)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-finance",
       },
       {
         name: "MBA (Marketing)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-marketing",
       },
       {
         name: "MBA (Human Resource Management)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-human-resource-management",
       },
       {
-        name: "MBA (Supply Chain Management)",
-        href: "/programs/school-of-management-and-business-studies",
+        name: "MBA (Supply Chain Management & Logistics)",
+        href: "/programs/school-of-commerce-and-business-management/mba-supply-chain-management-and-logistics",
       },
       {
         name: "MBA (Entrepreneurship and Family Business)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mba-entrepreneurship-family-business",
+      },
+      {
+        name: "MBA (Pharmaceutical Management)",
+        href: "/programs/school-of-commerce-and-business-management/mba-pharmaceutical-management",
       },
       {
         name: "M.Com. (Master of Commerce)",
-        href: "/programs/school-of-management-and-business-studies",
+        href: "/programs/school-of-commerce-and-business-management/mcom",
       },
     ],
   },

@@ -580,7 +580,7 @@ export const pharmacySchool: ProgramPageData = {
       programs: [
         {
           name: "Ph.D. in Pharmacy",
-          href: "/programs/geeta-institute-of-pharmacy/phd-pharmacy",
+          href: "/phd-pharmacy",
           duration: "Min 3 years",
           eligibility: "Master's degree in Pharmacy (M.Pharm.) or a relevant discipline with a minimum of 55% marks.",
         },

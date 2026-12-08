@@ -23,11 +23,16 @@ import { bcom } from "@/data/programs/courses/commerce/bcom";
 import { bcomInternationalAccounting } from "@/data/programs/courses/commerce/bcom-international-accounting";
 import { bcomAuditingAndTaxation } from "@/data/programs/courses/commerce/bcom-auditing-and-taxation";
 import { bcomBankingAndInsurance } from "@/data/programs/courses/commerce/bcom-banking-and-insurance";
+import { mbaAIForBusiness } from "@/data/programs/courses/commerce/mba-ai-for-business";
+import { mbaDigitalMarketing } from "@/data/programs/courses/commerce/mba-digital-marketing";
+import { mbaEntrepreneurshipFamilyBusiness } from "@/data/programs/courses/commerce/mba-entrepreneurship-family-business";
 import { mbaFinance } from "@/data/programs/courses/commerce/mba-finance";
 import { mbaMarketing } from "@/data/programs/courses/commerce/mba-marketing";
 import { mbaHumanResourceManagement } from "@/data/programs/courses/commerce/mba-human-resource-management";
 import { mbaPharmaceuticalManagement } from "@/data/programs/courses/commerce/mba-pharmaceutical-management";
 import { mbaSupplyChainManagement } from "@/data/programs/courses/commerce/mba-supply-chain-management-and-logistics";
+import { phdCommerce } from "@/data/programs/courses/commerce/phd-commerce";
+import { phdManagement } from "@/data/programs/courses/commerce/phd-management";
 import { dPharmacy } from "@/data/programs/courses/pharmacy/d-pharmacy";
 import { bPharmacy } from "@/data/programs/courses/pharmacy/b-pharmacy";
 import { mPharmacy } from "@/data/programs/courses/pharmacy/m-pharmacy";
@@ -80,11 +85,16 @@ export const courses: CoursePageData[] = [
   bcomInternationalAccounting,
   bcomAuditingAndTaxation,
   bcomBankingAndInsurance,
+  mbaAIForBusiness,
+  mbaDigitalMarketing,
+  mbaEntrepreneurshipFamilyBusiness,
   mbaFinance,
   mbaMarketing,
   mbaHumanResourceManagement,
   mbaPharmaceuticalManagement,
   mbaSupplyChainManagement,
+  phdCommerce,
+  phdManagement,
   dPharmacy,
   bPharmacy,
   mPharmacy,
@@ -148,6 +158,8 @@ export function normalizeCourseSlug(slug: string): string {
   if (s === "bba-hrm") return "bba-human-resource-management";
   if (s === "bba-import-export" || s === "bba-export-import") return "bba-export-and-import-management";
   if (s === "bba-banking-finance") return "bba-banking-and-finance";
+  if (s === "mba-ai" || s === "mba-artificial-intelligence-for-business") return "mba-ai-for-business";
+  if (s === "mba-entrepreneurship-and-family-business") return "mba-entrepreneurship-family-business";
   if (s === "mba-hrm" || s === "mba-hr") return "mba-human-resource-management";
   if (s === "mba-pharma" || s === "mba-pharmaceutical") return "mba-pharmaceutical-management";
   if (
@@ -276,6 +288,7 @@ export function transformProgramToCoursePageData(
     hero: { ...defaultHero, ...(overviewData.hero || {}) },
     quickInfo: { ...defaultQuickInfo, ...(overviewData.quickInfo || {}) },
     overview: overviewData.overview || { title: program.name, paragraphs: [program.eligibility || ""] },
+    whatIs: overviewData.whatIs || undefined,
     takeaways: Array.isArray(overviewData.takeaways) ? overviewData.takeaways : [],
     takeawaysTitle: overviewData.takeawaysTitle || undefined,
     subjects: Array.isArray(overviewData.subjects) ? overviewData.subjects : [],

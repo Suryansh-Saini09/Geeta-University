@@ -4,20 +4,25 @@ import { Building2 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedAdvisoryBoardPage } from "@/server/services/pages";
 import type { Metadata } from "next";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPublishedAdvisoryBoardPage();
+  const title = resolveStaticParityTitle(
+    "/advisory-board",
+    seo?.title || "Advisory Board | Global Academic & Industry Mentors | Geeta University"
+  );
 
   return {
     metadataBase: new URL("https://geetauniversity.edu.in"),
-    title: seo?.title || "Advisory Board | Global Academic & Industry Mentors | Geeta University",
+    title,
     description:
       seo?.description ||
       "Meet Geeta University's eminent Advisory Board comprising global deans, industry chief officers, and international research professors guiding our vision and curricula.",
     openGraph: {
-      title: seo?.ogTitle || seo?.title || "Advisory Board | Geeta University",
+      title: title.absolute,
       description:
         seo?.description ||
         "Meet Geeta University's eminent Advisory Board comprising global deans, industry chief officers, and international research professors guiding our vision and curricula.",

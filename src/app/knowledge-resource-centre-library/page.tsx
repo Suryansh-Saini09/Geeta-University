@@ -3,10 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { BookOpen, Database, FileText, CheckCircle2, Award, Layers } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://geetauniversity.edu.in"),
-  title: "Knowledge Resource Centre - Library | Geeta University",
+  title: resolveStaticParityTitle(
+    "/knowledge-resource-centre-library",
+    "Knowledge Resource Centre - Library | Geeta University"
+  ),
   description:
     "Explore Geeta University’s Knowledge Resource Centre & Library. Access digital materials, research resources, and academic journals.",
   keywords: [

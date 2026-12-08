@@ -10,9 +10,13 @@ import IcnfprCommittee from "@/components/icnfpr/IcnfprCommittee";
 import IcnfprAdvisoryBoard from "@/components/icnfpr/IcnfprAdvisoryBoard";
 import IcnfprContact from "@/components/icnfpr/IcnfprContact";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 
 export const metadata: Metadata = {
-  title: "3rd International Conference on New Frontiers of Pharmaceutical Research (ICNFPR-2026) | Geeta University",
+  title: resolveStaticParityTitle(
+    "/icnfpr",
+    "3rd International Conference on New Frontiers of Pharmaceutical Research (ICNFPR-2026) | Geeta University"
+  ),
   description:
     "Join the 3rd International Conference on New Frontiers of Pharmaceutical Research (ICNFPR-2026) at Geeta Institute of Pharmacy, Geeta University in collaboration with IPA Haryana Branch. Theme: Pharma 5.0 AI, Precision Medicine & Sustainable Therapeutics.",
   keywords: [
