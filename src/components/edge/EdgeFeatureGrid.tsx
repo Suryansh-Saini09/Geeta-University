@@ -365,6 +365,26 @@ export default function EdgeFeatureGrid({ section }: EdgeFeatureGridProps) {
           </div>
         )}
 
+        {/* Closing Lines */}
+        {section.closingLines && section.closingLines.length > 0 && (
+          <div className="mx-auto mt-10 max-w-3xl text-center space-y-1.5 text-base md:text-lg text-slate-700 leading-relaxed">
+            {section.closingLines.map((line, lIdx) => {
+              const highlight = "“Design Your Own Degree”";
+              if (line.includes(highlight)) {
+                const [before, after] = line.split(highlight);
+                return (
+                  <p key={lIdx}>
+                    {before}
+                    <strong className="font-bold text-[#0A1F44]">{highlight}</strong>
+                    {after}
+                  </p>
+                );
+              }
+              return <p key={lIdx}>{line}</p>;
+            })}
+          </div>
+        )}
+
       </div>
     </section>
   );

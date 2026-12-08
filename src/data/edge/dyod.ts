@@ -100,24 +100,28 @@ export const dyodPage: EdgePageData = {
   features: [
     {
       id: "future-begins-here",
-      title: "Your Future Begins Here. Literally.",
+      title: "YOUR FUTURE BEGINS HERE. LITERALLY.",
       description:
-        "We don’t believe in one-size-fits-all degrees. At Geeta University, 'Design Your Own Degree' isn’t a tagline — it’s your lived reality.",
+        "We don’t believe in one-size-fits-all degrees. At Geeta University:",
       columns: 4,
       layoutStyle: "cards",
       features: [
         {
-          title: "Choose Your Core",
+          title: "You choose your core.",
         },
         {
-          title: "Build Your Skillset",
+          title: "You build your skillset.",
         },
         {
-          title: "Follow Your Passion",
+          title: "You follow your passion.",
         },
         {
-          title: "Shape Your Future",
+          title: "You shape your own future.",
         },
+      ],
+      closingLines: [
+        "Because here, “Design Your Own Degree” isn’t a tagline — it’s your reality.",
+        "The Future is Here — and it starts with the degree you design.",
       ],
     },
   ],

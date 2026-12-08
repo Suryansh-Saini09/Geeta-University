@@ -227,6 +227,7 @@ const primaryNavLinks: NavEntry[] = [
           { label: "Design Your Own Degree", href: "/edge/dyod" },
           { label: "Geeta Finishing School", href: "/edge/gfs" },
           { label: "Geeta Technical Hub", href: "/edge/gth" },
+          { label: "GU Incubator", href: "/gu-incubator" },
         ],
       },
       {
@@ -1243,26 +1244,6 @@ export default function Navbar({ initialNavData }: NavbarProps = {}) {
                           </div>
                         ))}
                       </div>
-
-                      {/* Banner Footer */}
-                      {link.banner && (
-                        <div className="gu-mega-banner">
-                          <span className="gu-mega-banner-title">{link.banner.text}</span>
-                          <div className="gu-mega-banner-items">
-                            {link.banner.items.map((bi, biIdx) => (
-                              <Link
-                                key={bi.href || `${bi.label}-${biIdx}`}
-                                href={bi.href}
-                                className="gu-mega-banner-item"
-                                onClick={() => setActiveDropdown(null)}
-                              >
-                                <span className="gu-mega-banner-icon">{renderBannerIcon(bi.icon)}</span>
-                                <span className="gu-mega-banner-lbl">{bi.label}</span>
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      )}
                     </div>
                   )}
                 </div>

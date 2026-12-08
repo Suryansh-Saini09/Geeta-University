@@ -63,7 +63,7 @@ export const getFooterSettings = cache(async function getFooterSettings(locale: 
     return DEFAULT_FOOTER_SETTINGS;
   }
     },
-    ["footer-settings", locale],
+    ["footer-settings", "v2", locale],
     {
       revalidate: DEFAULT_CACHE_TTL,
       tags: [CACHE_TAGS.footer],

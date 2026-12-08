@@ -12,6 +12,7 @@ import { gutsScholarshipSlabs } from "@/data/gutsData";
 import { INTERNATIONAL_HERO } from "@/data/internationalAdmissions";
 import { allFaqs } from "@/data/faqData";
 import { industryIntegrationHero } from "@/data/industryIntegration";
+import { SDG_GOALS } from "@/data/sdgData";
 import { cleanSearchText } from "./contentExtractor";
 import { resolveCanonicalUrl } from "./urlResolver";
 
@@ -402,6 +403,42 @@ export function buildSearchIndex(): SearchDocument[] {
     subcategory: "Location & City",
     keywords: ["about panipat", "panipat city", "delhi ncr", "nh44", "location"],
   });
+
+  addDoc({
+    id: "gu-incubator",
+    title: "GU Incubator — Entrepreneurship & Innovation",
+    description: "Empowering innovators, entrepreneurs and changemakers with pre-incubation, incubation, mentorship, university labs, and funding guidance.",
+    content: "GU Incubator startup incubation pre-incubation entrepreneurship development mentorship co-working space prototyping funding IPR investor connect.",
+    href: "/gu-incubator",
+    category: "GU Edge",
+    subcategory: "Innovation & Startups",
+    keywords: ["gu incubator", "incubator", "startup", "entrepreneurship", "pre-incubation", "mentorship"],
+  });
+
+  /* ── 10. SUSTAINABLE DEVELOPMENT GOALS (SDGs) ── */
+  addDoc({
+    id: "sdg-overview",
+    title: "Sustainable Development Goals (SDGs) | Geeta University",
+    description: "Explore Geeta University’s commitment to the 17 United Nations Sustainable Development Goals through sustainability initiatives, institutional activities, and documented impact.",
+    content: "Sustainable Development Goals SDG 17 UN Goals sustainability initiatives DSW NAAC activity reports community outreach.",
+    href: "/sdg",
+    category: "About",
+    subcategory: "Sustainability & SDGs",
+    keywords: ["sdg", "sustainable development goals", "sustainability", "un goals", "naac"],
+  });
+
+  for (const goal of SDG_GOALS) {
+    addDoc({
+      id: `sdg-goal-${goal.number}`,
+      title: `SDG ${goal.number}: ${goal.name} | Geeta University`,
+      description: goal.description,
+      content: `Sustainable Development Goal ${goal.number} ${goal.name} ${goal.description}`,
+      href: `/sdg/${goal.slug}`,
+      category: "About",
+      subcategory: "Sustainability & SDGs",
+      keywords: ["sdg", `sdg ${goal.number}`, goal.name.toLowerCase(), "sustainability"],
+    });
+  }
 
   return documents;
 }

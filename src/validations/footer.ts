@@ -270,13 +270,33 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           target: "_blank",
         },
         {
+          id: "quick-sdg",
+          label: "Sustainable Development Goals (SDGs)",
+          href: "/sdg",
+          isInternal: true,
+          isDocument: false,
+          enabled: true,
+          sortOrder: 2,
+          target: "_self",
+        },
+        {
+          id: "quick-incubator",
+          label: "GU Incubator",
+          href: "/gu-incubator",
+          isInternal: true,
+          isDocument: false,
+          enabled: true,
+          sortOrder: 3,
+          target: "_self",
+        },
+        {
           id: "quick-2",
           label: "Telephone Directory",
           href: "/uploads/all/1179/Telephone_Directory.pdf",
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 2,
+          sortOrder: 4,
           target: "_blank",
         },
         {
@@ -286,7 +306,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: false,
           enabled: true,
-          sortOrder: 3,
+          sortOrder: 5,
           target: "_blank",
         },
         {
@@ -296,7 +316,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 4,
+          sortOrder: 6,
           target: "_blank",
         },
         {
@@ -306,7 +326,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 5,
+          sortOrder: 7,
           target: "_self",
         },
         {
@@ -316,7 +336,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 6,
+          sortOrder: 8,
           target: "_blank",
         },
         {
@@ -326,7 +346,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 7,
+          sortOrder: 9,
           target: "_blank",
         },
         {
@@ -336,7 +356,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 8,
+          sortOrder: 10,
           target: "_self",
         },
         {
@@ -346,7 +366,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 9,
+          sortOrder: 11,
           target: "_self",
         },
         {
@@ -356,7 +376,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 10,
+          sortOrder: 12,
           target: "_blank",
         },
         {
@@ -366,7 +386,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 11,
+          sortOrder: 13,
           target: "_self",
         },
         {
@@ -376,7 +396,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 12,
+          sortOrder: 14,
           target: "_blank",
         },
         {
@@ -386,7 +406,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 13,
+          sortOrder: 15,
           target: "_blank",
         },
         {
@@ -396,7 +416,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 14,
+          sortOrder: 16,
           target: "_blank",
         },
         {
@@ -406,7 +426,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 15,
+          sortOrder: 17,
           target: "_blank",
         },
         {
@@ -416,7 +436,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 16,
+          sortOrder: 18,
           target: "_blank",
         },
         {
@@ -426,7 +446,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 17,
+          sortOrder: 19,
           target: "_blank",
         },
         {
@@ -436,7 +456,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 18,
+          sortOrder: 20,
           target: "_blank",
         },
         {
@@ -446,7 +466,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 19,
+          sortOrder: 21,
           target: "_self",
         },
         {
@@ -456,7 +476,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: true,
           isDocument: false,
           enabled: true,
-          sortOrder: 20,
+          sortOrder: 22,
           target: "_self",
           highlight: true,
         },
@@ -467,7 +487,7 @@ export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
           isInternal: false,
           isDocument: true,
           enabled: true,
-          sortOrder: 21,
+          sortOrder: 23,
           target: "_blank",
         },
       ],

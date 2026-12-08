@@ -512,7 +512,7 @@ export const getPublishedAdmissionsPage = cache(async function getPublishedAdmis
     };
   }
     },
-    ["admissions-page", pageSlug, locale],
+    ["admissions-page", "v2", pageSlug, locale],
     {
       revalidate: DEFAULT_CACHE_TTL,
       tags: [CACHE_TAGS.page(pageSlug), CACHE_TAGS.pages],
