@@ -12,7 +12,9 @@ import { getProgramPublicUrl, isPhdSlug } from "@/lib/programs/programUrls";
 export const VALID_STATIC_ROUTES = new Set([
   "/",
   "/about-us",
+  "/about-geeta-university",
   "/about-panipat",
+  "/admissions",
   "/advisory-board",
   "/anti-ragging-committee",
   "/campus-life",
@@ -29,9 +31,13 @@ export const VALID_STATIC_ROUTES = new Set([
   "/guts",
   "/how-to-reach-us",
   "/industry-integration",
+  "/institutional-social-responsibility",
   "/international-admissions",
+  "/leadership",
   "/library",
+  "/map",
   "/medal-policy",
+  "/national-and-international-conferences",
   "/nep",
   "/phd",
   "/placements",
@@ -42,8 +48,11 @@ export const VALID_STATIC_ROUTES = new Set([
   "/programs-after-12th",
   "/scholarship",
   "/scholarship-predictor",
+  "/skill-centre",
   "/teaching-learning-practices",
+  "/technical-events",
   "/ugc",
+  "/vision-and-mission",
   "/xedge",
 ]);
 
@@ -234,7 +243,7 @@ export function resolveCanonicalUrl(
   }
 
   // 3. Resolve Legacy / Known Redirects
-  if (pathPart === "/about" || pathPart === "/about-geeta-university") {
+  if (pathPart === "/about") {
     pathPart = "/about-us";
   }
 

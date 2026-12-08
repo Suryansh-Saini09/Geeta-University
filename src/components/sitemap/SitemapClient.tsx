@@ -112,6 +112,11 @@ const sitemapData: SitemapCategory[] = [
         isExternal: true,
       },
       {
+        title: "Admissions & GUTS Gateway",
+        href: "/admissions",
+        description: "Admissions overview, GUTS scholarship eligibility, and online enquiry.",
+      },
+      {
         title: "Programs After 12th (Undergraduate)",
         href: "/programs-after-12th",
         description: "Explore all Bachelor degree programs after 10+2.",
@@ -278,6 +283,26 @@ const sitemapData: SitemapCategory[] = [
         description: "Directions from Delhi NCR, Panipat railway station, and airports.",
       },
       {
+        title: "Campus Location Map",
+        href: "/map",
+        description: "Interactive Google Maps pin and directions to Naultha NH-71A campus.",
+      },
+      {
+        title: "Skill Centre (Centres of Excellence)",
+        href: "/skill-centre",
+        description: "G-SKILLS & 11 industry certification centres including AWS, GitHub, Cisco, Red Hat.",
+      },
+      {
+        title: "Technical Events & Workshops",
+        href: "/technical-events",
+        description: "National Science Day, Cloud Computing, AI, Java + Android, and G-Care seminars.",
+      },
+      {
+        title: "National & International Conferences",
+        href: "/national-and-international-conferences",
+        description: "ICCSM-2023 and national & international academic research conferences.",
+      },
+      {
         title: "Frequently Asked Questions (FAQs)",
         href: "/faq",
         description: "Answers to common admission, hostel, scholarship, and course queries.",
@@ -293,6 +318,26 @@ const sitemapData: SitemapCategory[] = [
         title: "About Geeta University",
         href: "/about-us",
         description: "Vision, mission, leadership, and institutional heritage.",
+      },
+      {
+        title: "About Geeta University (Institutional Heritage)",
+        href: "/about-geeta-university",
+        description: "Lineage since 1985, Complete Corporate Citizen ethos, identity & core values.",
+      },
+      {
+        title: "Vision & Mission",
+        href: "/vision-and-mission",
+        description: "Official university vision statement and five core mission pillars.",
+      },
+      {
+        title: "University Leadership",
+        href: "/leadership",
+        description: "Chancellor's message and Geeta University academic & executive leadership.",
+      },
+      {
+        title: "Institutional Social Responsibility (ISR)",
+        href: "/institutional-social-responsibility",
+        description: "Environment safety, Go With Green, blood camps & social outreach initiatives.",
       },
       {
         title: "About Panipat Region",

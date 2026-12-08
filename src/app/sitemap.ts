@@ -15,7 +15,16 @@ const STATIC_ROUTE_SPECS: Array<{
 }> = [
   { path: "", changeFrequency: "daily", priority: 1.0 },
   { path: "/about-us", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/about-geeta-university", changeFrequency: "monthly", priority: 0.85 },
   { path: "/about-panipat", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/admissions", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/leadership", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/vision-and-mission", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/institutional-social-responsibility", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/national-and-international-conferences", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/skill-centre", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/technical-events", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/map", changeFrequency: "yearly", priority: 0.65 },
   { path: "/programs", changeFrequency: "weekly", priority: 0.9 },
   { path: "/departments", changeFrequency: "weekly", priority: 0.85 },
   { path: "/programs-after-12th", changeFrequency: "weekly", priority: 0.9 },
@@ -66,7 +75,6 @@ const STATIC_ROUTE_SPECS: Array<{
 const EXCLUDED_PAGE_SLUGS = new Set([
   "home",
   "about",
-  "admissions",
 ]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
