@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-08T09:07:55.217Z",
+  "oldSite": "https://geetauniversity.edu.in",
+  "newSite": "https://mediumspringgreen-buffalo-633359.hostingersite.com",
+  "oldRobotsTxt": "User-agent: *\nAllow:/\nDisallow: /admin/\nSitemap: https://geetauniversity.edu.in/sitemap.xml\n\n# --- OpenAI (ChatGPT) ---\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\n\n# --- Google (Gemini) ---\nUser-agent: Google-Extended\nAllow: /\n\n# --- Anthropic (Claude) ---\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\n\n# --- Perplexity ---\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Perplexity-User\nAllow: /\n\n# --- General Search Engines ---\nUser-agent: Googlebot\nAllow: /\nUser-agent: Bingbot\nAllow: /\n",
+  "newRobotsTxt": "User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nAllow: /\n",
+  "oldSitemaps": [
+    "https://geetauniversity.edu.in/sitemap.xml",
+    "https://geetauniversity.edu.in/sitemap_index.xml"
+  ],
+  "newSitemaps": [
+    "https://mediumspringgreen-buffalo-633359.hostingersite.com/sitemap.xml",
+    "https://mediumspringgreen-buffalo-633359.hostingersite.com/sitemap_index.xml"
+  ],
+  "newSitemapTotalUrls": 682,
+  "newSitemapLeaksStagingDomainCount": 0,
+  "newSitemapBrokenOrRedirectCount": 0,
+  "sitemapBrokenEntries": [],
+  "unionSlugCount": 877,
+  "parityCounts": {
+    "EXACT_MATCH": 201,
+    "ERROR_OR_BROKEN": 24,
+    "REDIRECTED_ON_OLD": 531,
+    "BOTH_REDIRECT": 3,
+    "NEW_ONLY": 108,
+    "TITLE_MISMATCH": 1,
+    "BOTH_404": 5,
+    "UNKNOWN": 3,
+    "REDIRECTED_ON_NEW": 1
+  },
+  "newSiteAssetsChecked": 2279,
+  "brokenAssetCount": 53,
+  "invalidContentTypeCount": 0,
+  "brokenInternalLinksCount": 2,
+  "legacyHotlinksUniqueCount": 475,
+  "oldDocumentsTotal": 109,
+  "oldDocumentsMissingCount": 4,
+  "oldDocumentsHotlinkedCount": 4,
+  "oldDocumentsOkCount": 101
+}

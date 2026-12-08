@@ -826,10 +826,6 @@ export const SDG_TOPICS: Record<string, Record<string, SdgTopic>> = {
         "Explore food waste measurement, campus dining practices, food resource management and opportunities to promote responsible consumption.",
       reports: [
         {
-          title: "Geeta University Campus Food Waste",
-          url: "https://geetauniversity.edu.in/uploads/all/3078/Geeta_University_Campus_Food_Waste.docx",
-        },
-        {
           title: "SOP for Food Waste Management in University Mess",
           url: "/uploads/all/3117/SOP_Food_Waste_Mess_GU_Format.pdf",
         },

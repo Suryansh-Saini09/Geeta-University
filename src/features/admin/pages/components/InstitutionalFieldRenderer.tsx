@@ -286,7 +286,7 @@ export function InstitutionalFieldRenderer({
                                           nextList[idx] = { ...nextList[idx], [prop]: url };
                                           updateField(key, nextList);
                                         }}
-                                        placeholder="/images/example.webp"
+                                        placeholder="Select or paste a media image path..."
                                       />
                                     </div>
                                   );
@@ -401,7 +401,7 @@ export function InstitutionalFieldRenderer({
                 label={label}
                 value={val}
                 onChange={(url) => updateField(key, url)}
-                placeholder="/images/example.webp"
+                placeholder="Select or paste a media image path..."
               />
             </div>
           );

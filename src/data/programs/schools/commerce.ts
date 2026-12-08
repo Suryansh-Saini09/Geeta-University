@@ -431,7 +431,7 @@ export const commerceSchool: ProgramPageData = {
         role: "Assistant Professor",
         description:
           "Assistant Professor in Accounting & Finance | UGC-NET Qualified | M.Com. | B.Com. (Hons.) | 5+ Years Academic Experience | Researcher | Published Papers | Patent Filed | Accounting & Financial Management",
-        image: "/programs/commerce/scbm faculty/poonam.jpeg",
+        image: "/programs/commerce/scbm faculty/Poonam.jpeg",
       },
     ],
   },
@@ -780,7 +780,7 @@ export const commerceSchool: ProgramPageData = {
             { name: "BBA (Hons.) Marketing", href: "/programs/school-of-commerce-and-business-management/bba-marketing" },
             { name: "BBA (Hons.) FinTech", href: "/programs/school-of-commerce-and-business-management/bba-fintech" },
             { name: "BBA (Hons.) Digital Marketing", href: "/programs/school-of-commerce-and-business-management/bba-digital-marketing" },
-            { name: "BBA (Hons.) Entrepreneurship and Family Business", href: "/programs/school-of-commerce-and-business-management/bba-entrepreneurship" },
+            { name: "BBA (Hons.) Entrepreneurship and Family Business", href: "" },
           ],
         },
         {
@@ -794,7 +794,7 @@ export const commerceSchool: ProgramPageData = {
             { name: "B.Com. (Hons.) International Accounting with ACCA UK", href: "/programs/school-of-commerce-and-business-management/bcom-international-accounting-acca" },
             { name: "B.Com. (Hons.) Auditing & Taxation", href: "/programs/school-of-commerce-and-business-management/bcom-auditing-taxation" },
             { name: "B.Com. (Hons.) Banking & Insurance", href: "/programs/school-of-commerce-and-business-management/bcom-banking-insurance" },
-            { name: "B.Com. (Hons.) Advance Accounting", href: "/programs/school-of-commerce-and-business-management/bcom-advance-accounting" },
+            { name: "B.Com. (Hons.) Advance Accounting", href: "" },
           ],
         },
       ],

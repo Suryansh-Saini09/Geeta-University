@@ -326,7 +326,7 @@ export function BlogSettingsForm({ bootstrap }: BlogSettingsFormProps) {
                 type="text"
                 value={ogImageUrl}
                 onChange={(e) => setOgImageUrl(e.target.value)}
-                placeholder="/blog/wp-content/uploads/... (defaults to Hero Media above)"
+                placeholder="Select or paste a default Open Graph image path..."
                 className={inputClass}
               />
             </label>

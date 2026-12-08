@@ -419,7 +419,7 @@ export function FacultySectionEditor({
                             onChange={(url) => handleFacultyChange(idx, "image", url)}
                             contentArea="departments"
                             section="faculty"
-                            placeholder="/programs/computer-science/faculty/prof.webp"
+                            placeholder="Select or paste a faculty photo path..."
                             compact
                           />
                         </div>

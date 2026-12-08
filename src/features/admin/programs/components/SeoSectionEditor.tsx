@@ -151,7 +151,7 @@ export function SeoSectionEditor({
                   type="text"
                   value={ogImage}
                   onChange={(e) => setOgImage(e.target.value)}
-                  placeholder="/images/programs/... or https://..."
+                  placeholder="Select or paste an Open Graph image path..."
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400"
                 />
                 <button

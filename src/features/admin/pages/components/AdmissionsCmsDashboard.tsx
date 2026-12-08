@@ -1277,7 +1277,7 @@ function SeoFieldEditor({
           label="OpenGraph Social Sharing Image"
           value={seoState.ogImage}
           onChange={(val) => onChange({ ...seoState, ogImage: val })}
-          placeholder="/images/og-admissions.webp"
+          placeholder="Select or paste an Open Graph image path..."
           helpText="Image displayed when this admissions page is shared on LinkedIn, WhatsApp, Facebook, or Twitter."
         />
       </div>

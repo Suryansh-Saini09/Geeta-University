@@ -28,7 +28,7 @@ export const spBansalSchoolPrevious: ProgramPageData = {
 
     hero: {
         bannerOnly: true,
-        image: "/programs/spbsb/hero.jpg",
+        image: "/uploads/cms/pages/shared/new-building-3-1-full.webp",
         title: "SP Bansal School of Business",
         eyebrow: "Geeta University",
         description:

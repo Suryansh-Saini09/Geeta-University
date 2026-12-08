@@ -376,8 +376,7 @@ export const phdManagement: CoursePageData = {
       text: "Pursuing my Ph.D. in Management at Geeta University has been a transformative academic experience. The university provided me with a research-oriented environment, experienced faculty guidance, and access to valuable learning resources that strengthened my analytical and leadership skills. The collaborative culture and practical exposure helped me enhance my understanding of modern business management and strategic decision-making.",
       quote:
         "Pursuing my Ph.D. in Management at Geeta University has been a transformative academic experience. The university provided me with a research-oriented environment, experienced faculty guidance, and access to valuable learning resources that strengthened my analytical and leadership skills. The collaborative culture and practical exposure helped me enhance my understanding of modern business management and strategic decision-making.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2493/conversions/student_880_20240112112932-full.webp",
+      image: "/uploads/cms/programs/phd-management/rohit-goswami.webp",
     },
     {
       name: "Tarun Kumar",
@@ -386,8 +385,7 @@ export const phdManagement: CoursePageData = {
       text: "My journey in the Ph.D. Management program at Geeta University has greatly contributed to my professional and academic growth. The university encourages innovative thinking, in-depth research, and industry-focused learning. The mentorship from faculty members and participation in seminars and research activities helped me build confidence in my research capabilities and managerial expertise.",
       quote:
         "My journey in the Ph.D. Management program at Geeta University has greatly contributed to my professional and academic growth. The university encourages innovative thinking, in-depth research, and industry-focused learning. The mentorship from faculty members and participation in seminars and research activities helped me build confidence in my research capabilities and managerial expertise.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2494/conversions/student_photograph20241129095403-full.webp",
+      image: "/uploads/cms/programs/phd-management/tarun-kumar.webp",
     },
     {
       name: "Parmod Sharma",
@@ -396,8 +394,7 @@ export const phdManagement: CoursePageData = {
       text: "Choosing Geeta University for my Ph.D. in Management was one of the best decisions for my career. The university’s supportive academic environment and focus on practical research enabled me to explore real-world business challenges effectively. The curriculum and faculty support enhanced my problem-solving abilities, research methodology knowledge, and strategic management perspective.",
       quote:
         "Choosing Geeta University for my Ph.D. in Management was one of the best decisions for my career. The university’s supportive academic environment and focus on practical research enabled me to explore real-world business challenges effectively. The curriculum and faculty support enhanced my problem-solving abilities, research methodology knowledge, and strategic management perspective.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2495/conversions/student_photograph20250906101719-full.webp",
+      image: "/uploads/cms/programs/phd-management/parmod-sharma.webp",
     },
     {
       name: "Paavni Sharma",
@@ -406,8 +403,7 @@ export const phdManagement: CoursePageData = {
       text: "The Ph.D. Management program at Geeta University provided me with the perfect platform to advance my research and academic aspirations. The university promotes intellectual growth through quality education, expert mentorship, and exposure to current business trends. My experience here helped me develop strong research skills, critical thinking, and a deeper understanding of organizational management.",
       quote:
         "The Ph.D. Management program at Geeta University provided me with the perfect platform to advance my research and academic aspirations. The university promotes intellectual growth through quality education, expert mentorship, and exposure to current business trends. My experience here helped me develop strong research skills, critical thinking, and a deeper understanding of organizational management.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2496/conversions/student_photograph20260212154000-full.webp",
+      image: "/uploads/cms/programs/phd-management/paavni-sharma.webp",
     },
   ],
   faqs: [
@@ -436,7 +432,7 @@ export const phdManagement: CoursePageData = {
     description:
       "Enroll in a UGC-aligned doctoral research program mentored by active Scopus/WoS/ABDC researchers at Geeta University.",
     applyUrl: "https://admissions.geetauniversity.edu.in/",
-    brochureUrl: "https://geetauniversity.edu.in/uploads/all/1892/GU-Brochure-2026-27.pdf",
+    brochureUrl: "/uploads/all/1892/GU-Brochure-2026-27.pdf",
     helpline: "+91 92787 68000",
   },
 };

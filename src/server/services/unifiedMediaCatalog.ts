@@ -12,6 +12,11 @@ import { optimizeImageBuffer } from "@/server/media/imageOptimizer";
 import { detectFormat } from "@/server/media/cmsUploadService";
 import { serverLogger } from "@/lib/security/logger";
 import { sanitizeErrorMessage } from "@/lib/cms/errorSanitizer";
+import {
+  getMediaUsageIndex,
+  invalidateMediaUsageCache,
+  lookupMediaUsage,
+} from "@/server/media/mediaUsageService";
 
 export type MediaCategory = "ALL" | "IMAGE" | "PDF" | "VIDEO";
 export type MediaSortOption = "newest" | "oldest" | "name_asc" | "name_desc" | "size_desc" | "size_asc";
@@ -95,132 +100,194 @@ function getStaticManifest() {
   return cachedStaticManifest;
 }
 
+const CATALOG_TTL_MS = 60 * 1000;
+const STORAGE_CHECK_CONCURRENCY = 15;
+
+let cachedCatalog: {
+  assets: UnifiedMediaAsset[];
+  builtAt: number;
+  usageBuiltAt: number;
+} | null = null;
+let inflightCatalogBuild: Promise<UnifiedMediaAsset[]> | null = null;
+
 export function resetCatalogCache() {
   cachedStaticManifest = null;
+  cachedCatalog = null;
+  invalidateMediaUsageCache();
+}
+
+async function checkStorageAvailabilityBatch(keys: string[]): Promise<Map<string, MediaStorageStatus>> {
+  const result = new Map<string, MediaStorageStatus>();
+  for (let i = 0; i < keys.length; i += STORAGE_CHECK_CONCURRENCY) {
+    const chunk = keys.slice(i, i + STORAGE_CHECK_CONCURRENCY);
+    const checks = await Promise.all(
+      chunk.map(async (key) => {
+        try {
+          const exists = await MediaStorageService.exists(key);
+          return [key, exists ? ("AVAILABLE" as const) : ("MISSING" as const)] as const;
+        } catch {
+          return [key, "MISSING" as const] as const;
+        }
+      })
+    );
+    for (const [key, status] of checks) {
+      result.set(key, status);
+    }
+  }
+  return result;
 }
 
 /**
  * Builds the unified, deduplicated list of all media assets across
- * Aiven MySQL MediaAsset records and static public repository files.
+ * MariaDB MediaAsset records and static public repository files, enriched
+ * with complete usage counts across DB tables, JSON columns, Blog, and src/.
  */
 export async function getUnifiedMediaCatalog(): Promise<UnifiedMediaAsset[]> {
-  const staticItems = getStaticManifest();
+  const usageIndex = await getMediaUsageIndex();
+  if (
+    cachedCatalog &&
+    cachedCatalog.usageBuiltAt === usageIndex.builtAt &&
+    Date.now() - cachedCatalog.builtAt < CATALOG_TTL_MS
+  ) {
+    return cachedCatalog.assets;
+  }
 
-  // Fetch all DB MediaAssets with relational usage counts
-  const dbAssets = await prisma.mediaAsset.findMany({
-    include: {
-      _count: {
-        select: {
-          galleryImages: true,
-          departmentsAsHero: true,
-          programsAsHero: true,
-          facultyPortraits: true,
-          heroBanners: true,
-          downloads: true,
+  if (inflightCatalogBuild) {
+    return inflightCatalogBuild;
+  }
+
+  inflightCatalogBuild = (async () => {
+    const staticItems = getStaticManifest();
+
+    // Fetch all DB MediaAssets with relational usage counts
+    const dbAssets = await prisma.mediaAsset.findMany({
+      include: {
+        _count: {
+          select: {
+            galleryImages: true,
+            departmentsAsHero: true,
+            programsAsHero: true,
+            facultyPortraits: true,
+            heroBanners: true,
+            downloads: true,
+            blogMediaAssets: true,
+          },
         },
       },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-
-  // Map to store deduplicated assets by normalized relative URL (lowercase)
-  const catalogMap = new Map<string, UnifiedMediaAsset>();
-  const topLevelFolders = new Set<string>();
-
-  // 1. Populate from static manifest (2,447 repository assets)
-  for (const item of staticItems) {
-    const normUrl = item.url.trim().toLowerCase();
-    const isCmsUpload = normUrl.startsWith("/uploads/cms/");
-
-    catalogMap.set(normUrl, {
-      id: `static:${item.url}`,
-      url: item.url,
-      fileName: item.fileName,
-      directory: item.directory,
-      extension: item.extension,
-      mimeType: item.mimeType,
-      sizeBytes: item.sizeBytes,
-      category: item.category,
-      altText: null,
-      caption: null,
-      createdAt: new Date("2026-01-01T00:00:00.000Z"),
-      source: "static",
-      usageCount: 0,
-      isReferenced: false,
-      canDelete: isCmsUpload,
-      storageStatus: "AVAILABLE",
+      orderBy: { createdAt: "desc" },
     });
 
-    const rootDir = item.directory.split("/")[0];
-    if (rootDir) topLevelFolders.add(rootDir);
-  }
+    const storageStatuses = await checkStorageAvailabilityBatch(
+      dbAssets.map((db) => db.storageKey)
+    );
 
-  // 2. Merge database MediaAsset records
-  for (const db of dbAssets) {
-    const normUrl = (db.url || "").trim().toLowerCase();
-    const relationalUsage = Object.values(db._count).reduce((sum, c) => sum + c, 0);
-    const isCmsUpload = normUrl.startsWith("/uploads/cms/") || db.storageKey.startsWith("uploads/cms/");
+    // Map to store deduplicated assets by normalized relative URL (lowercase)
+    const catalogMap = new Map<string, UnifiedMediaAsset>();
 
-    const ext = path.extname(db.fileName).replace(/^\./, "").toLowerCase() ||
-      (db.mimeType.startsWith("image/") ? "webp" : "pdf");
-
-    let cat: "IMAGE" | "PDF" | "VIDEO" = "IMAGE";
-    if (db.mimeType === "application/pdf" || ext === "pdf") cat = "PDF";
-    else if (db.mimeType.startsWith("video/") || ["mp4", "webm"].includes(ext)) cat = "VIDEO";
-
-    // Check storage availability
-    let status: MediaStorageStatus = "AVAILABLE";
-    try {
-      const exists = await MediaStorageService.exists(db.storageKey);
-      if (!exists) {
-        status = "MISSING";
-      }
-    } catch {
-      status = "MISSING";
-    }
-
-    if (catalogMap.has(normUrl)) {
-      // Merge with existing static item: DB record metadata takes precedence!
-      const existing = catalogMap.get(normUrl)!;
-      existing.id = db.id;
-      existing.altText = db.altText || existing.altText;
-      existing.caption = db.caption || existing.caption;
-      existing.createdAt = db.createdAt;
-      existing.updatedAt = db.updatedAt;
-      existing.usageCount = relationalUsage;
-      existing.isReferenced = relationalUsage > 0;
-      existing.canDelete = isCmsUpload && relationalUsage === 0;
-      existing.source = "db";
-      existing.storageStatus = status;
-      existing.storageKey = db.storageKey;
-    } else {
-      // Dynamic upload or /api/media/[key] asset not present in static manifest
-      const dir = normUrl.startsWith("/") ? normUrl.split("/").slice(1, -1).join("/") || "(root)" : "(root)";
+    // 1. Populate from static manifest
+    for (const item of staticItems) {
+      const normUrl = item.url.trim().toLowerCase();
+      const isCmsUpload = normUrl.startsWith("/uploads/cms/");
+      const usage = lookupMediaUsage(usageIndex, item.url);
 
       catalogMap.set(normUrl, {
-        id: db.id,
-        url: db.url,
-        fileName: db.fileName,
-        directory: dir,
-        extension: ext,
-        mimeType: db.mimeType,
-        sizeBytes: db.sizeBytes,
-        category: cat,
-        altText: db.altText || null,
-        caption: db.caption || null,
-        createdAt: db.createdAt,
-        updatedAt: db.updatedAt,
-        source: "db",
-        usageCount: relationalUsage,
-        isReferenced: relationalUsage > 0,
-        canDelete: isCmsUpload && relationalUsage === 0,
-        storageStatus: status,
-        storageKey: db.storageKey,
+        id: `static:${item.url}`,
+        url: item.url,
+        fileName: item.fileName,
+        directory: item.directory,
+        extension: item.extension,
+        mimeType: item.mimeType,
+        sizeBytes: item.sizeBytes,
+        category: item.category,
+        altText: null,
+        caption: null,
+        createdAt: new Date("2026-01-01T00:00:00.000Z"),
+        source: "static",
+        usageCount: usage.usageCount,
+        isReferenced: usage.usageCount > 0,
+        canDelete: isCmsUpload && usage.usageCount === 0,
+        storageStatus: "AVAILABLE",
       });
     }
-  }
 
-  return Array.from(catalogMap.values());
+    // 2. Merge database MediaAsset records
+    for (const db of dbAssets) {
+      const normUrl = (db.url || "").trim().toLowerCase();
+      const relationalUsage = Object.values(db._count).reduce((sum, c) => sum + c, 0);
+      const indexedUsage = lookupMediaUsage(usageIndex, db.url).usageCount;
+      const effectiveUsage = Math.max(relationalUsage, indexedUsage);
+      const isCmsUpload = normUrl.startsWith("/uploads/cms/") || db.storageKey.startsWith("uploads/cms/");
+
+      const ext =
+        path.extname(db.fileName).replace(/^\./, "").toLowerCase() ||
+        (db.mimeType.startsWith("image/") ? "webp" : "pdf");
+
+      let cat: "IMAGE" | "PDF" | "VIDEO" = "IMAGE";
+      if (
+        db.mimeType === "application/pdf" ||
+        ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip"].includes(ext)
+      ) {
+        cat = "PDF";
+      } else if (db.mimeType.startsWith("video/") || ["mp4", "webm", "mov", "m4v"].includes(ext)) {
+        cat = "VIDEO";
+      }
+
+      const status = storageStatuses.get(db.storageKey) ?? "AVAILABLE";
+
+      if (catalogMap.has(normUrl)) {
+        // Merge with existing static item: DB record metadata takes precedence!
+        const existing = catalogMap.get(normUrl)!;
+        const mergedUsage = Math.max(effectiveUsage, existing.usageCount);
+        existing.id = db.id;
+        existing.altText = db.altText || existing.altText;
+        existing.caption = db.caption || existing.caption;
+        existing.createdAt = db.createdAt;
+        existing.updatedAt = db.updatedAt;
+        existing.usageCount = mergedUsage;
+        existing.isReferenced = mergedUsage > 0;
+        existing.canDelete = isCmsUpload && mergedUsage === 0;
+        existing.source = "db";
+        existing.storageStatus = status;
+        existing.storageKey = db.storageKey;
+      } else {
+        // Dynamic upload or /api/media/[key] asset not present in static manifest
+        const dir = normUrl.startsWith("/") ? normUrl.split("/").slice(1, -1).join("/") || "(root)" : "(root)";
+
+        catalogMap.set(normUrl, {
+          id: db.id,
+          url: db.url,
+          fileName: db.fileName,
+          directory: dir,
+          extension: ext,
+          mimeType: db.mimeType,
+          sizeBytes: db.sizeBytes,
+          category: cat,
+          altText: db.altText || null,
+          caption: db.caption || null,
+          createdAt: db.createdAt,
+          updatedAt: db.updatedAt,
+          source: "db",
+          usageCount: effectiveUsage,
+          isReferenced: effectiveUsage > 0,
+          canDelete: isCmsUpload && effectiveUsage === 0,
+          storageStatus: status,
+          storageKey: db.storageKey,
+        });
+      }
+    }
+
+    const result = Array.from(catalogMap.values());
+    cachedCatalog = {
+      assets: result,
+      builtAt: Date.now(),
+      usageBuiltAt: usageIndex.builtAt,
+    };
+    return result;
+  })().finally(() => {
+    inflightCatalogBuild = null;
+  });
+
+  return inflightCatalogBuild;
 }
 
 /**

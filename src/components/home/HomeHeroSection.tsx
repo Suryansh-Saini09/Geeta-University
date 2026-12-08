@@ -217,20 +217,14 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
         {/* =====================================================
             CINEMATIC LAYERED GRADIENT GRADING (ART-DIRECTED)
         ===================================================== */}
-        {/* Layer 1: Left-to-right dark navy gradient protecting text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1F44] via-[#0A1F44]/80 via-45% sm:via-40% to-transparent pointer-events-none z-15" />
+        {/* Layer 1: Localized left-to-right scrim protecting text legibility while keeping the campus bright & vibrant */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-15 w-full md:w-[70%] lg:w-[60%] bg-gradient-to-r from-[#0A1F44]/75 via-[#0A1F44]/30 via-45% to-transparent" />
 
-        {/* Layer 2: Extra left-edge anchor shadow for crisp contrast */}
-        <div className="absolute inset-y-0 left-0 w-full sm:w-1/2 bg-gradient-to-r from-[#0A1F44]/90 via-[#0A1F44]/60 to-transparent pointer-events-none z-15" />
+        {/* Layer 2: Soft mobile readability tint where text spans the full width */}
+        <div className="pointer-events-none absolute inset-0 z-15 bg-[#0A1F44]/20 md:hidden" />
 
-        {/* Layer 3: Bottom gradient fading into page body */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F44] via-[#0A1F44]/30 via-25% to-transparent pointer-events-none z-15" />
-
-        {/* Layer 4: Global restrained dark tint */}
-        <div className="absolute inset-0 bg-[#0A1F44]/20 pointer-events-none z-15" />
-
-        {/* Subtle Saffron Ambient Accent Glow (Distant Edge) */}
-        <div className="absolute -top-32 right-10 h-96 w-96 rounded-full bg-[#E8871A] opacity-15 blur-[120px] pointer-events-none z-15" />
+        {/* Layer 3: Subtle bottom edge grounding */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-24 bg-gradient-to-t from-[#0A1F44]/40 to-transparent" />
       </div>
 
       {/* =====================================================

@@ -324,7 +324,7 @@ export const agricultureSchool: ProgramPageData = {
         pkg: "67.5 LPA",
         company: "Global Allied Agriculture",
         program: "Agricultural Innovation",
-        image: "/programs/agriculture/testimonial-deepanshu.webp",
+        image: "/uploads/cms/programs/testimonial-deepanshu.webp",
         titleThin: "Hands-On Research & Innovation",
         titleBoldLine1: "Faculty-Owned",
         titleBoldLine2: "Research Farms",

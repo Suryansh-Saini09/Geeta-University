@@ -11,6 +11,11 @@ import { env } from "@/lib/env";
 import { MediaStorageService } from "@/server/media/storage";
 import { serverLogger } from "@/lib/security/logger";
 import {
+  getMediaUsageIndex,
+  invalidateMediaUsageCache,
+  lookupMediaUsage,
+} from "./mediaUsageService";
+import {
   optimizeImageBuffer,
   type ImageProfileName,
   type ImageOptimizationResult,
@@ -182,66 +187,20 @@ export async function checkMediaAssetUsage(url: string): Promise<{
   }
 
   const normalizedUrl = url.trim();
-  const entities: string[] = [];
-
   try {
-    // 1. Check Page sections (JSON body in PageSection)
-    const pageSections = await prisma.$queryRaw<Array<{ pageSlug: string; sectionKey: string }>>`
-      SELECT pageSlug, sectionKey FROM PageSection WHERE CAST(body AS CHAR) LIKE ${`%${normalizedUrl}%`}
-    `;
-
-    for (const ps of pageSections) {
-      entities.push(`Page '${ps.pageSlug}', Section '${ps.sectionKey}'`);
-    }
-
-    // 2. Check Department hero images
-    const departments = await prisma.department.findMany({
-      where: {
-        heroImage: { url: normalizedUrl },
-      },
-      select: { name: true, slug: true },
-    });
-    for (const d of departments) {
-      entities.push(`Department: ${d.name}`);
-    }
-
-    // 3. Check Programs
-    const programs = await prisma.program.findMany({
-      where: {
-        heroImage: { url: normalizedUrl },
-      },
-      select: { name: true, slug: true },
-    });
-    for (const p of programs) {
-      entities.push(`Program: ${p.name}`);
-    }
-
-    // 4. Check Faculty members
-    const faculty = await prisma.facultyMember.findMany({
-      where: {
-        portrait: { url: normalizedUrl },
-      },
-      select: { name: true },
-    });
-    for (const f of faculty) {
-      entities.push(`Faculty: ${f.name}`);
-    }
-
-    // 5. Check Footer Settings
-    const footerSettings = await prisma.siteSetting.findUnique({
-      where: { key: "footer_settings" },
-    });
-    if (footerSettings && JSON.stringify(footerSettings.value).includes(normalizedUrl)) {
-      entities.push("Footer CMS Settings");
-    }
-
+    const index = await getMediaUsageIndex();
+    const { usageCount, sources } = lookupMediaUsage(index, normalizedUrl);
     return {
-      isShared: entities.length > 1,
-      totalUsageCount: entities.length,
-      referencingEntities: entities,
+      isShared: usageCount > 1,
+      totalUsageCount: usageCount,
+      referencingEntities: sources,
     };
   } catch (err) {
-    serverLogger.error("Error inspecting media asset usage", err, { module: "cmsUpload", action: "inspectUsage", url: normalizedUrl });
+    serverLogger.error("Error inspecting media asset usage", err, {
+      module: "cmsUpload",
+      action: "inspectUsage",
+      url: normalizedUrl,
+    });
     return { isShared: false, totalUsageCount: 0, referencingEntities: [] };
   }
 }
@@ -553,6 +512,8 @@ export async function saveCmsAsset(
       }
     }
   }
+
+  invalidateMediaUsageCache();
 
   return {
     success: true,

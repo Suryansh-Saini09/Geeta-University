@@ -192,7 +192,7 @@ export function LearningSpacesSectionEditor({
                           type="text"
                           value={space.image || ""}
                           onChange={(e) => handleSpaceChange(idx, "image", e.target.value)}
-                          placeholder="/images/labs/ai.jpg"
+                          placeholder="Select or paste a space image path..."
                           className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-300"
                         />
                       </div>

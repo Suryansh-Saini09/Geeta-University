@@ -235,7 +235,7 @@ export function AcademicOverviewSectionEditor({
                   type="text"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
-                  placeholder="/images/programs/... or https://..."
+                  placeholder="Select or paste a section image path..."
                   className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
                 />
                 <button

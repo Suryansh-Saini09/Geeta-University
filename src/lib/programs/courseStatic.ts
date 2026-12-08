@@ -259,7 +259,7 @@ export function transformProgramToCoursePageData(
 
   const defaultHero = {
     title: program.name,
-    image: program.heroImage?.url || "/programs/default-banner.jpg",
+    image: program.heroImage?.url || "/uploads/cms/pages/shared/new-building-3-1-full.webp",
   };
 
   const defaultQuickInfo = {

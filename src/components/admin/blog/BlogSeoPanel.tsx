@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Globe } from "lucide-react";
+import { CmsImageField } from "@/components/admin/CmsImageField";
 
 export interface BlogSeoFormValues {
   seoTitle: string;
@@ -196,16 +197,15 @@ export function BlogSeoPanel({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Open Graph Image URL
-            </label>
-            <input
-              type="text"
-              maxLength={512}
+            <CmsImageField
+              label="Open Graph Image (og:image)"
               value={values.ogImageUrl}
-              onChange={(e) => onChange({ ogImageUrl: e.target.value })}
-              placeholder={featuredImageUrl || "/blog/wp-content/uploads/..."}
-              className={inputClass}
+              onChange={(url) => onChange({ ogImageUrl: url })}
+              contentArea="seo"
+              section="blog"
+              profile="banner"
+              placeholder={featuredImageUrl || "Select or upload a social sharing image..."}
+              compact
             />
           </div>
           <div className="sm:col-span-2">

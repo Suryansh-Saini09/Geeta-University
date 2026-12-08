@@ -175,7 +175,7 @@ export function HeroQuickInfoSectionEditor({
                   type="text"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
-                  placeholder="/images/programs/... or https://..."
+                  placeholder="Select or paste an image path..."
                   className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
                 />
                 <button
@@ -214,7 +214,7 @@ export function HeroQuickInfoSectionEditor({
                   type="text"
                   value={mobileImage}
                   onChange={(e) => setMobileImage(e.target.value)}
-                  placeholder="/images/programs/... or https://..."
+                  placeholder="Select or paste an image path..."
                   className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
                 />
                 <button

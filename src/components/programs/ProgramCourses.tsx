@@ -463,7 +463,7 @@ export default function ProgramCourses({
                             {prog.specialisations.map((specItem, sIdx) => {
                               const isObj = typeof specItem === "object" && specItem !== null;
                               const name = isObj ? specItem.name : specItem;
-                              const rawHref = (isObj && specItem.href) ? specItem.href : prog.href || "";
+                              const rawHref = isObj && "href" in specItem ? (specItem.href || "") : prog.href || "";
                               const hasHref = Boolean(rawHref && rawHref !== "#");
 
                               return (

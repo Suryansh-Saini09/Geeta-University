@@ -179,7 +179,7 @@ export function DepartmentHighlightsSectionEditor({
                           type="text"
                           value={item.image || ""}
                           onChange={(e) => handleItemChange(idx, "image", e.target.value)}
-                          placeholder="https://geetauniversity.edu.in/.../cr-1.webp"
+                          placeholder="Select or paste a highlight image path..."
                           className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-300"
                         />
                       </div>

@@ -209,7 +209,7 @@ export default function EdgeHero({ hero }: EdgeHeroProps) {
                     src={
                       hero.videoUrl && hero.videoUrl.includes("youtube")
                         ? `https://img.youtube.com/vi/${hero.videoUrl.match(/(?:embed\/|v\/|watch\?v=|youtu\.be\/|\?v=)([^#&?]*)/)?.[1] || ""}/hqdefault.jpg`
-                        : (hero.videoThumb || "/edge/nep/maxresdefault.jpg")
+                        : (hero.videoThumb || "/edge/nep/1.jpg")
                     }
                     alt={hero.title}
                     fill

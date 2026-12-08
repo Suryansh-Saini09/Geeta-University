@@ -190,7 +190,7 @@ export function AboutSectionEditor({
                 onChange={(url) => setImage(url)}
                 contentArea="departments"
                 section="about"
-                placeholder="/images/schools/about.jpg"
+                placeholder="Select or paste an image path..."
                 helpText="Featured visual image for the school about section."
               />
             </div>

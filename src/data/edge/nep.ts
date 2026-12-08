@@ -25,7 +25,7 @@ export const nepPage: EdgePageData = {
       "Geeta University shares a deep understanding of the transformative vision of NEP 2020. We became one of the first universities to adopt its principles in all aspects of our teaching and learning pedagogy. These include our robust academic structure, flexible curriculum, interdisciplinary teaching pedagogy, skill-based training, and global exposure. We prioritise holistic student development in our Choice-Based Credit System, multi-exit options, vocational integration, and emphasis on research and innovation.",
     image: "/edge/nep/1.jpg",
     videoUrl: "https://www.youtube.com/embed/9JTPnv7xVhg?si=w9BX6pmS5F-1NvhX",
-    videoThumb: "/edge/nep/maxresdefault.jpg",
+    videoThumb: "https://img.youtube.com/vi/9JTPnv7xVhg/hqdefault.jpg",
   },
 
   features: [

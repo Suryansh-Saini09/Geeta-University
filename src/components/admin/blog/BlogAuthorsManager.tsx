@@ -311,7 +311,7 @@ export function BlogAuthorsManager({
                   type="text"
                   value={avatarUrl}
                   onChange={(e) => setAvatarUrl(e.target.value)}
-                  placeholder="/blog/wp-content/uploads/... or https://..."
+                  placeholder="Select or paste an avatar image path..."
                   className={inputClass}
                 />
                 <div className="flex items-center gap-2">

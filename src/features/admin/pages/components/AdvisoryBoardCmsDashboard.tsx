@@ -332,7 +332,7 @@ export function AdvisoryBoardCmsDashboard({ initialData }: AdvisoryBoardCmsDashb
                 label="Portrait Image URL"
                 value={member.image || ""}
                 onChange={(url: string) => handleUpdateMember(idx, "image", url)}
-                placeholder="https://geetauniversity.edu.in/uploads/all/.../photo.jpg"
+                placeholder="Select or paste a member portrait path..."
               />
             </div>
           ))}

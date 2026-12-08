@@ -35,6 +35,7 @@ export interface MediaLibraryResponse {
   totalCount: number;
   page: number;
   totalPages: number;
+  directories?: string[];
   error?: string;
   correlationId?: string;
 }
@@ -83,6 +84,7 @@ export async function uploadCmsAssetAction(formData: FormData): Promise<UploadCm
     });
 
     if (result.success) {
+      resetCatalogCache();
       revalidatePath("/admin/media");
     }
 
@@ -122,18 +124,20 @@ export async function checkMediaUsageAction(url: string): Promise<{
 
 import {
   queryUnifiedMediaCatalog,
+  resetCatalogCache,
   type MediaCategory,
 } from "@/server/services/unifiedMediaCatalog";
 
 /**
  * Server action to fetch media library items for the unified picker.
- * Uses the single shared unified catalog across Aiven MySQL records and public assets.
+ * Uses the single shared unified catalog across MariaDB records and public assets.
  */
 export async function getMediaLibraryItemsAction(
   query: string = "",
   kind: "ALL" | "IMAGE" | "PDF" | "VIDEO" = "ALL",
   page: number = 1,
-  pageSize: number = 24
+  pageSize: number = 24,
+  directory: string = ""
 ): Promise<MediaLibraryResponse> {
   try {
     await requireAdminSession();
@@ -144,6 +148,7 @@ export async function getMediaLibraryItemsAction(
     const result = await queryUnifiedMediaCatalog({
       query,
       category,
+      directory: directory && directory !== "ALL" ? directory : undefined,
       page,
       pageSize,
     });
@@ -166,6 +171,7 @@ export async function getMediaLibraryItemsAction(
       totalCount: result.totalCount,
       page: result.page,
       totalPages: result.totalPages,
+      directories: result.directories,
     };
   } catch (error: unknown) {
     const correlationId = serverLogger.error("Failed to load media assets", error, {

@@ -1178,7 +1178,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                   onChange={(url) => setSeoForm((prev) => ({ ...prev, ogImage: url }))}
                   contentArea="seo"
                   section="og"
-                  placeholder="/images/og-share.webp"
+                  placeholder="Select or paste an Open Graph image path..."
                 />
               </div>
             </div>
