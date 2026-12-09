@@ -287,6 +287,25 @@ export const PROGRAM_SECTIONS_CONFIG: ProgramSectionConfigItem[] = [
       return { status: "Not Configured", detail: "No SEO metadata configured" };
     },
   },
+  {
+    id: "externalEmbed",
+    title: "Collaboration Embed & Ecosystem",
+    shortTitle: "Collaboration Embed",
+    description: "Partner microsite iframe configuration and Legacy & Ecosystem block (used on collaboration pages like NIAT).",
+    iconName: "Globe",
+    category: "advanced",
+    isAdvanced: true,
+    checkCompleteness: (_program, overview) => {
+      const ee = overview.externalEmbed || {};
+      if (ee.enabled && ee.embedUrl) {
+        return { status: "Complete" };
+      }
+      if (ee.embedUrl) {
+        return { status: "Partial", detail: "Embed disabled or missing URL" };
+      }
+      return { status: "Not Configured", detail: "Standard course template active" };
+    },
+  },
 ];
 
 /**

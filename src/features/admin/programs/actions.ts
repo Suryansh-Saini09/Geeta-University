@@ -28,6 +28,7 @@ import {
   programFaqSectionSchema,
   programCtaSectionSchema,
   programSeoSectionSchema,
+  programExternalEmbedSectionSchema,
 } from "@/validations/programSection";
 
 export async function createProgramAction(formData: FormData) {
@@ -526,6 +527,19 @@ export async function updateProgramSectionAction(formData: FormData) {
         });
         seoIdToUpdate = newSeo.id;
       }
+      break;
+    }
+
+    case "externalEmbed": {
+      const parsed = programExternalEmbedSectionSchema.safeParse(sectionPayload);
+      if (!parsed.success) {
+        const msg = parsed.error.issues[0]?.message ?? "Invalid collaboration embed settings";
+        redirect(`/admin/programs/${id}/edit?section=${section}&error=${encodeURIComponent(msg)}`);
+      }
+      updatedOverview.externalEmbed = {
+        ...(updatedOverview.externalEmbed || {}),
+        ...parsed.data,
+      };
       break;
     }
 

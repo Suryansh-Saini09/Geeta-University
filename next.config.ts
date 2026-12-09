@@ -215,7 +215,7 @@ const nextConfig: NextConfig = {
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https://images.unsplash.com https://geetauniversity.edu.in https://spbsb.vercel.app https://i.ytimg.com https://img.youtube.com https://enrolyx.in https://*.enrolyx.in",
       "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://enrolyx.in https://*.enrolyx.in",
-      "frame-src 'self' https://enrolyx.in https://*.enrolyx.in https://v093rne98r.in6.widgets.nopaperforms.com https://widgets.in6.nopaperforms.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
+      "frame-src 'self' https://enrolyx.in https://*.enrolyx.in https://v093rne98r.in6.widgets.nopaperforms.com https://widgets.in6.nopaperforms.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://www.niatindia.com https://niatindia.com https://*.niatindia.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self' https://script.google.com https://enrolyx.in https://*.enrolyx.in",
@@ -350,10 +350,6 @@ const nextConfig: NextConfig = {
       [
         "/programs/school-of-commerce-and-business-management/mba-executive",
         "/programs/school-of-commerce-and-business-management",
-      ],
-      [
-        "/programs/school-of-computer-science-and-engineering/niat-upskilling",
-        "/programs/school-of-computer-science-and-engineering",
       ],
 
       // 3. Ph.D. programs -> canonical root /<phd-slug> URLs

@@ -30,6 +30,7 @@ import { TestimonialsSectionEditor } from "./TestimonialsSectionEditor";
 import { FaqSectionEditor } from "./FaqSectionEditor";
 import { CtaSectionEditor } from "./CtaSectionEditor";
 import { SeoSectionEditor } from "./SeoSectionEditor";
+import { ExternalEmbedSectionEditor } from "./ExternalEmbedSectionEditor";
 import { ProgramFields, ProgramPublishingPanel } from "./ProgramFormFields";
 import { updateProgramAction } from "@/features/admin/programs/actions";
 import {
@@ -225,6 +226,13 @@ export function ProgramContentManager({
   // Filtered sections for View B catalog
   const filteredContentSections = useMemo(() => {
     return PROGRAM_SECTIONS_CONFIG.filter((section) => {
+      if (
+        section.id === "externalEmbed" &&
+        !overview.externalEmbed?.embedUrl &&
+        program.slug !== "niat-upskilling"
+      ) {
+        return false;
+      }
       // Category filter
       if (selectedCategory !== "ALL" && section.category !== selectedCategory) {
         return false;
@@ -767,6 +775,16 @@ export function ProgramContentManager({
                     : undefined)
                 }
                 mediaAssets={mediaAssets}
+                saved={saved}
+                error={error}
+              />
+            )}
+
+            {activeSection === "externalEmbed" && (
+              <ExternalEmbedSectionEditor
+                programId={program.id}
+                programName={program.name}
+                externalEmbedData={overview.externalEmbed}
                 saved={saved}
                 error={error}
               />

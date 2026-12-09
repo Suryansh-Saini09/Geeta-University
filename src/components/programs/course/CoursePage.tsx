@@ -7,6 +7,8 @@ import CourseHero from "./CourseHero";
 import CourseQuickInfo from "./CourseQuickInfo";
 import CourseMainSection from "./CourseMainSection";
 import CourseSharedSections from "./CourseSharedSections";
+import { NiatExternalEmbed } from "./NiatExternalEmbed";
+import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 
 interface CoursePageProps {
   course: CoursePageData;
@@ -16,6 +18,50 @@ interface CoursePageProps {
 export default function CoursePage({ course, school }: CoursePageProps) {
   const schoolName =
     school?.name || school?.shortName || "Geeta University";
+
+  if (course.externalEmbed?.enabled && course.externalEmbed.embedUrl) {
+    const faqJsonLd =
+      course.faqs && course.faqs.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: course.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+            })),
+          }
+        : null;
+
+    return (
+      <main className="min-h-screen overflow-x-hidden bg-white text-[#1A1A2E]">
+        {faqJsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        ) : null}
+
+        <h1 className="sr-only">
+          {course.hero?.title || course.quickInfo?.program || course.seo?.title}
+        </h1>
+
+        <NiatExternalEmbed
+          embedUrl={course.externalEmbed.embedUrl}
+          title={course.externalEmbed.title}
+          minHeight={course.externalEmbed.minHeight}
+        />
+
+        <LegacyEcosystem
+          id="legacy-ecosystem"
+          data={course.externalEmbed.legacyEcosystem}
+        />
+      </main>
+    );
+  }
 
   return (
     <main

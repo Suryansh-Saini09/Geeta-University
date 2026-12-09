@@ -327,6 +327,21 @@ export interface NestedListSection {
   items: NestedListItem[];
 }
 
+export interface CourseExternalEmbed {
+  enabled?: boolean;
+  embedUrl: string;
+  title: string;
+  minHeight?: number;
+  legacyEcosystem?: {
+    heading?: string;
+    contextText?: string;
+    description?: string;
+    items?: Array<{ name: string; detail: string; color: string }>;
+    footerText?: string;
+    image?: string;
+  };
+}
+
 export interface CoursePageData {
   id: string;
   schoolSlug: string;
@@ -363,4 +378,5 @@ export interface CoursePageData {
   facultyProfilesTable?: FacultyResearchProfilesData;
   whatWeOffer?: NestedListSection;
   additionalStrengths?: NestedListSection;
+  externalEmbed?: CourseExternalEmbed;
 }
