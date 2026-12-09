@@ -50,6 +50,7 @@ import { bcaAIML } from "@/data/programs/courses/computer-science-and-engineerin
 import { bcaCyberSecurity } from "@/data/programs/courses/computer-science-and-engineering/bca-cyber-security";
 import { bcaDataScienceAndBusinessAnalytics } from "@/data/programs/courses/computer-science-and-engineering/bca-data-science-and-business-analytics";
 import { mtechCse } from "@/data/programs/courses/computer-science-and-engineering/mtech-cse";
+import { niatUpskilling } from "@/data/programs/courses/computer-science-and-engineering/niat-upskilling";
 import { mca } from "@/data/programs/courses/computer-science-and-engineering/mca";
 import { phdComputerApplication } from "@/data/programs/courses/computer-science-and-engineering/phd-computer-application";
 import { phdComputerScience } from "@/data/programs/courses/computer-science-and-engineering/phd-computer-science";
@@ -112,6 +113,7 @@ export const courses: CoursePageData[] = [
   bcaCyberSecurity,
   bcaDataScienceAndBusinessAnalytics,
   mtechCse,
+  niatUpskilling,
   mca,
   phdComputerApplication,
   phdComputerScience,
@@ -324,6 +326,7 @@ export function transformProgramToCoursePageData(
     facultyProfilesTable: overviewData.facultyProfilesTable,
     whatWeOffer: overviewData.whatWeOffer,
     additionalStrengths: overviewData.additionalStrengths,
+    externalEmbed: overviewData.externalEmbed,
   };
 }
 

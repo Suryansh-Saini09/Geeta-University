@@ -168,3 +168,28 @@ export const programSeoSectionSchema = z.object({
   canonical: z.string().trim().optional(),
   ogImage: z.string().trim().optional(),
 });
+
+export const programExternalEmbedSectionSchema = z.object({
+  enabled: z.boolean().optional(),
+  embedUrl: z.string().trim().url("Valid embed URL is required"),
+  title: z.string().trim().optional(),
+  minHeight: z.number().int().min(600).max(18000).optional(),
+  legacyEcosystem: z
+    .object({
+      heading: z.string().trim().optional(),
+      contextText: z.string().trim().optional(),
+      description: z.string().trim().optional(),
+      footerText: z.string().trim().optional(),
+      image: z.string().trim().optional(),
+      items: z
+        .array(
+          z.object({
+            name: z.string().trim().min(1),
+            detail: z.string().trim(),
+            color: z.string().trim(),
+          })
+        )
+        .optional(),
+    })
+    .optional(),
+});

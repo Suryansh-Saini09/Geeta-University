@@ -2214,6 +2214,9 @@
   "/bsc-psycho.jpeg": [
     "src/data/programs/courses/humanities/bsc-psychology.ts"
   ],
+  "/btech-cse-niat.webp": [
+    "src/data/programs/courses/computer-science-and-engineering/niat-upskilling.ts"
+  ],
   "/btech-cyber.jpg": [
     "src/data/programs/courses/computer-science-and-engineering/btech-cyber-security.ts"
   ],
@@ -2255,6 +2258,7 @@
     "src/data/disclaimerData.ts",
     "src/data/migratedInstitutionalPages.ts",
     "src/data/privacyPolicyData.ts",
+    "src/data/programs/courses/computer-science-and-engineering/niat-upskilling.ts",
     "src/data/programs/schools/healthSciences.ts",
     "src/data/programs/schools/law.ts",
     "src/data/programs/schools/nursing.ts",
@@ -2264,6 +2268,7 @@
     "src/data/termsAndConditionsData.ts",
     "src/features/admin/pages/components/AboutCmsDashboard.tsx",
     "src/features/admin/pages/components/HomeCmsDashboard.tsx",
+    "src/features/admin/programs/components/ExternalEmbedSectionEditor.tsx",
     "src/lib/socialLinks.ts",
     "src/server/media/cmsUploadService.ts",
     "src/server/services/unifiedMediaCatalog.ts"

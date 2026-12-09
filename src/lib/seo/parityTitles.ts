@@ -91,6 +91,7 @@ export const EXACT_PARITY_TITLES: Record<string, string> = {
   "/programs/school-of-computer-science-and-engineering/btech-quantum-computing": "B.Tech CSE in Quantum Computing Degree in Delhi & Haryana",
   "/programs/school-of-computer-science-and-engineering/mca": "Best MCA Colleges in Delhi NCR, India | Admissions Open 2026",
   "/programs/school-of-computer-science-and-engineering/mtech-cse": "M.Tech CSE Course | Best Engg College in Haryana & Delhi NCR",
+  "/programs/school-of-computer-science-and-engineering/niat-upskilling": "B.Tech CSE with NIAT Upskilling | Industry-Ready Tech Program",
   "/programs/school-of-hospitality-and-hotel-management/diploma-in-hotel-management": "Diploma in Hotel Management (Residential Program)",
   "/programs/school-of-humanities-and-social-science/ba-economics": "Get a Bachelor’s Degree in Economics | Geeta University",
   "/programs/school-of-humanities-and-social-science/ba-political-science": "Study BA Political Science | Top College in India | GU",
