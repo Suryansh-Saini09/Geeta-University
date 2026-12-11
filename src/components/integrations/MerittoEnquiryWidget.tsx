@@ -41,12 +41,28 @@ export default function MerittoEnquiryWidget({
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [retryCount, setRetryCount] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [scrollState, setScrollState] = useState({
     isScrollable: false,
     canScrollDown: false,
   });
 
-  const isUnbounded = maxHeight === "none";
+  const hasMaxHeight = maxHeight !== "none";
+  const isBounded = hasMaxHeight && isDesktop;
+
+  // Keep inline/embedded forms completely static without inner scroll on mobile/tablet (< 1024px)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const updateBreakpoint = () => setIsDesktop(mediaQuery.matches);
+    updateBreakpoint();
+
+    mediaQuery.addEventListener("change", updateBreakpoint);
+    return () => {
+      mediaQuery.removeEventListener("change", updateBreakpoint);
+    };
+  }, []);
 
   // Helper: check if widget has injected content
   const checkWidgetReady = useCallback(() => {
@@ -156,9 +172,9 @@ export default function MerittoEnquiryWidget({
     }
   }, [pathname, checkWidgetReady, injectScript]);
 
-  // Track whether the form overflows so we can manage direct scroll & bottom fade cue
+  // Track whether the form overflows on desktop so we can manage direct scroll & bottom fade cue
   useEffect(() => {
-    if (typeof window === "undefined" || status !== "ready" || isUnbounded) {
+    if (typeof window === "undefined" || status !== "ready" || !isBounded) {
       setScrollState({ isScrollable: false, canScrollDown: false });
       return;
     }
@@ -194,11 +210,11 @@ export default function MerittoEnquiryWidget({
       scrollEl.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-  }, [status, maxHeight, isUnbounded]);
+  }, [status, maxHeight, isBounded]);
 
-  // Direct wheel scrolling on the form; hands scroll back to the page at top/bottom edges
+  // Direct wheel scrolling on the form on desktop; hands scroll back to the page at top/bottom edges
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (isUnbounded || !scrollState.isScrollable) return;
+    if (!isBounded || !scrollState.isScrollable) return;
     const el = e.currentTarget;
     const atTop = el.scrollTop <= 0 && e.deltaY < 0;
     const atBottom =
@@ -225,6 +241,22 @@ export default function MerittoEnquiryWidget({
           display: none !important;
           width: 0 !important;
           height: 0 !important;
+        }
+        @media (min-width: 1024px) {
+          .enrolyx-scroll-area[data-bounded="true"] {
+            max-height: var(--enrolyx-max-height);
+            -webkit-overflow-scrolling: touch;
+          }
+        }
+        @media (max-width: 1023px) {
+          .enrolyx-scroll-area {
+            max-height: none !important;
+            height: auto !important;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+            overscroll-behavior: auto !important;
+            -webkit-overflow-scrolling: auto !important;
+          }
         }
       `}</style>
 
@@ -302,17 +334,21 @@ export default function MerittoEnquiryWidget({
       <div className={`relative w-full ${status === "ready" ? "block" : "hidden"}`}>
         <div
           ref={scrollRef}
-          data-lenis-prevent={!isUnbounded && scrollState.isScrollable ? "" : undefined}
+          data-bounded={hasMaxHeight ? "true" : undefined}
+          data-lenis-prevent={isBounded && scrollState.isScrollable ? "" : undefined}
           onWheel={handleWheel}
-          className={`iframe-container-inner enrolyx-scroll-area w-full max-w-full box-border overflow-x-hidden touch-pan-y ${
-            isUnbounded ? "overflow-y-visible" : "overflow-y-auto overscroll-contain"
+          className={`iframe-container-inner enrolyx-scroll-area w-full max-w-full box-border ${
+            hasMaxHeight
+              ? "overflow-x-clip overflow-y-visible lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain lg:touch-pan-y"
+              : "overflow-x-clip overflow-y-visible"
           }`}
-          style={{
-            height: "auto",
-            maxHeight: isUnbounded ? undefined : maxHeight,
-            WebkitOverflowScrolling: "touch",
-            boxSizing: "border-box",
-          }}
+          style={
+            {
+              height: "auto",
+              boxSizing: "border-box",
+              ...(hasMaxHeight ? { "--enrolyx-max-height": maxHeight } : {}),
+            } as React.CSSProperties
+          }
         >
           <div
             ref={containerRef}
@@ -323,8 +359,8 @@ export default function MerittoEnquiryWidget({
           />
         </div>
 
-        {/* Subtle bottom fade when more fields exist below; disappears at the bottom */}
-        {!isUnbounded && scrollState.canScrollDown && (
+        {/* Subtle bottom fade when more fields exist below on desktop; disappears at the bottom */}
+        {isBounded && scrollState.canScrollDown && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-2xl bg-gradient-to-t from-white via-white/75 to-transparent"

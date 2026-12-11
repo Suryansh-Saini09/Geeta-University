@@ -202,7 +202,7 @@ export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {
 
           {/* Right Column: Enquiry Form Card */}
           <div id="enquire" className="lg:col-span-5 xl:col-span-5">
-            <div className="sticky top-24 rounded-[24px] border border-[#CBD5E1] bg-white p-6 sm:p-8 shadow-[0_10px_35px_rgba(10,31,68,0.08)]">
+            <div className="static lg:sticky lg:top-24 rounded-[24px] border border-[#CBD5E1] bg-white p-6 sm:p-8 shadow-[0_10px_35px_rgba(10,31,68,0.08)]">
               <div className="mb-6 text-center border-b border-[#F1F5F9] pb-4">
                 <h3 className="font-serif text-[26px] sm:text-[30px] font-black text-[#0A1F44] leading-tight">
                   Enquire Now

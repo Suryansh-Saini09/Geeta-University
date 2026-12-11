@@ -25,7 +25,7 @@ export async function generateMetadata() {
 }
 
 export default async function PlacementsPage() {
-  const { sections, seo } = await getPublishedPlacementsPage();
+  const { sections, recruiters, seo } = await getPublishedPlacementsPage();
 
-  return <PlacementsClientPage sections={sections} seo={seo} />;
+  return <PlacementsClientPage sections={sections} recruiters={recruiters} seo={seo} />;
 }

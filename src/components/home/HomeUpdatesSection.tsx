@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   eventUpdates,
   placementUpdates,
   type HomeUpdate,
 } from "@/data/homeUpdates";
+
+const MOBILE_INITIAL_COUNT = 5;
 
 interface UpdateColumnProps {
   title: string;
@@ -24,8 +27,25 @@ function UpdateColumn({
   const startYRef = useRef(0);
   const scrollTopStartRef = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
+  // Use static non-scrolling list on mobile/tablet (< 1024px); keep auto-scroll ticker on desktop
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const updateBreakpoint = () => setIsDesktop(mediaQuery.matches);
+    updateBreakpoint();
+
+    mediaQuery.addEventListener("change", updateBreakpoint);
+    return () => {
+      mediaQuery.removeEventListener("change", updateBreakpoint);
+    };
+  }, []);
 
   useEffect(() => {
+    if (!isDesktop) return;
     const el = scrollRef.current;
     if (!el) return;
 
@@ -67,10 +87,12 @@ function UpdateColumn({
       clearTimeout(timer);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [isDesktop]);
 
-  // Global mousemove and mouseup listeners for smooth dragging anywhere
+  // Global mousemove and mouseup listeners for smooth dragging anywhere on desktop
   useEffect(() => {
+    if (!isDesktop) return;
+
     const handleGlobalMouseMove = (e: MouseEvent) => {
       if (!isDraggingRef.current) return;
       const el = scrollRef.current;
@@ -90,10 +112,12 @@ function UpdateColumn({
     window.addEventListener("mouseup", handleGlobalMouseUp);
 
     return () => {
+      isDraggingRef.current = false;
+      setIsDragging(false);
       window.removeEventListener("mousemove", handleGlobalMouseMove);
       window.removeEventListener("mouseup", handleGlobalMouseUp);
     };
-  }, []);
+  }, [isDesktop]);
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -152,11 +176,14 @@ function UpdateColumn({
     scrollTopStartRef.current = el.scrollTop;
   };
 
+  const mobileUpdates = showAllMobile ? updates : updates.slice(0, MOBILE_INITIAL_COUNT);
+  const hasMoreMobile = updates.length > MOBILE_INITIAL_COUNT;
+
   return (
     <div
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="updates-column overflow-hidden rounded-3xl border border-[#D9E2EC] bg-white shadow-xl"
+      onMouseEnter={isDesktop ? handleMouseEnter : undefined}
+      onMouseLeave={isDesktop ? handleMouseLeave : undefined}
+      className="updates-column overflow-clip lg:overflow-hidden rounded-3xl border border-[#D9E2EC] bg-white shadow-xl"
     >
       {/* Header */}
       <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-6 sm:px-8">
@@ -167,70 +194,105 @@ function UpdateColumn({
         </div>
       </div>
 
-      {/* Scrolling viewport */}
-      <div className="relative h-[500px] overflow-hidden bg-white">
-        {/* Top fade */}
-        <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 h-16 bg-gradient-to-b from-white via-white/80 to-transparent" />
+      {!isDesktop ? (
+        /* Mobile / Tablet (< 1024px): Static list with no inner scroll */
+        <div className="bg-white">
+          <div className="updates-list [&>article:last-child]:border-b-0">
+            {mobileUpdates.map((update, index) => (
+              <UpdateItem
+                key={`mobile-${update.title}-${index}`}
+                update={update}
+                accent={accent}
+                isLast={index === mobileUpdates.length - 1}
+              />
+            ))}
+          </div>
 
-        {/* Bottom fade */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
-
-        {/* Scrollable Container with hidden scrollbar and Lenis-prevent */}
-        <div
-          ref={scrollRef}
-          data-lenis-prevent="true"
-          data-lenis-prevent-wheel="true"
-          data-lenis-prevent-touch="true"
-          onScroll={handleScroll}
-          onWheel={handleWheel}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onMouseDown={handleMouseDown}
-          className={`h-full overflow-y-auto overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
-            isDragging ? "cursor-grabbing select-none" : "cursor-grab"
-          }`}
-        >
-          {/* Animated track with 3 copies for seamless bi-directional scroll */}
-          <div className="updates-track pointer-events-auto">
-            {/* COPY 1 */}
-            <div className="updates-list">
-              {updates.map((update, index) => (
-                <UpdateItem
-                  key={`copy1-${update.title}-${index}`}
-                  update={update}
-                  accent={accent}
-                  isLast={index === updates.length - 1}
+          {hasMoreMobile && (
+            <div className="border-t border-[#E2E8F0] bg-[#F8FAFC]/70 px-6 py-4 text-center sm:px-8">
+              <button
+                type="button"
+                onClick={() => setShowAllMobile((prev) => !prev)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D9E2EC] bg-white px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#06355F] shadow-xs transition-colors hover:border-[#F28C18] hover:text-[#F28C18]"
+              >
+                <span>
+                  {showAllMobile ? "Show Less" : `View All (${updates.length})`}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    showAllMobile ? "rotate-180" : ""
+                  }`}
                 />
-              ))}
+              </button>
             </div>
+          )}
+        </div>
+      ) : (
+        /* Desktop (>= 1024px): Infinite scrolling ticker viewport */
+        <div className="relative h-[500px] overflow-hidden bg-white">
+          {/* Top fade */}
+          <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 h-16 bg-gradient-to-b from-white via-white/80 to-transparent" />
 
-            {/* COPY 2 */}
-            <div className="updates-list">
-              {updates.map((update, index) => (
-                <UpdateItem
-                  key={`copy2-${update.title}-${index}`}
-                  update={update}
-                  accent={accent}
-                  isLast={index === updates.length - 1}
-                />
-              ))}
-            </div>
+          {/* Bottom fade */}
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-20 bg-gradient-to-t from-white via-white/80 to-transparent" />
 
-            {/* COPY 3 */}
-            <div className="updates-list">
-              {updates.map((update, index) => (
-                <UpdateItem
-                  key={`copy3-${update.title}-${index}`}
-                  update={update}
-                  accent={accent}
-                  isLast={index === updates.length - 1}
-                />
-              ))}
+          {/* Scrollable Container with hidden scrollbar and Lenis-prevent */}
+          <div
+            ref={scrollRef}
+            data-lenis-prevent="true"
+            data-lenis-prevent-wheel="true"
+            data-lenis-prevent-touch="true"
+            onScroll={handleScroll}
+            onWheel={handleWheel}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseDown={handleMouseDown}
+            className={`h-full overflow-y-auto overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+              isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+            }`}
+          >
+            {/* Animated track with 3 copies for seamless bi-directional scroll */}
+            <div className="updates-track pointer-events-auto">
+              {/* COPY 1 */}
+              <div className="updates-list">
+                {updates.map((update, index) => (
+                  <UpdateItem
+                    key={`copy1-${update.title}-${index}`}
+                    update={update}
+                    accent={accent}
+                    isLast={index === updates.length - 1}
+                  />
+                ))}
+              </div>
+
+              {/* COPY 2 */}
+              <div className="updates-list">
+                {updates.map((update, index) => (
+                  <UpdateItem
+                    key={`copy2-${update.title}-${index}`}
+                    update={update}
+                    accent={accent}
+                    isLast={index === updates.length - 1}
+                  />
+                ))}
+              </div>
+
+              {/* COPY 3 */}
+              <div className="updates-list">
+                {updates.map((update, index) => (
+                  <UpdateItem
+                    key={`copy3-${update.title}-${index}`}
+                    update={update}
+                    accent={accent}
+                    isLast={index === updates.length - 1}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
