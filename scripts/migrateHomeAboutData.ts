@@ -273,10 +273,8 @@ async function main() {
         primaryCtaUrl: "/about",
         secondaryCtaLabel: "Campus Tour",
         secondaryCtaUrl: "https://www.youtube.com/embed/arnFS6rf454",
-        heroDroneShots: [
-          "/videos/hero_drone_shot1.webm",
-          "/videos/hero_drone_shot2.webm",
-        ],
+        heroDroneShots: ["/videos/drone%20shot%202.mp4"],
+        mobileHeroVideo: "/videos/drone%20shot.mp4",
         posterImage: "/about/campus.webp",
       },
       sortOrder: 1,

@@ -7,12 +7,25 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 
 /* =========================================================
-   HERO BACKGROUND DRONE SHOTS
+   HERO BACKGROUND DRONE SHOTS (16:9 DESKTOP + 9:16 MOBILE)
 ========================================================= */
-const HERO_DRONE_SHOTS = [
+const DESKTOP_HERO_VIDEO = "/videos/drone%20shot%202.mp4";
+const MOBILE_HERO_VIDEO = "/videos/drone%20shot.mp4";
+const LEGACY_HERO_DRONE_SHOTS = new Set([
   "/videos/hero_drone_shot1.webm",
   "/videos/hero_drone_shot2.webm",
-];
+  "/hero_drone_shot1.webm",
+  "/hero_drone_shot2.webm",
+]);
+
+function getVideoMimeType(src: string): string | undefined {
+  const cleanSrc = src.split("?")[0].split("#")[0].toLowerCase();
+  if (cleanSrc.endsWith(".mp4")) return "video/mp4";
+  if (cleanSrc.endsWith(".webm")) return "video/webm";
+  if (cleanSrc.endsWith(".mov")) return "video/quicktime";
+  if (cleanSrc.endsWith(".m4v")) return "video/x-m4v";
+  return undefined;
+}
 
 /* =========================================================
    ANIMATION VARIANTS
@@ -58,6 +71,8 @@ interface HomeHeroSectionProps {
     secondaryCtaUrl?: string;
     posterImage?: string;
     heroDroneShots?: string[];
+    desktopHeroVideo?: string;
+    mobileHeroVideo?: string;
   } | null;
 }
 
@@ -66,9 +81,31 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [nextVideoPreload, setNextVideoPreload] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [viewportMode, setViewportMode] = useState<"desktop" | "mobile" | null>(null);
+  const [readySrc, setReadySrc] = useState<string | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  const droneShots = data?.heroDroneShots?.length ? data.heroDroneShots : HERO_DRONE_SHOTS;
+  const configuredShots = (data?.heroDroneShots || [])
+    .map((src) => src.trim())
+    .filter(Boolean);
+  const customDesktopShots = configuredShots.filter(
+    (src) => !LEGACY_HERO_DRONE_SHOTS.has(src)
+  );
+  const desktopShots = data?.desktopHeroVideo?.trim()
+    ? [data.desktopHeroVideo.trim()]
+    : customDesktopShots.length > 0
+      ? customDesktopShots
+      : [DESKTOP_HERO_VIDEO];
+  const mobileVideo = data?.mobileHeroVideo?.trim() || MOBILE_HERO_VIDEO;
+
+  const activeShots =
+    viewportMode === "mobile"
+      ? [mobileVideo]
+      : viewportMode === "desktop"
+        ? desktopShots
+        : [];
+  const isSingleVideo = activeShots.length === 1;
+
   const poster = data?.posterImage || "/about/campus.webp";
   const headline = data?.headline || "Empowering Minds.";
   const highlightedHeadline = data?.highlightedHeadline || "Transforming Futures.";
@@ -80,6 +117,25 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   const primaryUrl = data?.primaryCtaUrl === "/about" ? "/about-us" : (data?.primaryCtaUrl || "/about-us");
   const secondaryLabel = data?.secondaryCtaLabel || "Campus Tour";
   const secondaryUrl = data?.secondaryCtaUrl || "https://www.youtube.com/embed/arnFS6rf454";
+
+  // Select 9:16 mobile video (< 768px) vs 16:9 desktop video (>= 768px)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateViewport = () => {
+      setViewportMode(mediaQuery.matches ? "mobile" : "desktop");
+      setActiveVideoIndex(0);
+      setNextVideoPreload(false);
+      setReadySrc(null);
+    };
+    updateViewport();
+
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => {
+      mediaQuery.removeEventListener("change", updateViewport);
+    };
+  }, []);
 
   // Defer video loading until after initial critical render, LCP image paint, and hydration
   useEffect(() => {
@@ -96,46 +152,54 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
       return;
     }
 
-    // On mobile devices (<768px), retain the crisp LCP poster to protect cellular bandwidth and CPU
-    if (window.innerWidth < 768) {
-      return;
-    }
-
     // Defer loading video source to browser idle time or after critical path
     if ("requestIdleCallback" in window) {
       const handle = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
         () => setShouldLoadVideo(true),
-        { timeout: 2000 }
+        { timeout: 1500 }
       );
       return () => {
         (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(handle);
       };
     } else {
-      const timer = setTimeout(() => setShouldLoadVideo(true), 1200);
+      const timer = setTimeout(() => setShouldLoadVideo(true), 600);
       return () => clearTimeout(timer);
     }
   }, []);
 
+  const activeVideoSrc = activeShots[activeVideoIndex] || null;
+
   // Autoplay active video safely once video source is attached
   useEffect(() => {
-    if (!shouldLoadVideo) return;
+    if (!shouldLoadVideo || !viewportMode || !activeVideoSrc) return;
     const currentVideo = videoRefs.current[activeVideoIndex];
     if (currentVideo) {
-      currentVideo.play().catch(() => {
-        // Fallback gracefully if browser restricts autoplay
-      });
+      currentVideo.muted = true;
+      currentVideo.defaultMuted = true;
+      if (currentVideo.readyState >= 2) {
+        setReadySrc(activeVideoSrc);
+      }
+      currentVideo
+        .play()
+        .then(() => {
+          setReadySrc(activeVideoSrc);
+        })
+        .catch(() => {
+          // Fallback gracefully if browser restricts autoplay
+        });
     }
-  }, [shouldLoadVideo, activeVideoIndex]);
+  }, [shouldLoadVideo, activeVideoIndex, viewportMode, activeVideoSrc]);
 
-  // Intelligent preloading & seamless crossfade transition
+  // Intelligent preloading & seamless crossfade transition (for multi-video playlists)
   const handleTimeUpdate = (index: number) => {
+    if (activeShots.length <= 1) return;
     const video = videoRefs.current[index];
     if (!video) return;
 
     // Preload next video metadata/stream when 3.5s remaining
     if (video.duration && video.duration - video.currentTime <= 3.5 && !nextVideoPreload) {
       setNextVideoPreload(true);
-      const nextIndex = (index + 1) % HERO_DRONE_SHOTS.length;
+      const nextIndex = (index + 1) % activeShots.length;
       const nextVideo = videoRefs.current[nextIndex];
       if (nextVideo && nextVideo.readyState < 2) {
         nextVideo.load();
@@ -145,9 +209,11 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
     // Trigger crossfade transition 1.0s before current video ends
     if (video.duration && video.duration - video.currentTime <= 1.0) {
       if (index === activeVideoIndex) {
-        const nextIndex = (index + 1) % HERO_DRONE_SHOTS.length;
+        const nextIndex = (index + 1) % activeShots.length;
         const nextVideo = videoRefs.current[nextIndex];
         if (nextVideo && nextVideo.paused) {
+          nextVideo.muted = true;
+          nextVideo.defaultMuted = true;
           nextVideo.currentTime = 0;
           nextVideo.play().catch(() => { });
           setActiveVideoIndex(nextIndex);
@@ -158,10 +224,13 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   };
 
   const handleVideoEnded = (index: number) => {
+    if (activeShots.length <= 1) return;
     if (index === activeVideoIndex) {
-      const nextIndex = (index + 1) % HERO_DRONE_SHOTS.length;
+      const nextIndex = (index + 1) % activeShots.length;
       const nextVideo = videoRefs.current[nextIndex];
       if (nextVideo) {
+        nextVideo.muted = true;
+        nextVideo.defaultMuted = true;
         nextVideo.currentTime = 0;
         nextVideo.play().catch(() => { });
       }
@@ -173,7 +242,7 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   return (
     <section className="relative flex min-h-[calc(100dvh-var(--navbar-height,118px))] flex-col justify-center overflow-hidden bg-[#0A1F44]">
       {/* =====================================================
-          CINEMATIC BACKGROUND VIDEO ARCHITECTURE (DUAL LOOP)
+          CINEMATIC BACKGROUND VIDEO ARCHITECTURE (16:9 DESKTOP / 9:16 MOBILE)
       ===================================================== */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         {/* Poster Fallback Image (Primary Homepage LCP) */}
@@ -188,28 +257,40 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
           unoptimized={Boolean(poster?.startsWith("http"))}
         />
 
-        {/* Dual Seamless Crossfading Drone Videos (Deferred to avoid blocking LCP & hydration) */}
-        {shouldLoadVideo && droneShots.map((src, index) => {
+        {/* Responsive Background Drone Video (Deferred to avoid blocking LCP & hydration) */}
+        {shouldLoadVideo && activeShots.map((src, index) => {
           const isCurrentActive = index === activeVideoIndex;
-          const isNextPreload = index === (activeVideoIndex + 1) % droneShots.length && nextVideoPreload;
+          const isNextPreload = !isSingleVideo && index === (activeVideoIndex + 1) % activeShots.length && nextVideoPreload;
           const shouldAttachSource = isCurrentActive || isNextPreload;
+          const isVisible = isCurrentActive && readySrc === src;
+          const mimeType = getVideoMimeType(src);
 
           return (
             <video
-              key={src}
+              key={`${viewportMode}-${src}`}
               ref={(el) => {
                 videoRefs.current[index] = el;
               }}
               autoPlay={index === 0}
+              loop={isSingleVideo}
               muted
               playsInline
               preload={isCurrentActive ? "auto" : isNextPreload ? "metadata" : "none"}
-              onTimeUpdate={() => handleTimeUpdate(index)}
-              onEnded={() => handleVideoEnded(index)}
-              className={`absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center scale-[1.02] transition-opacity duration-1000 ease-in-out ${index === activeVideoIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                }`}
+              onCanPlay={() => {
+                if (isCurrentActive) setReadySrc(src);
+              }}
+              onPlaying={() => {
+                if (isCurrentActive) setReadySrc(src);
+              }}
+              onTimeUpdate={isSingleVideo ? undefined : () => handleTimeUpdate(index)}
+              onEnded={isSingleVideo ? undefined : () => handleVideoEnded(index)}
+              className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.02] transition-opacity duration-700 ease-in-out ${
+                isVisible ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              }`}
             >
-              {shouldAttachSource && <source src={src} type="video/webm" />}
+              {shouldAttachSource && (
+                <source src={src} type={mimeType} />
+              )}
             </video>
           );
         })}

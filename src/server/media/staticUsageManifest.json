@@ -1375,10 +1375,14 @@
     "src/validations/footer.ts"
   ],
   "/academor.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/accenture_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
+  ],
+  "/accenture.png": [
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Access_to_and_Sharing_of_Sports_Facilities_Policy_SOP_Format.pdf": [
     "src/data/sdgData.ts"
@@ -1387,7 +1391,8 @@
     "src/data/programs/schools/hospitality.ts"
   ],
   "/ace.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/action-ind-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -1414,7 +1419,8 @@
     "src/validations/footer.ts"
   ],
   "/adobe_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/adv_excl.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -1479,10 +1485,12 @@
     "src/data/migratedInstitutionalPages.ts"
   ],
   "/aiman.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/aimil.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/aiml-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/btech-artificial-intelligence-and-machine-learning.ts"
@@ -1544,7 +1552,8 @@
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/alembic.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Alish-choudhary-testimonial.webp": [
     "src/data/programs/courses/commerce/bcom-international-accounting.ts"
@@ -1704,11 +1713,16 @@
   "/amarujala-01-09-2022.jpeg": [
     "src/data/geetaInNewsData.ts"
   ],
+  "/amazon_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/amazon_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/amazon.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/programs/schools/spBansalNew.ts",
     "src/data/recruiters.ts"
@@ -1852,7 +1866,8 @@
   ],
   "/apisero.png": [
     "src/components/programs/course/CourseCareerSection.tsx",
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/apollo.svg": [
     "src/data/programs/schools/healthSciences.ts",
@@ -1970,7 +1985,8 @@
   ],
   "/aws.svg": [
     "src/components/programs/TopRecruiters.tsx",
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/ayaz.png": [
     "src/data/programs/schools/law.ts"
@@ -2044,7 +2060,8 @@
   ],
   "/bajaj-capital.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/banner.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -2197,19 +2214,22 @@
   ],
   "/bluestar.png": [
     "src/components/programs/course/CourseCareerSection.tsx",
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Board-of-Management-(Reconstitution).pdf": [
     "src/validations/footer.ts"
   ],
   "/bolt.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/bonfire.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/bosch_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/bsc-psycho.jpeg": [
     "src/data/programs/courses/humanities/bsc-psychology.ts"
@@ -2230,7 +2250,8 @@
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/cadila.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/cafeteria.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -2276,10 +2297,15 @@
   "/campusLife.webp": [
     "src/components/programs/SPBLLifeGrid.tsx"
   ],
+  "/capgemini_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/capgemini_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/capgemini.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/programs/schools/computerScience.ts",
     "src/data/recruiters.ts"
@@ -2298,20 +2324,26 @@
     "src/data/industryIntegration.ts"
   ],
   "/centaur.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/central_park.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/recruiters.ts"
   ],
   "/central-park.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/centricity.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/ceph.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/CERTIFICATE-OF-EXCELLENCE.png": [
     "src/data/about.ts",
@@ -2337,10 +2369,12 @@
   ],
   "/chegg.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/chegg.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/chestha-testimonial.webp": [
     "src/data/programs/courses/pharmacy/b-pharmacy.ts"
@@ -2355,7 +2389,8 @@
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/cipla.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/cisco-logo-png-1-300x159.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -2365,13 +2400,15 @@
   ],
   "/cisco.svg": [
     "src/components/programs/TopRecruiters.tsx",
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/classroom.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/cloud-analogy.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/cloud-min-2048x1365.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -2910,6 +2947,14 @@
   "/drive-5.jpg": [
     "src/data/placements.ts"
   ],
+  "/drone shot 2.mp4": [
+    "src/components/home/HomeHeroSection.tsx",
+    "src/features/admin/pages/components/HomeCmsDashboard.tsx"
+  ],
+  "/drone shot.mp4": [
+    "src/components/home/HomeHeroSection.tsx",
+    "src/features/admin/pages/components/HomeCmsDashboard.tsx"
+  ],
   "/ds-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/btech-data-science-and-business-analytics.ts"
   ],
@@ -2950,7 +2995,8 @@
     "src/features/admin/pages/components/AboutCmsDashboard.tsx"
   ],
   "/edu_versity.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/educational-visit.webp": [
     "src/data/programs/schools/agriculture.ts"
@@ -3100,7 +3146,8 @@
     "src/validations/siteSettings.ts"
   ],
   "/fedex.svg": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/ffbb5f7b-675c-4bdd-b62a-2be6db377cf3-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -3112,7 +3159,8 @@
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/flipkart.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/folk-performance.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -3254,7 +3302,8 @@
   "/gemini-solutions.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Gender_Pay_Gap_Measurement_and_Monitoring_Procedure_GU-(2).pdf": [
     "src/data/sdgData.ts"
@@ -3263,7 +3312,8 @@
     "src/validations/footer.ts"
   ],
   "/genpact.svg": [
-    "src/data/programs/schools/computerScience.ts"
+    "src/data/programs/schools/computerScience.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Gita.webp": [
     "src/data/icnfprData.ts"
@@ -3276,7 +3326,8 @@
   ],
   "/github.svg": [
     "src/components/programs/TopRecruiters.tsx",
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/glenmark.svg": [
     "src/data/programs/schools/pharmacy.ts"
@@ -3351,7 +3402,8 @@
     "src/data/programs/schools/agriculture.ts"
   ],
   "/google_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/google-cloud-logo-300x169.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -3567,12 +3619,18 @@
     "src/data/programs/courses/commerce/bba-ai-data-analytics.ts"
   ],
   "/hawkins.png": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
+  "/hcl_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/hcl_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/hcl.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/recruiters.ts"
   ],
@@ -3581,7 +3639,8 @@
   ],
   "/hdfc-life.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Health_Outreach_and_Community_Health_Services_Policy_SOP_Format.pdf": [
     "src/data/sdgData.ts"
@@ -3593,12 +3652,10 @@
     "src/data/programs/schools/hospitality.ts"
   ],
   "/hero_drone_shot1.webm": [
-    "src/components/home/HomeHeroSection.tsx",
-    "src/features/admin/pages/components/HomeCmsDashboard.tsx"
+    "src/components/home/HomeHeroSection.tsx"
   ],
   "/hero_drone_shot2.webm": [
-    "src/components/home/HomeHeroSection.tsx",
-    "src/features/admin/pages/components/HomeCmsDashboard.tsx"
+    "src/components/home/HomeHeroSection.tsx"
   ],
   "/hero-bg.webp": [
     "src/app/careers/page.tsx",
@@ -3667,7 +3724,8 @@
   ],
   "/hike_education.png": [
     "src/components/programs/TopRecruiters.tsx",
-    "src/data/programs/schools/computerScience.ts"
+    "src/data/programs/schools/computerScience.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/hikeedu.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -3721,7 +3779,8 @@
     "src/data/programs/schools/hospitality.ts"
   ],
   "/hoping_minds.png": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Housekeeping-Lab-thumb.webp": [
     "src/data/programs/courses/hospitality/bsc-hotel-management.ts",
@@ -3730,7 +3789,12 @@
   "/how-to-reach-us.png": [
     "src/app/how-to-reach-us/page.tsx"
   ],
+  "/hp_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/hp.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/components/programs/course/CourseCareerSection.tsx",
     "src/data/recruiters.ts"
   ],
@@ -3820,11 +3884,16 @@
   "/hygiene.webp": [
     "src/data/migratedInstitutionalPages.ts"
   ],
+  "/ibm_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/ibm_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/ibm.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/recruiters.ts"
   ],
@@ -3912,7 +3981,8 @@
   ],
   "/indiamart.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Indu.webp": [
     "src/data/programs/courses/commerce/bba-ai-data-analytics.ts",
@@ -3928,7 +3998,8 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/indusind-bank.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/induslaw.svg": [
     "src/data/programs/schools/law.ts"
@@ -3936,10 +4007,15 @@
   "/Info-G-of-GU-NEXT-EXPORT.webp": [
     "src/components/how-to-reach-us/ReachInfographicSection.tsx"
   ],
+  "/infosys_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/infosys_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/infosys.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/recruiters.ts"
   ],
   "/infosys.svg": [
@@ -4015,7 +4091,8 @@
   "/jaro_education.png": [
     "src/components/programs/course/CourseCareerSection.tsx",
     "src/data/programs/schools/commerce.ts",
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/jaro-education.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
@@ -4060,7 +4137,8 @@
     "src/data/programs/schools/law.ts"
   ],
   "/jsw.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/just-agriculture.webp": [
     "src/data/industryIntegration.ts"
@@ -4073,7 +4151,8 @@
     "src/data/programs/schools/computerScience.ts"
   ],
   "/kalvium.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/kamakhya-tyagi_testimonial.webp": [
     "src/data/programs/courses/commerce/bba-banking-and-finance.ts"
@@ -4194,7 +4273,8 @@
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/learning-routes.svg": [
-    "src/data/programs/schools/computerScience.ts"
+    "src/data/programs/schools/computerScience.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/leela.svg": [
     "src/data/programs/schools/hospitality.ts"
@@ -4515,7 +4595,8 @@
   ],
   "/mcafee.png": [
     "src/components/programs/course/CourseCareerSection.tsx",
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/mcafee.svg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -4534,6 +4615,9 @@
   ],
   "/medha-tiwari.jpg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+  ],
+  "/mediology.png": [
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/meenu-gupta.webp": [
     "src/data/programs/schools/computerScience.ts"
@@ -4588,7 +4672,8 @@
     "src/data/migratedInstitutionalPages.ts"
   ],
   "/microsoft_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/microsoft-azure-skill-centre-banner.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -4686,6 +4771,9 @@
   ],
   "/Narendra-yadav-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/mtech-cse.ts"
+  ],
+  "/naukri.png": [
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Naveen-testimonial.webp": [
     "src/data/programs/schools/pharmacy.ts"
@@ -5432,7 +5520,8 @@
     "src/data/programs/schools/agriculture.ts"
   ],
   "/nvidia_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/o1-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -5447,7 +5536,8 @@
     "src/data/programs/schools/hospitality.ts"
   ],
   "/opkey.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/oracle_logo-300x93.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -5457,7 +5547,8 @@
   ],
   "/oracle.svg": [
     "src/components/programs/TopRecruiters.tsx",
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/ou-full.webp": [
     "src/data/programs/schools/pharmacy.ts"
@@ -5528,10 +5619,12 @@
   ],
   "/paytm.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/payu.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/peer-instruction.jpg": [
     "src/data/teachingLearningPractices.ts"
@@ -5654,7 +5747,12 @@
   "/phd-psyco.jpeg": [
     "src/data/programs/courses/humanities/phd-psychology.ts"
   ],
+  "/philips_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/philips.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/components/programs/course/CourseCareerSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/programs/schools/spBansalNew.ts",
@@ -5708,7 +5806,8 @@
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/planet-spark.png": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/plantica.webp": [
     "src/data/industryIntegration.ts"
@@ -5736,7 +5835,8 @@
   ],
   "/policybazaar.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Policymaker_and_Lawmaker_Outreach_Policy_SOP_Format.pdf": [
     "src/data/sdgData.ts"
@@ -5839,7 +5939,8 @@
   ],
   "/profunnel.svg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/prograd.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
@@ -5847,7 +5948,8 @@
     "src/data/programs/schools/commerce.ts",
     "src/data/programs/schools/computerScience.ts",
     "src/data/programs/schools/spBansalNew.ts",
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/Proposed-Fee-structure-for-2025-26.pdf": [
     "src/validations/footer.ts"
@@ -6212,7 +6314,8 @@
     "src/data/migratedInstitutionalPages.ts"
   ],
   "/redhat.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/reeva-dixit-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/bca-data-science-and-business-analytics.ts"
@@ -6346,7 +6449,8 @@
     "src/data/programs/schools/computerScience.ts"
   ],
   "/samsung_logo.png": [
-    "src/components/programs/course/CourseCareerSection.tsx"
+    "src/components/programs/course/CourseCareerSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/sangeeta.webp": [
     "src/data/programs/courses/commerce/bba-ai-data-analytics.ts",
@@ -6386,7 +6490,8 @@
     "src/data/programs/courses/commerce/mba-human-resource-management.ts"
   ],
   "/sap.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/saransh-full.webp": [
     "src/data/cuetData.ts",
@@ -6929,7 +7034,8 @@
     "src/data/programs/schools/agriculture.ts"
   ],
   "/synokem.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/taj.png": [
     "src/data/programs/schools/hospitality.ts"
@@ -6958,10 +7064,15 @@
   "/tarun-narwal-testimonial.webp": [
     "src/data/programs/courses/commerce/bcom.ts"
   ],
+  "/tcs_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/tcs_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
   "/tcs.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/recruiters.ts"
   ],
   "/tcs.svg": [
@@ -6973,7 +7084,12 @@
   "/teaching-practice-hero.webp": [
     "src/data/teachingLearningPractices.ts"
   ],
+  "/tech_mahindra_clean.png": [
+    "src/components/home/TopRecruitersSection.tsx",
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/tech_mahindra.png": [
+    "src/components/home/TopRecruitersSection.tsx",
     "src/data/programs/schools/commerce.ts",
     "src/data/recruiters.ts"
   ],
@@ -6984,7 +7100,8 @@
     "src/validations/footer.ts"
   ],
   "/tenhard_india.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/testi-bikas.jpg": [
     "src/data/internationalAdmissions.ts"
@@ -7050,7 +7167,8 @@
     "src/data/programs/schools/humanities.ts"
   ],
   "/thales.svg": [
-    "src/components/programs/TopRecruiters.tsx"
+    "src/components/programs/TopRecruiters.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/the-ranking.webp": [
     "src/data/programs/schools/spBansalNew.ts"
@@ -7082,7 +7200,8 @@
   ],
   "/ubiquiti.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/ubiqutti.png": [
     "src/data/recruiters.ts"
@@ -7121,7 +7240,8 @@
   ],
   "/upgrad.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/upl.png": [
     "src/data/programs/schools/agriculture.ts"
@@ -7177,7 +7297,8 @@
     "src/data/programs/courses/commerce/mba-supply-chain-management-and-logistics.ts"
   ],
   "/vardhman.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/vatan-kesari-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -7247,7 +7368,8 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/vivo.svg": [
-    "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+    "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/vlcc.svg": [
     "src/data/programs/schools/healthSciences.ts"
@@ -7879,6 +8001,9 @@
   "/wipro_logo.png": [
     "src/components/programs/course/CourseCareerSection.tsx"
   ],
+  "/wipro.png": [
+    "src/lib/recruiters/placementLogos.ts"
+  ],
   "/wonder-cement.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
@@ -7924,10 +8049,12 @@
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/zantac.webp": [
-    "src/data/recruiters.ts"
+    "src/data/recruiters.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ],
   "/zomato.png": [
     "src/data/programs/schools/commerce.ts",
-    "src/data/programs/schools/spBansalNew.ts"
+    "src/data/programs/schools/spBansalNew.ts",
+    "src/lib/recruiters/placementLogos.ts"
   ]
 }
