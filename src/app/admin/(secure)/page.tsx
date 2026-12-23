@@ -44,8 +44,13 @@ const quickShortcuts = [
   { title: "Inquiries & Submissions", href: "/admin/submissions", desc: "Review student applications and admission inquiries" },
 ];
 
+import { requireAdminSession } from "@/server/auth/session";
+import { hasPermission } from "@/server/auth/permissions";
+
 export default async function AdminDashboardPage() {
-  const stats = await getAdminDashboardStats();
+  const session = await requireAdminSession();
+  const canViewLogs = hasPermission(session.user.role, "viewAuditLogs");
+  const stats = await getAdminDashboardStats(canViewLogs);
 
   return (
     <div className="space-y-6 pb-12">
@@ -69,13 +74,13 @@ export default async function AdminDashboardPage() {
             <span>Public Website</span>
             <ExternalLink className="h-3 w-3 text-slate-400" />
           </Link>
-          <Link
+          {canViewLogs && <Link
             href="/admin/activity"
             className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 active:scale-[0.99] transition-all"
           >
             <Activity className="h-3.5 w-3.5" />
             <span>Audit Trail</span>
-          </Link>
+          </Link>}
         </div>
       </section>
 
@@ -249,7 +254,7 @@ export default async function AdminDashboardPage() {
 
       {/* Lower Dual Section: Recent Activity & Quick Shortcuts */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Activity Log */}
+        {canViewLogs &&
         <section className="rounded-2xl sm:rounded-3xl border border-slate-100 bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
@@ -321,7 +326,7 @@ export default async function AdminDashboardPage() {
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
-        </section>
+        </section>}
 
         {/* Frequently Managed Portals */}
         <section className="rounded-2xl sm:rounded-3xl border border-slate-100 bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between">

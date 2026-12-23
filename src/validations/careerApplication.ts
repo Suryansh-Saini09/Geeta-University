@@ -69,6 +69,7 @@ export const careerApplicationSchema = z.object({
   date_of_birth: z
     .string()
     .trim()
+    .max(10)
     .refine(isValidCalendarDate, "Enter a valid calendar date of birth (must be at least 18 years old)."),
 
   marital_status: z.string().trim().max(50).optional().or(z.literal("")),
@@ -77,7 +78,15 @@ export const careerApplicationSchema = z.object({
   current_state: z.string().trim().max(100).optional().or(z.literal("")),
   home_state: z.string().trim().max(100).optional().or(z.literal("")),
   highest_qualification: z.string().trim().min(1, "Highest qualification is required.").max(150),
-  linked_in_profile: z.string().trim().max(500).optional().or(z.literal("")),
+  linked_in_profile: z.string().trim().max(500).refine(value => {
+    if (!value) return true;
+    try {
+      const url = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
+      return !url.username && !url.password && /(^|\.)linkedin\.com$/i.test(url.hostname);
+    } catch {
+      return false;
+    }
+  }, "Enter a LinkedIn profile URL.").optional(),
   current_employer: z.string().trim().max(150).optional().or(z.literal("")),
   previous_employer: z.string().trim().max(150).optional().or(z.literal("")),
   total_experience: z.string().trim().max(100).optional().or(z.literal("")),

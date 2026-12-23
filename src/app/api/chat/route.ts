@@ -1,7 +1,8 @@
+import { readJson } from "@/lib/security/requestJson";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getClientIp } from "@/server/auth/clientIp";
-import { checkRateLimit } from "@/server/auth/rateLimiter";
+import { limitRequest } from "@/server/auth/requestLimits";
 import { generateRiyaReply } from "@/lib/chat/riyaKnowledge";
 import { serverLogger } from "@/lib/security/logger";
 
@@ -14,23 +15,8 @@ const chatRequestSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.includes("application/json")) {
-    return NextResponse.json(
-      { success: false, message: "Expected JSON request body." },
-      { status: 415 }
-    );
-  }
-
-  const contentLength = Number(request.headers.get("content-length"));
-  if (contentLength > 10_000) {
-    return NextResponse.json(
-      { success: false, message: "Request payload is too large." },
-      { status: 413 }
-    );
-  }
-
   const clientIp = getClientIp(request.headers);
-  const rateLimit = checkRateLimit(`riya_chat_ip_${clientIp}`, 60, 60);
+  const rateLimit = await limitRequest(`riya_chat_ip_${clientIp}`, 60, 60);
   if (!rateLimit.success) {
     return NextResponse.json(
       {
@@ -44,25 +30,14 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { success: false, message: "Invalid JSON payload." },
-      { status: 400 }
-    );
+  const input = await readJson(request, 10_000);
+  if (input.status !== 200) {
+    return NextResponse.json({ success: false, message: input.message }, { status: input.status });
   }
 
-  const parsed = chatRequestSchema.safeParse(body);
+  const parsed = chatRequestSchema.safeParse(input.body);
   if (!parsed.success) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: parsed.error.issues[0]?.message || "Please enter a valid message.",
-      },
-      { status: 400 }
-    );
+    return NextResponse.json({ success: false, message: "Enter a message of 1 to 500 characters." }, { status: 400 });
   }
 
   try {

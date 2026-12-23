@@ -25,7 +25,10 @@ export interface AdminSession {
 }
 
 function hashToken(token: string) {
-  return createHash("sha256").update(token).digest("hex");
+  // A policy change invalidates sessions issued before enrollment or enforcement.
+  const policy = JSON.stringify([process.env.ADMIN_TOTP_KEYS, process.env.ADMIN_MFA_REQUIRED,
+    process.env.ADMIN_ENFORCE_EMAIL, process.env.ADMIN_EMAIL_DOMAINS]);
+  return createHash("sha256").update(policy).update(token).digest("hex");
 }
 
 function getSessionExpiry() {

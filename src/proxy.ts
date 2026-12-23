@@ -1,3 +1,4 @@
+import { contentSecurityPolicy } from "@/lib/security/csp";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { ADMIN_SESSION_COOKIE } from "@/lib/adminSession";
@@ -40,11 +41,16 @@ export function proxy(request: NextRequest) {
     requestHeaders.set("x-is-standalone-route", "1");
   }
 
-  return NextResponse.next({
+  // Next reads the request policy to nonce framework and hydration scripts.
+  const policy = contentSecurityPolicy(Buffer.from(crypto.randomUUID()).toString("base64"));
+  requestHeaders.set("Content-Security-Policy", policy);
+  const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   });
+  response.headers.set("Content-Security-Policy", policy);
+  return response;
 }
 
 export const config = {

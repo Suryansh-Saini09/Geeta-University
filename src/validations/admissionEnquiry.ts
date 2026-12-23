@@ -33,6 +33,7 @@ export const admissionEnquirySchema = z
     page_url: z
       .string()
       .url()
+      .refine(value => /^https?:\/\//i.test(value), "Invalid page URL.")
       .max(2000)
       .optional()
       .or(z.literal("").transform(() => undefined)),

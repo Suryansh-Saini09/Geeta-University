@@ -1,25 +1,17 @@
+import { readJson } from "@/lib/security/requestJson";
 import { NextResponse } from "next/server";
 import { prisma } from "@/server/db/client";
 import { getClientIp } from "@/server/auth/clientIp";
-import { checkRateLimit } from "@/server/auth/rateLimiter";
+import { limitRequest } from "@/server/auth/requestLimits";
 import { careerApplicationSchema } from "@/validations/careerApplication";
 import { serverLogger } from "@/lib/security/logger";
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.includes("application/json")) {
-    return NextResponse.json({ success: false, message: "Expected JSON form data." }, { status: 415 });
-  }
-
-  const contentLength = Number(request.headers.get("content-length"));
-  if (contentLength > 50_000) {
-    return NextResponse.json({ success: false, message: "Application data is too large." }, { status: 413 });
-  }
-
   const clientIp = getClientIp(request.headers);
   const ipAddress = clientIp !== "unknown-ip" ? clientIp : null;
 
   // Rate limit: 10 applications per hour per IP
-  const rateLimit = checkRateLimit(`careers_ip_${clientIp}`, 10, 3600);
+  const rateLimit = await limitRequest(`careers_ip_${clientIp}`, 10, 3600);
   if (!rateLimit.success) {
     return NextResponse.json(
       {
@@ -35,24 +27,14 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ success: false, message: "Invalid JSON form data." }, { status: 400 });
+  const input = await readJson(request, 50_000);
+  if (input.status !== 200) {
+    return NextResponse.json({ success: false, message: input.message }, { status: input.status });
   }
 
-  const parsed = careerApplicationSchema.safeParse(body);
+  const parsed = careerApplicationSchema.safeParse(input.body);
   if (!parsed.success) {
-    const errorMsg = parsed.error.issues[0]?.message || "Please check all required career form fields.";
-    return NextResponse.json(
-      {
-        success: false,
-        message: errorMsg,
-        errors: parsed.error.flatten().fieldErrors,
-      },
-      { status: 400 }
-    );
+    return NextResponse.json({ success: false, message: "Check your application fields, including contact details, birth date and LinkedIn URL." }, { status: 400 });
   }
 
   const data = parsed.data;

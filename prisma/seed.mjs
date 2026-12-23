@@ -36,6 +36,12 @@ if (!email || !password) {
   process.exit(1);
 }
 
+const domains = (process.env.ADMIN_EMAIL_DOMAINS || "geetauniversity.edu.in")
+  .toLowerCase().split(",").map(domain => domain.trim()).filter(Boolean);
+if (!/^[^@\s]+@[^@\s]+$/.test(email) || !domains.includes(email.toLowerCase().split("@")[1])) {
+  throw new Error("SEED_ADMIN_EMAIL must use an approved university domain.");
+}
+
 if (password.length < 12) {
   console.error("SEED_ADMIN_PASSWORD must be at least 12 characters.");
   process.exit(1);

@@ -19,6 +19,7 @@ type PermissionKey =
   | "viewAuditLogs"
   | "viewSubmissions"
   | "manageSettings"
+  | "manageNavigation"
   | "manageContent";
 
 export interface NavChildItem {
@@ -113,7 +114,7 @@ export const navigationGroups: NavGroup[] = [
       { label: "Submissions", href: "/admin/submissions", permission: "viewSubmissions" },
       { label: "Users", href: "/admin/users", permission: "manageUsers" },
       { label: "Activity Logs", href: "/admin/activity", permission: "viewAuditLogs" },
-      { label: "Footer", href: "/admin/footer", permission: "manageContent" },
+      { label: "Footer", href: "/admin/footer", permission: "manageNavigation" },
       { label: "Settings", href: "/admin/settings", permission: "manageSettings" },
     ],
   },

@@ -12,7 +12,7 @@ export async function GET() {
 
   // Protect internal database infrastructure details from unauthenticated public inspection
   const session = await getAdminSession();
-  if (!session) {
+  if (!session || session.user.role !== "SUPER_ADMIN") {
     if (!rawUrl) {
       return NextResponse.json({ status: "unhealthy" }, { status: 503 });
     }
