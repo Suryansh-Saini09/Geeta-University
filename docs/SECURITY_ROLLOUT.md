@@ -1,6 +1,6 @@
 # Geeta University security rollout
 
-23 December 2026 • Staging first • No schema migration required
+23 December 2026 • Staging first • Phase 2 requires the [MySQL rate limit table](MYSQL_RATE_LIMITS.md)
 
 This follow-up supersedes the implementation status in [the original 25-point review](SECURITY_ACTION_REVIEW_2026-12-23.md). It records code changes and remaining checks. The changes have not been deployed or independently signed off.
 
@@ -21,7 +21,7 @@ node --input-type=module -e 'import {Secret} from "otpauth"; console.log(new Sec
 
 ## Hosting and staging checks
 
-- Set `TRUSTED_PROXY_PROVIDER=hostinger` only for that proxy configuration. Verify the trusted proxy overwrites incoming client-IP headers, the origin only accepts proxy traffic, and distinct networks receive separate quotas. For shared enforcement set `RATE_LIMIT_REDIS_URL` to a private Redis connection using TLS. Use separate staging and production stores. Check the shared counters across workers and monitor fallback warnings. With Redis missing or unavailable each process enforces its own limits.
+- Set `TRUSTED_PROXY_PROVIDER=hostinger` only for that proxy configuration. Verify the trusted proxy overwrites incoming client-IP headers, the origin only accepts proxy traffic, and distinct networks receive separate quotas. Follow the [MySQL quota rollout](MYSQL_RATE_LIMITS.md) before deployment. Check the shared counters across workers and monitor fallback warnings.
 - Keep HTML dynamic. Verify the CDN preserves the per-response CSP and matching script nonces. Do not cache HTML independently of its headers. Purge stale HTML when releasing. Test navigation, admin editing, embedded forms, chatbot, maps, video and admissions across mobile and desktop. Inline CSS remains permitted for existing dynamic styles and third-party widgets. Check browser CSP messages before release.
 - Confirm database grants, backup encryption, restricted storage, retention and a restore into a separate environment. See [least privilege](DATABASE_LEAST_PRIVILEGE_SPEC.md) and [recovery](DATABASE_BACKUP_RESTORE_RUNBOOK.md). Review hosted secrets and scan the actual release bundle. Check DNSSEC and CAA on the final domain with the DNS operator.
 - Request Enrolyx evidence for OTP lockout, SMS limits, CAPTCHA enforcement, data handling, chatbot charges and script dependencies. Inspect redirects and requests with synthetic student data for sensitive URL parameters.
@@ -34,7 +34,7 @@ node --input-type=module -e 'import {Secret} from "otpauth"; console.log(new Sec
 | 1–2 | Authenticator verification and institutional account policy added. Creation and seeding enforce approved domains. Existing-account enforcement is staged. | Enrollment, account changes and strict-mode sign-in |
 | 3–5 | Footer uses navigation privileges. Dashboard log query and display require audit access. Role matrix retained. | Test each role with real staging sessions and document account review |
 | 6–9 | Per-request script nonce, frame restrictions and five headers. Existing session expiry and logout retained. | CDN headers, widget compatibility, session expiry and logout |
-| 10–11 | Optional Redis sliding windows, local fallback, streamed byte limits and field validation | Shared quotas, proxy configuration and successful form delivery |
+| 10–11 | MySQL sliding windows, local fallback, streamed byte limits and field validation | Shared quotas, proxy configuration and successful form delivery |
 | 12–13 | Careers remains JSON-only. Local chat retains length and rate caps. | Confirm deployed form and external chatbot costs |
 | 14–15 | Public validation errors use fixed messages. Detailed database and media diagnostics limited to Super Admin. | Role-by-role staging regression and endpoint coverage |
 | 16–19 | Vendor scripts remain allowed by CSP. | Vendor evidence and traffic review |
@@ -46,4 +46,4 @@ node --input-type=module -e 'import {Secret} from "otpauth"; console.log(new Sec
 - TypeScript passed. The Next.js production webpack build passed with an intentionally disconnected database, producing expected CMS fallback warnings. Rebuild with staging data before deployment.
 - `npx tsx --test scripts/securityControls.test.ts` passed six tests. Both `npm audit` and `npm audit --omit=dev` returned zero findings. Targeted lint reported warnings and no errors.
 - Local production server returned 200 on login, home and careers with nonce-matched inline scripts. Browser check confirmed the OTP field and interactive password visibility toggle. All three public POST routes returned 400 for invalid JSON objects and 413 for oversized requests. Anonymous media diagnostics returned 401.
-- Successful database logins, replay rejection in a real database, role transitions, Redis, CRM delivery, third-party widgets and production infrastructure still require staging or operator verification.
+- Successful database logins, replay rejection in a real database, role transitions, hosted MySQL quotas, CRM delivery, third-party widgets and production infrastructure still require staging or operator verification.

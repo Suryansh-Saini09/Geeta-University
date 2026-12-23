@@ -1219,3 +1219,12 @@ model BlogMigrationRun {
   @@index([startedAt])
 }
 
+
+/// One bounded, rolling request window. Times use database epoch milliseconds.
+model RateLimitBucket {
+  keyHash     String @id @db.Char(64)
+  attempts    String @db.Text
+  expiresAtMs BigInt
+
+  @@index([expiresAtMs])
+}

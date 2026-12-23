@@ -46,6 +46,7 @@ export default function SiteChrome({
       <MerittoFloatingEnquiry />
       <Script
         id="enrolyx-campus-chatbot"
+        referrerPolicy="origin"
         src="https://app.enrolyx.in/campus-chatbot.js"
         data-chatbot="66c9f315-128b-4b71-8f2e-a71c38ac6abb"
         strategy="afterInteractive"

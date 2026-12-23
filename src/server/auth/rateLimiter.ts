@@ -77,3 +77,10 @@ export function checkRateLimit(
 export function resetRateLimit(key: string): void {
   rateLimitStore.delete(key);
 }
+
+// Mirror the shared window using local time so a temporary outage doesn't
+// immediately reset the last observed quota on this process.
+export function rememberWindow(key: string, times: number[], databaseNow: number) {
+  const offset = Date.now() - databaseNow;
+  rateLimitStore.set(key, { timestamps: times.map(time => time + offset) });
+}

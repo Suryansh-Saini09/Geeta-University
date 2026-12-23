@@ -111,7 +111,8 @@ export async function checkMediaUsageAction(url: string): Promise<{
   referencingEntities: string[];
 }> {
   try {
-    await requireAdminSession();
+    const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
     return await checkMediaAssetUsage(url);
   } catch (error) {
     serverLogger.error("Failed to check media asset usage", error, {
@@ -140,7 +141,8 @@ export async function getMediaLibraryItemsAction(
   directory: string = ""
 ): Promise<MediaLibraryResponse> {
   try {
-    await requireAdminSession();
+    const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
 
     const category: MediaCategory =
       kind === "IMAGE" ? "IMAGE" : kind === "PDF" ? "PDF" : kind === "VIDEO" ? "VIDEO" : "ALL";

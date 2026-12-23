@@ -51,6 +51,9 @@ export async function updatePageSectionAction(
     const session = await requireAdminSession();
     assertPermission(session.user.role, "manageContent");
 
+    // This path writes directly to the published section, including news items.
+    assertPermission(session.user.role, "publishContent");
+
     // Validate based on sectionKey
     let validatedBody = rawBody;
     if (pageSlug === "home") {
@@ -189,6 +192,7 @@ export async function updatePageSeoAction(pageSlug: string, rawData: any) {
       include: { seo: true },
     });
 
+    if (!pageRecord) assertPermission(session.user.role, "publishContent");
     let seoId = pageRecord?.seoId;
 
     if (seoId) {
@@ -1330,6 +1334,13 @@ export async function updatePageSectionTranslationAction(
 
     const currentTranslations: Record<string, any> =
       (existingSection.translations as Record<string, any>) || {};
+
+    if (!["NOT_TRANSLATED", "DRAFT", "PUBLISHED", "REVIEW_REQUIRED"].includes(status)) {
+      return { success: false as const, error: "Invalid translation status." };
+    }
+    if (status === "PUBLISHED" || currentTranslations[targetLocale]?.status === "PUBLISHED") {
+      assertPermission(session.user.role, "publishContent");
+    }
 
     const updatedTranslations = {
       ...currentTranslations,

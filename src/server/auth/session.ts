@@ -51,7 +51,7 @@ export async function createAdminSession(userId: string) {
       userId,
       tokenHash: hashToken(token),
       expiresAt,
-      userAgent: requestHeaders.get("user-agent"),
+      userAgent: requestHeaders.get("user-agent")?.slice(0, 191),
       ipAddress: getClientIp(requestHeaders),
     },
   });

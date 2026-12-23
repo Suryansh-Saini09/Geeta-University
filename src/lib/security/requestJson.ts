@@ -1,7 +1,7 @@
 // Limit the actual stream, including requests without a Content-Length header.
-export async function readJson(request: Request, limit: number) {
+export async function readJson(request: Request, limit: number, allowVendorJson = false) {
   const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
-  if (type !== "application/json") return { status: 415, message: "Expected JSON form data." } as const;
+  if (type !== "application/json" && !(allowVendorJson && type?.startsWith("application/") && type.endsWith("+json"))) return { status: 415, message: "Expected JSON form data." } as const;
   const tooLarge = { status: 413, message: "Request is too large." } as const;
   if (Number(request.headers.get("content-length")) > limit) return tooLarge;
   const invalid = { status: 400, message: "Invalid JSON data." } as const;

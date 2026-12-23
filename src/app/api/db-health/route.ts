@@ -63,9 +63,9 @@ export async function GET() {
     port = parsed.port ? parseInt(parsed.port, 10) : 3306;
     result.host = host;
     result.port = port;
-  } catch (err: unknown) {
+  } catch {
     result.errorClassification = "Invalid DATABASE_URL format";
-    result.errorMessage = err instanceof Error ? err.message : String(err);
+    result.errorMessage = "Database configuration error.";
     return NextResponse.json(result, { status: 500 });
   }
 
@@ -79,9 +79,9 @@ export async function GET() {
     const addresses = await dns.resolve4(host);
     result.dnsResolved = true;
     result.resolvedAddresses = addresses;
-  } catch (dnsErr: unknown) {
+  } catch {
     result.dnsResolved = false;
-    result.dnsError = dnsErr instanceof Error ? dnsErr.message : String(dnsErr);
+    result.dnsError = "Host lookup failed.";
     result.errorClassification = "DNS resolution failed";
     return NextResponse.json(result, { status: 500 });
   }
@@ -106,7 +106,7 @@ export async function GET() {
   const tcpResult = await tcpPromise;
   result.tcpReachable = tcpResult.success;
   if (!tcpResult.success) {
-    result.tcpError = tcpResult.error;
+    result.tcpError = "Connection failed.";
     result.errorClassification = "TCP connection failed (Firewall / IP block / Host down)";
     return NextResponse.json(result, { status: 500 });
   }
@@ -128,14 +128,8 @@ export async function GET() {
     const correlationId = serverLogger.error("Database health check failed", err, { module: "API", action: "db-health" });
     const errMsg = err instanceof Error ? err.message : String(err);
     
-    if (process.env.NODE_ENV === "production") {
-      result.errorMessage = "Database service error occurred.";
-      result.host = "[REDACTED]";
-      result.resolvedAddresses = [];
-      result.correlationId = correlationId;
-    } else {
-      result.errorMessage = errMsg.replace(/:[^:@]+@/, ":****@");
-    }
+    result.errorMessage = "Database service error occurred.";
+    result.correlationId = correlationId;
 
     if (errMsg.includes("sslcert") || errMsg.includes("ca.pem") || errMsg.includes("Can't reach database server")) {
       result.errorClassification = "Database SSL/TLS or connection error";

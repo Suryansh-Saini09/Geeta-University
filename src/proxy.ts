@@ -10,7 +10,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
-  if (isAdminRoute && !pathname.startsWith("/admin/login")) {
+  if (isAdminRoute && pathname !== "/admin/login" && pathname !== "/admin/login/") {
     const sessionCookie = request.cookies.get(ADMIN_SESSION_COOKIE);
     const token = sessionCookie?.value;
 
@@ -41,6 +41,7 @@ export function proxy(request: NextRequest) {
     requestHeaders.set("x-is-standalone-route", "1");
   }
 
+  const isPrivate = isAdminRoute || pathname.startsWith("/api/admin/") || pathname === "/api/db-health";
   // Next reads the request policy to nonce framework and hydration scripts.
   const policy = contentSecurityPolicy(Buffer.from(crypto.randomUUID()).toString("base64"));
   requestHeaders.set("Content-Security-Policy", policy);
@@ -49,7 +50,15 @@ export function proxy(request: NextRequest) {
       headers: requestHeaders,
     },
   });
-  response.headers.set("Content-Security-Policy", policy);
+  // Preserve route-specific media policies, including the SVG sandbox.
+  if (!pathname.startsWith("/api/media/")) {
+    response.headers.set("Content-Security-Policy", policy);
+  }
+  if (isPrivate) {
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    response.headers.set("Referrer-Policy", "no-referrer");
+  }
   return response;
 }
 

@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data;
-  const userAgent = request.headers.get("user-agent") || null;
+  const userAgent = request.headers.get("user-agent")?.slice(0, 191) || null;
 
   try {
     const submission = await prisma.contactSubmission.create({
@@ -80,8 +80,6 @@ export async function POST(request: Request) {
       module: "CAREERS",
       action: "APPLICATION_SUBMITTED",
       submissionId: submission.id,
-      name: data.full_name,
-      department: data.department,
     });
 
     return NextResponse.json({

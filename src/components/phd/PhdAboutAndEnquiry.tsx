@@ -110,7 +110,7 @@ export default function PhdAboutAndEnquiry({ data }: PhdAboutAndEnquiryProps = {
           type: "PHD_ENQUIRY",
           page_url:
             typeof window !== "undefined"
-              ? window.location.href
+              ? window.location.origin + window.location.pathname
               : "https://geetauniversity.edu.in/phd",
         }),
       });

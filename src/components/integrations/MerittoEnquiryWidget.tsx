@@ -100,6 +100,7 @@ export default function MerittoEnquiryWidget({
     script.id = ENROLYX_WIDGET_CONFIG.SCRIPT_ID;
     script.type = "text/javascript";
     script.async = true;
+    script.referrerPolicy = "origin";
     script.src = ENROLYX_WIDGET_CONFIG.SCRIPT_URL;
 
     script.onload = () => {

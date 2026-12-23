@@ -64,9 +64,36 @@ test("nonce policy keeps the widget hosts and blocks arbitrary inline scripts", 
 });
 
 test("local request windows enforce the limit and clear on successful login", async () => {
-  delete process.env.RATE_LIMIT_REDIS_URL;
+  delete process.env.DATABASE_URL;
   assert.equal((await limitRequest("test", 1, 60)).success, true);
   assert.equal((await limitRequest("test", 1, 60)).success, false);
   await clearRequestLimit("test");
   assert.equal((await limitRequest("test", 1, 60)).success, true);
+});
+
+test("page attribution strips credentials, query parameters and fragments", () => {
+  const schema = admissionEnquirySchema.shape.page_url;
+  assert.equal(schema.parse("https://demo@example.org/apply?contact=test#info"), "https://example.org/apply");
+  assert.equal(schema.parse(""), undefined);
+  assert.equal(schema.safeParse("https://").success, false);
+});
+
+test("webhook vendor JSON stays opt-in and actual stream size is bounded", async () => {
+  const request = () => new Request("http://localhost", { method: "POST", headers: {
+    "content-type": "application/vnd.cms+json", "content-length": "2",
+  }, body: '{"value":true}' });
+  assert.equal((await readJson(request(), 100)).status, 415);
+  assert.equal((await readJson(request(), 100, true)).status, 200);
+  assert.equal((await readJson(request(), 10, true)).status, 413);
+});
+
+test("publish, deletion and diagnostics stay outside the Editor role", () => {
+  assert.ok(hasPermission("EDITOR", "manageContent"));
+  for (const action of ["publishContent", "deleteContent", "manageSettings"] as const) {
+    assert.equal(hasPermission("EDITOR", action), false);
+  }
+  assert.ok(hasPermission("ADMIN", "publishContent"));
+  assert.ok(hasPermission("ADMIN", "deleteContent"));
+  assert.ok(!hasPermission("ADMIN", "manageSettings"));
+  assert.ok(hasPermission("SUPER_ADMIN", "manageSettings"));
 });

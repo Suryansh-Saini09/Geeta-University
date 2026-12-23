@@ -38,17 +38,9 @@ export async function POST(request: Request) {
   }
 
   const { page_url } = parsed.data;
-  let sourcePath: string | null = null;
-  if (page_url) {
-    try {
-      const url = new URL(page_url);
-      sourcePath = url.pathname;
-    } catch {
-      sourcePath = String(page_url).slice(0, 500);
-    }
-  }
+  const sourcePath = page_url ? new URL(page_url).pathname.slice(0, 191) : null;
 
-  const userAgent = request.headers.get("user-agent") || null;
+  const userAgent = request.headers.get("user-agent")?.slice(0, 191) || null;
 
   try {
     const result = await processEnquirySubmission(parsed.data, {

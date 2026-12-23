@@ -90,7 +90,7 @@ function QuickEnquiryCard({
           course: course.trim(),
           agree: true,
           type: "CHATBOT_ENQUIRY",
-          page_url: typeof window !== "undefined" ? window.location.href : undefined,
+          page_url: typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined,
         }),
       });
       const json = await res.json();
