@@ -6377,9 +6377,6 @@
   "/riu.svg": [
     "src/data/programs/schools/hospitality.ts"
   ],
-  "/riya-avatar.webp": [
-    "src/components/chat/RiyaChatbot.tsx"
-  ],
   "/riya-devi-full.webp": [
     "src/data/programs/courses/agriculture/bsc-agriculture.ts"
   ],

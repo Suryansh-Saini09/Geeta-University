@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -26,13 +24,6 @@ export default function SiteChrome({
   const isStandaloneRoute =
     pathname?.startsWith("/admin") || pathname?.startsWith("/social-links");
 
-  useEffect(() => {
-    const frame = document.getElementById("campus-chatbot-frame");
-    if (frame) {
-      frame.style.display = isStandaloneRoute ? "none" : "";
-    }
-  }, [isStandaloneRoute]);
-
   if (isStandaloneRoute) {
     return <>{children}</>;
   }
@@ -44,13 +35,6 @@ export default function SiteChrome({
       <main className="w-full min-w-0 flex-1">{children}</main>
       {footer ?? <Footer />}
       <MerittoFloatingEnquiry />
-      <Script
-        id="enrolyx-campus-chatbot"
-        referrerPolicy="origin"
-        src="https://app.enrolyx.in/campus-chatbot.js"
-        data-chatbot="66c9f315-128b-4b71-8f2e-a71c38ac6abb"
-        strategy="afterInteractive"
-      />
     </>
   );
 }
