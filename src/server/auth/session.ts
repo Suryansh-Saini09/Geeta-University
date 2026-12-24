@@ -135,7 +135,7 @@ export async function requireAdminSession() {
   return session;
 }
 
-export async function revokeCurrentAdminSession() {
+export async function deleteCurrentAdminSession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
 
@@ -143,17 +143,7 @@ export async function revokeCurrentAdminSession() {
     return;
   }
 
-  try {
-    await prisma.adminSession.updateMany({
-      where: {
-        tokenHash: hashToken(token),
-        revokedAt: null,
-      },
-      data: {
-        revokedAt: new Date(),
-      },
-    });
-  } catch (error) {
-    serverLogger.error("Failed to revoke admin session in database", error, { module: "Auth", action: "revokeSession" });
-  }
+  await prisma.adminSession.deleteMany({
+    where: { tokenHash: hashToken(token) },
+  });
 }

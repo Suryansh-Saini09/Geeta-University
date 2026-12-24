@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useTransition } from "react";
+import React, { useState, useRef, useEffect, useActionState } from "react";
 import Link from "next/link";
 import {
   User as UserIcon,
@@ -37,7 +37,7 @@ export function AdminUserProfile({
   isCollapsed = false,
 }: AdminUserProfileProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [logoutState, submitLogout, isPending] = useActionState(logoutAction, null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Close menu on click outside
@@ -87,13 +87,6 @@ export function AdminUserProfile({
     .split("_")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
-
-  const handleLogout = (e: React.FormEvent) => {
-    e.preventDefault();
-    startTransition(async () => {
-      await logoutAction();
-    });
-  };
 
   const isPositionTop = dropdownPosition === "top";
 
@@ -229,7 +222,10 @@ export function AdminUserProfile({
 
           {/* Logout Action */}
           <div className="border-t border-slate-100 pt-1">
-            <form action={logoutAction} onSubmit={handleLogout}>
+            {logoutState?.error && (
+              <p role="alert" className="px-3 py-1 text-xs text-rose-600">{logoutState.error}</p>
+            )}
+            <form action={submitLogout}>
               <button
                 type="submit"
                 disabled={isPending}

@@ -9,8 +9,7 @@
 ## 0. Security & Quota Rules (Read Before Running Anything)
 
 1. **Authoritative Quota Check (Hostinger hPanel):** Before running any archive or dump command, open **Hostinger hPanel -> Hosting -> Resource Usage / Disk Usage & Inodes** and verify sufficient free disk space and inode headroom for all backups (~1.5–2.5 GB estimated combined archives + existing usage). Do **not** rely on old disk estimates.
-2. **Comparison with Existing `scripts/ops/backup-db.sh` & Encrypted Transport vs Authenticated TLS:**
-   - [scripts/ops/backup-db.sh](file:///d:/Geeta%20Edu/projects/Geeta-University/scripts/ops/backup-db.sh#L61) currently passes `--password=${pass}` in shell arguments (visible in `ps` / process listings), defaults to bare `--ssl` when no local `ca.pem` is found, and targets the older Aiven setup. Do **not** use `scripts/ops/backup-db.sh` for Geeta Blog production backups.
+2. **Authenticated TLS for manual database exports**
    - **Encrypted transport is NOT authenticated TLS:** Options such as `--ssl`, `--ssl-mode=REQUIRED`, or `--ssl-mode=PREFERRED` only encrypt the wire stream; they **do not** validate the CA trust chain or verify server hostname/IP SAN identity and therefore remain vulnerable to active MITM interception.
    - Both WordPress and Next.js dump procedures below enforce **authenticated TLS verification** (`--ssl-mode=VERIFY_IDENTITY` on MySQL 8.0+ `mysqldump`, or `--ssl-verify-server-cert` on MariaDB `mariadb-dump` / MariaDB-backed `mysqldump`, paired with a trusted CA certificate) and **abort fail-closed** if client verification flags or trusted CA/identity validation are unavailable. **Never** pass `--skip-ssl`, `--ssl-mode=DISABLED`, or `--ssl-mode=REQUIRED`, and never fall back silently to unverified TLS.
 3. **Never touch source installations:** All commands below only **read** source directories and databases and write exclusively into `/home/u232028417/backups/geeta-blog-migration/`.

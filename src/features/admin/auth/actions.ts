@@ -8,7 +8,7 @@ import { prisma } from "@/server/db/client";
 import {
   clearAdminSessionCookie,
   createAdminSession,
-  revokeCurrentAdminSession,
+  deleteCurrentAdminSession,
   setAdminSessionCookie,
 } from "@/server/auth/session";
 import { institutionalEmail, requiresCode, validSecondFactor } from "@/server/auth/adminPolicy";
@@ -121,12 +121,13 @@ export async function loginAction(formData: FormData) {
   redirect("/admin");
 }
 
-export async function logoutAction() {
+export async function logoutAction(_previousState: { error: string } | null) {
   try {
-    await revokeCurrentAdminSession();
+    await deleteCurrentAdminSession();
     await clearAdminSessionCookie();
   } catch (error) {
     serverLogger.error("Logout action error", error, { module: "Auth", action: "logout" });
+    return { error: "Sign-out couldn’t be completed. Please try again." };
   }
   redirect("/admin/login");
 }
