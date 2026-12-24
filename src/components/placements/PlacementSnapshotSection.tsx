@@ -124,18 +124,27 @@ export interface PlacementSnapshotSectionProps {
     }>;
     companies?: string[];
   };
+  companies?: string[];
 }
 
-export default function PlacementSnapshotSection({ data }: PlacementSnapshotSectionProps = {}) {
+export default function PlacementSnapshotSection({
+  data,
+  companies,
+}: PlacementSnapshotSectionProps = {}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeSectorId, setActiveSectorId] = useState<string>("sales-marketing");
 
+  const companyList = useMemo(() => {
+    if (companies && companies.length > 0) return companies;
+    if (data?.companies && data.companies.length > 0) return data.companies;
+    return allRecruiterCompanies;
+  }, [companies, data?.companies]);
+
   const filteredCompanies = useMemo(() => {
-    if (!searchTerm.trim()) return allRecruiterCompanies;
-    return allRecruiterCompanies.filter((company) =>
-      company.toLowerCase().includes(searchTerm.toLowerCase().trim())
-    );
-  }, [searchTerm]);
+    if (!searchTerm.trim()) return companyList;
+    const query = searchTerm.toLowerCase().trim();
+    return companyList.filter((company) => company.toLowerCase().includes(query));
+  }, [searchTerm, companyList]);
 
   // Memoize static pie slice calculations
   const pieSlices = useMemo(() => computePieSlices(), []);
@@ -238,7 +247,7 @@ Our institution continues to demonstrate strong industry engagement, with 150+ r
                     style={{ animation: "marqueeVertical 250s linear infinite" }}
                   >
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {allRecruiterCompanies.map((company, index) => (
+                      {companyList.map((company, index) => (
                         <div
                           key={`orig-${company}-${index}`}
                           className="group flex items-center gap-2 rounded-[10px] border border-slate-100 bg-[#F8FAFC] px-3 py-2 text-[12.5px] font-semibold text-[#0A1F44] transition-all hover:border-[#07589F] hover:bg-[#EEF5FF] hover:text-[#07589F]"
@@ -250,7 +259,7 @@ Our institution continues to demonstrate strong industry engagement, with 150+ r
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 mt-2">
-                      {allRecruiterCompanies.map((company, index) => (
+                      {companyList.map((company, index) => (
                         <div
                           key={`dup-${company}-${index}`}
                           className="group flex items-center gap-2 rounded-[10px] border border-slate-100 bg-[#F8FAFC] px-3 py-2 text-[12.5px] font-semibold text-[#0A1F44] transition-all hover:border-[#07589F] hover:bg-[#EEF5FF] hover:text-[#07589F]"

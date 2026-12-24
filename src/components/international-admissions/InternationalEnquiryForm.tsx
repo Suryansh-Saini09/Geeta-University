@@ -36,7 +36,7 @@ export default function InternationalEnquiryForm({ data }: InternationalEnquiryF
         </div>
 
         {/* Standardized Official Enquiry Widget Card */}
-        <div className="w-full max-w-[440px] mx-auto rounded-3xl border border-white/60 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.25)] overflow-hidden transition-all duration-300">
+        <div className="w-full max-w-[440px] mx-auto rounded-3xl border border-white/60 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.25)] overflow-clip lg:overflow-hidden transition-all duration-300">
           {activeSlot !== "inline" ? (
             <div className="px-6 py-16 flex flex-col items-center justify-center text-center">
               <div className="h-12 w-12 rounded-full bg-[#E8871A]/10 text-[#E8871A] flex items-center justify-center mb-3">

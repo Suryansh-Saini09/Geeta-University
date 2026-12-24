@@ -51,6 +51,9 @@ export async function updatePageSectionAction(
     const session = await requireAdminSession();
     assertPermission(session.user.role, "manageContent");
 
+    // This path writes directly to the published section, including news items.
+    assertPermission(session.user.role, "publishContent");
+
     // Validate based on sectionKey
     let validatedBody = rawBody;
     if (pageSlug === "home") {
@@ -161,7 +164,8 @@ export async function updatePageSectionAction(
       CACHE_TAGS.page(pageSlug),
       CACHE_TAGS.pages,
       pageSlug === "home" ? CACHE_TAGS.home : "",
-      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : ""
+      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : "",
+      pageSlug === "placements" ? CACHE_TAGS.placements : ""
     );
     return { success: true as const, message: getSectionSuccessMessage(sectionKey, pageSlug, "updated") };
   } catch (err: any) {
@@ -188,6 +192,7 @@ export async function updatePageSeoAction(pageSlug: string, rawData: any) {
       include: { seo: true },
     });
 
+    if (!pageRecord) assertPermission(session.user.role, "publishContent");
     let seoId = pageRecord?.seoId;
 
     if (seoId) {
@@ -245,7 +250,8 @@ export async function updatePageSeoAction(pageSlug: string, rawData: any) {
       CACHE_TAGS.page(pageSlug),
       CACHE_TAGS.pages,
       pageSlug === "home" ? CACHE_TAGS.home : "",
-      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : ""
+      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : "",
+      pageSlug === "placements" ? CACHE_TAGS.placements : ""
     );
     return { success: true as const, message: "SEO Metadata saved successfully" };
   } catch (err: any) {
@@ -306,7 +312,8 @@ export async function updatePageStatusAction(pageSlug: string, status: ContentSt
       CACHE_TAGS.page(pageSlug),
       CACHE_TAGS.pages,
       pageSlug === "home" ? CACHE_TAGS.home : "",
-      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : ""
+      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : "",
+      pageSlug === "placements" ? CACHE_TAGS.placements : ""
     );
 
     return {
@@ -364,11 +371,12 @@ export async function saveRecruiterAction(id: string | null, rawData: any) {
     }
 
     revalidatePath("/");
+    revalidatePath("/placements");
     revalidatePath("/admin/home");
     revalidatePath("/en");
     revalidatePath("/hi");
     revalidatePath("/fr");
-    invalidateCacheTag(CACHE_TAGS.home, CACHE_TAGS.pages);
+    invalidateCacheTag(CACHE_TAGS.home, CACHE_TAGS.placements, CACHE_TAGS.pages);
     return { success: true as const, recruiter: result };
   } catch (err: any) {
     return safeActionError(err, "Failed to save recruiter", {
@@ -398,11 +406,12 @@ export async function deleteRecruiterAction(id: string) {
     });
 
     revalidatePath("/");
+    revalidatePath("/placements");
     revalidatePath("/admin/home");
     revalidatePath("/en");
     revalidatePath("/hi");
     revalidatePath("/fr");
-    invalidateCacheTag(CACHE_TAGS.home, CACHE_TAGS.pages);
+    invalidateCacheTag(CACHE_TAGS.home, CACHE_TAGS.placements, CACHE_TAGS.pages);
     return { success: true as const, message: "Recruiter deleted successfully" };
   } catch (err: any) {
     return safeActionError(err, "Failed to delete recruiter", {
@@ -1326,6 +1335,13 @@ export async function updatePageSectionTranslationAction(
     const currentTranslations: Record<string, any> =
       (existingSection.translations as Record<string, any>) || {};
 
+    if (!["NOT_TRANSLATED", "DRAFT", "PUBLISHED", "REVIEW_REQUIRED"].includes(status)) {
+      return { success: false as const, error: "Invalid translation status." };
+    }
+    if (status === "PUBLISHED" || currentTranslations[targetLocale]?.status === "PUBLISHED") {
+      assertPermission(session.user.role, "publishContent");
+    }
+
     const updatedTranslations = {
       ...currentTranslations,
       [targetLocale]: {
@@ -1363,7 +1379,8 @@ export async function updatePageSectionTranslationAction(
       CACHE_TAGS.page(pageSlug),
       CACHE_TAGS.pages,
       pageSlug === "home" ? CACHE_TAGS.home : "",
-      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : ""
+      pageSlug === "about" || pageSlug === "about-us" ? CACHE_TAGS.about : "",
+      pageSlug === "placements" ? CACHE_TAGS.placements : ""
     );
 
     return {

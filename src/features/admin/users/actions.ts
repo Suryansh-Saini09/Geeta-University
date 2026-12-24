@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { assertPermission } from "@/server/auth/permissions";
+import { institutionalEmail } from "@/server/auth/adminPolicy";
 import { hashPassword } from "@/server/auth/password";
 import { requireAdminSession } from "@/server/auth/session";
 import { prisma } from "@/server/db/client";
@@ -29,6 +30,9 @@ export async function createAdminUserAction(formData: FormData) {
     role: formData.get("role"), password: formData.get("password"),
   });
   if (!parsed.success) redirect(errorUrl(path, parsed.error.issues[0]?.message ?? "Invalid user data."));
+  if (!institutionalEmail(parsed.data.email)) {
+    redirect(errorUrl(path, "Use an approved university email address."));
+  }
   const passwordHash = await hashPassword(parsed.data.password);
 
   try {
@@ -60,6 +64,9 @@ export async function updateAdminUserAction(formData: FormData) {
   if (!parsed.success) redirect(errorUrl(path, parsed.error.issues[0]?.message ?? "Invalid user data."));
   if (id === session.user.id) redirect(errorUrl(path, "You cannot change your own account here."));
 
+  if (!institutionalEmail(parsed.data.email) && !("status" in parsed.data && parsed.data.status === "SUSPENDED")) {
+    redirect(errorUrl(path, "Use an approved university email address."));
+  }
   const passwordHash = parsed.data.password ? await hashPassword(parsed.data.password) : undefined;
   let result: boolean | "last-super-admin";
   try {

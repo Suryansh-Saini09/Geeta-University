@@ -23,7 +23,7 @@ export default function AdmissionFormWrapper({
   return (
     <div
       id="enquiry-form"
-      className={`relative w-full max-w-[430px] mx-auto rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.2),0_2px_6px_rgba(16,32,58,0.06)] overflow-hidden transition-all duration-300 ${className}`}
+      className={`relative w-full max-w-[430px] mx-auto rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.2),0_2px_6px_rgba(16,32,58,0.06)] overflow-clip lg:overflow-hidden transition-all duration-300 ${className}`}
     >
       {/* When Modal is Open: Render placeholder to avoid duplicate widget instances */}
       {activeSlot !== "inline" ? (

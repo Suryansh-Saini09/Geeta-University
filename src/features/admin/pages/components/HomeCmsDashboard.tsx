@@ -156,10 +156,8 @@ export function HomeCmsDashboard({
       primaryCtaUrl: "/about-us",
       secondaryCtaLabel: "Campus Tour",
       secondaryCtaUrl: "https://www.youtube.com/embed/arnFS6rf454",
-      heroDroneShots: [
-        "/videos/hero_drone_shot1.webm",
-        "/videos/hero_drone_shot2.webm",
-      ],
+      heroDroneShots: ["/videos/drone%20shot%202.mp4"],
+      mobileHeroVideo: "/videos/drone%20shot.mp4",
       posterImage: "/about/campus.webp",
     }
   );
@@ -1341,16 +1339,31 @@ export function HomeCmsDashboard({
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-4">
                 <CmsStringRepeater
-                  title="Hero Video Drone Shots"
+                  title="Hero Video (Desktop 16:9)"
                   items={heroForm.heroDroneShots || []}
                   onChange={(shots) => {
                     setHeroForm({ ...heroForm, heroDroneShots: shots });
                     setIsDirty(true);
                   }}
-                  placeholder="/videos/drone_shot.webm"
+                  placeholder="/videos/drone%20shot%202.mp4"
                 />
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Hero Video (Mobile 9:16)
+                  </label>
+                  <input
+                    type="text"
+                    value={heroForm.mobileHeroVideo || ""}
+                    onChange={(e) => {
+                      setHeroForm({ ...heroForm, mobileHeroVideo: e.target.value });
+                      setIsDirty(true);
+                    }}
+                    placeholder="/videos/drone%20shot.mp4"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-[#0A1F44] focus:border-slate-400 focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-end">

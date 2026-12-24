@@ -39,7 +39,7 @@ export default function HomeFeedbackSection({ data }: HomeFeedbackSectionProps) 
   });
 
   return (
-    <section className="relative overflow-hidden bg-[#F5F8FB] pt-8 md:pt-10 pb-16 md:pb-20">
+    <section className="relative overflow-hidden bg-[#F5F8FB] py-12 md:py-16">
       {/* Decorative background elements */}
       <div
         aria-hidden="true"

@@ -83,8 +83,8 @@ export async function submitContactEnquiry(
         course: trimmedProgram || undefined,
         message: trimmedMessage || undefined,
         page_url:
-          pageUrl ??
-          (typeof window !== "undefined" ? window.location.href : undefined),
+          pageUrl?.split(/[?#]/, 1)[0] ??
+          (typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined),
       }),
     });
 

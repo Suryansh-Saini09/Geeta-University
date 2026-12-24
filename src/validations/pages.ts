@@ -13,6 +13,8 @@ export const HomeHeroSchema = z.object({
   secondaryCtaUrl: z.string().min(1, "Secondary CTA URL is required"),
   posterImage: z.string().min(1, "Poster image URL is required"),
   heroDroneShots: z.array(z.string()).optional().default([]),
+  desktopHeroVideo: z.string().optional().default(""),
+  mobileHeroVideo: z.string().optional().default(""),
 });
 
 export const SmartCampusSchema = z.object({

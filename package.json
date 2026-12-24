@@ -45,9 +45,10 @@
     "lucide-react": "^1.16.0",
     "mariadb": "^3.5.4",
     "next": "16.4.6",
+    "otpauth": "^9.6.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "sanitize-html": "^2.18.1",
+    "sanitize-html": "^2.19.0",
     "server-only": "^0.0.1",
     "sharp": "^0.35.5",
     "tailwind-merge": "^3.6.0",
@@ -71,6 +72,7 @@
     "postcss": "^8.5.31",
     "source-map-js": "^1.2.2",
     "browserslist": "^4.29.4",
-    "deepmerge-ts": "^8.0.2"
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.6"
   }
 }

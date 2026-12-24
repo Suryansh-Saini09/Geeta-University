@@ -75,3 +75,28 @@ export function sanitizeRichText(dirty: string | null | undefined): string {
   }
   return sanitizeHtml(dirty, SANITIZER_OPTIONS);
 }
+
+const STANDALONE_SANITIZER_OPTIONS: sanitizeHtml.IOptions = {
+  ...SANITIZER_OPTIONS,
+  allowedTags: SANITIZER_OPTIONS.allowedTags
+    ? SANITIZER_OPTIONS.allowedTags.filter((tag) => tag !== "a")
+    : [],
+  transformTags: {
+    a: () => ({
+      tagName: "span",
+      attribs: {},
+    }),
+  },
+};
+
+/**
+ * Sanitizes rich-text HTML for standalone non-navigational landing pages,
+ * converting any embedded anchor tags into plain inline spans while preserving
+ * all safe rich-text content and formatting.
+ */
+export function sanitizeRichTextStandalone(dirty: string | null | undefined): string {
+  if (!dirty || typeof dirty !== "string") {
+    return "";
+  }
+  return sanitizeHtml(dirty, STANDALONE_SANITIZER_OPTIONS);
+}

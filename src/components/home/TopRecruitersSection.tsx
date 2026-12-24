@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { recruiters as defaultRecruiters } from "@/data/recruiters";
-import { useFiniteCarousel } from "@/hooks/useFiniteCarousel";
 
 export interface RecruiterItem {
   id: string | number;
@@ -20,6 +19,38 @@ interface TopRecruitersSectionProps {
   title?: string;
 }
 
+const LEGACY_GREY_LOGO_UPGRADES: Record<string, string> = {
+  "/recruiters/amazon.png": "/recruiters/amazon_clean.png",
+  "/recruiters/capgemini.png": "/recruiters/capgemini_clean.png",
+  "/recruiters/ibm.png": "/recruiters/ibm_clean.png",
+  "/recruiters/tcs.png": "/recruiters/tcs_clean.png",
+  "/recruiters/infosys.png": "/recruiters/infosys_clean.png",
+  "/recruiters/tech_mahindra.png": "/recruiters/tech_mahindra_clean.png",
+  "/recruiters/philips.png": "/recruiters/philips_clean.png",
+  "/recruiters/hcl.png": "/recruiters/hcl_clean.png",
+  "/recruiters/hp.png": "/recruiters/hp_clean.png",
+  "/recruiters/central_park.png": "/images/recruiters/central-park.png",
+};
+
+const MOBILE_VISIBLE_COUNT = 12;
+const DESKTOP_VISIBLE_COUNT = 28;
+
+function normalizeRawLogoPath(logoUrl?: string | null): string {
+  if (!logoUrl) return "";
+  const trimmed = logoUrl.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+}
+
+function getDesktopGridClass(count: number): string {
+  if (count <= 15) return "lg:grid-cols-5";
+  if (count <= 24) return "lg:grid-cols-6";
+  return "lg:grid-cols-7";
+}
+
 const sectionVariants: Variants = {
   hidden: {
     opacity: 0,
@@ -27,8 +58,8 @@ const sectionVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      duration: 0.7,
-      staggerChildren: 0.12,
+      duration: 0.6,
+      staggerChildren: 0.1,
     },
   },
 };
@@ -36,59 +67,106 @@ const sectionVariants: Variants = {
 const itemVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 28,
+    y: 20,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.65,
+      duration: 0.55,
       ease: "easeOut",
     },
   },
 };
 
+function RecruiterLogoCard({
+  recruiter,
+  visibilityClass,
+}: {
+  recruiter: RecruiterItem;
+  visibilityClass: string;
+}) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const rawNormalized = normalizeRawLogoPath(recruiter.logo);
+  const preferredLogo = LEGACY_GREY_LOGO_UPGRADES[rawNormalized] ?? rawNormalized;
+  const activeSrc =
+    preferredLogo && failedSrc !== preferredLogo
+      ? preferredLogo
+      : rawNormalized && failedSrc !== rawNormalized
+        ? rawNormalized
+        : "";
+  const isExternal = activeSrc.startsWith("http://") || activeSrc.startsWith("https://");
+
+  return (
+    <div
+      title={recruiter.name}
+      className={`group relative h-[74px] sm:h-[84px] lg:h-[88px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-[0_2px_10px_-4px_rgba(10,31,68,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E8871A]/50 hover:shadow-[0_14px_28px_-10px_rgba(10,31,68,0.16)] ${visibilityClass}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r from-[#E8871A] to-[#0A1F44] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
+      {activeSrc ? (
+        <div className="relative h-full w-full">
+          <Image
+            src={activeSrc}
+            alt={`${recruiter.name} logo`}
+            fill
+            sizes="(max-width: 640px) 110px, (max-width: 1024px) 140px, 160px"
+            className="object-contain pointer-events-none transition-transform duration-300 group-hover:scale-105 brightness-[1.03] contrast-[1.03] mix-blend-multiply"
+            unoptimized={isExternal}
+            onError={() => setFailedSrc(activeSrc)}
+          />
+        </div>
+      ) : (
+        <span className="font-serif text-xs sm:text-sm font-bold text-[#0A1F44] line-clamp-2 text-center px-1">
+          {recruiter.name}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function TopRecruitersSection({
   data,
   title = "Our Top Recruiters",
 }: TopRecruitersSectionProps = {}) {
+  const [showAll, setShowAll] = useState(false);
   const items = data !== undefined ? (data || []) : defaultRecruiters;
 
-  const {
-    containerRef,
-    maxIndex,
-    next,
-    prev,
-    handleScroll,
-    handleMouseDown,
-    handleMouseLeave,
-    handleMouseEnter,
-    handleMouseUp,
-    handleMouseMove,
-    handleTouchStart,
-    handleTouchMove,
-    handleTouchEnd,
-  } = useFiniteCarousel({
-    totalItems: items.length,
-    autoplayInterval: 2500,
-    enableAutoplay: true,
-  });
-
   if (!items || items.length === 0) return null;
+
+  const visibleCountForGrid = showAll
+    ? items.length
+    : Math.min(items.length, DESKTOP_VISIBLE_COUNT);
+  const desktopGridClass = getDesktopGridClass(visibleCountForGrid);
+  const hasMobileOverflow = items.length > MOBILE_VISIBLE_COUNT;
+  const hasDesktopOverflow = items.length > DESKTOP_VISIBLE_COUNT;
 
   return (
     <section
       aria-labelledby="top-recruiters-heading"
-      className="relative overflow-hidden bg-white py-12 md:py-16"
+      className="relative overflow-hidden bg-white py-14 md:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
+      {/* Subtle decorative ambient accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#E8871A]/5 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-10 h-64 w-64 rounded-full bg-[#0A1F44]/5 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <motion.div
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{
             once: true,
-            amount: 0,
+            amount: 0.05,
           }}
         >
           {/* Section heading */}
@@ -96,9 +174,14 @@ export default function TopRecruitersSection({
             variants={itemVariants}
             className="mx-auto max-w-3xl text-center"
           >
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8871A]/25 bg-[#FFF7ED] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2610C]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E8871A]" />
+              Campus Placement Partners
+            </span>
+
             <h2
               id="top-recruiters-heading"
-              className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
+              className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl"
               style={{
                 color: "var(--gu-navy)",
               }}
@@ -107,123 +190,74 @@ export default function TopRecruitersSection({
             </h2>
 
             <div
-              className="mx-auto mt-5 h-1 w-16 rounded-full"
+              className="mx-auto mt-4 h-1 w-16 rounded-full"
               style={{
                 backgroundColor: "var(--gu-gold)",
               }}
             />
+
+            <p
+              className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed sm:text-base"
+              style={{
+                color: "var(--gu-text-muted)",
+              }}
+            >
+              Leading global and national organizations hiring Geeta University graduates across technology, management, healthcare, and engineering.
+            </p>
           </motion.div>
 
-          {/* Recruiter marquee & scroll container */}
+          {/* Multi-row Recruiter Showcase Grid (3–4 clean visible lines) */}
           <motion.div
             variants={itemVariants}
-            className="group relative mt-10 overflow-hidden rounded-2xl border py-6 shadow-sm md:mt-12 md:py-8"
-            style={{
-              borderColor: "rgba(6, 53, 95, 0.10)",
-              backgroundColor: "var(--gu-bg)",
-            }}
+            className="mt-10 md:mt-12 rounded-3xl border border-slate-200/80 bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 p-4 sm:p-6 lg:p-8 shadow-[0_18px_50px_-24px_rgba(10,31,68,0.16)]"
           >
-            {/* Left navigation arrow */}
-            {maxIndex > 0 && (
-              <button
-                type="button"
-                onClick={prev}
-                aria-label="Scroll left"
-                className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-30 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-white/95 backdrop-blur-md text-[#0A1F44] shadow-md transition-all duration-300 hover:border-[#E8871A] hover:bg-[#0A1F44] hover:text-[#E8871A] hover:scale-110 active:scale-95 pointer-events-auto cursor-pointer"
-              >
-                <ChevronLeft size={19} strokeWidth={2.5} />
-              </button>
-            )}
-
-            {/* Right navigation arrow */}
-            {maxIndex > 0 && (
-              <button
-                type="button"
-                onClick={next}
-                aria-label="Scroll right"
-                className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-30 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-slate-200 bg-white/95 backdrop-blur-md text-[#0A1F44] shadow-md transition-all duration-300 hover:border-[#E8871A] hover:bg-[#0A1F44] hover:text-[#E8871A] hover:scale-110 active:scale-95 pointer-events-auto cursor-pointer"
-              >
-                <ChevronRight size={19} strokeWidth={2.5} />
-              </button>
-            )}
-
-            {/* Left gradient */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 sm:w-28"
-              style={{
-                background:
-                  "linear-gradient(to right, var(--gu-bg), transparent)",
-              }}
-            />
-
-            {/* Right gradient */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 sm:w-28"
-              style={{
-                background:
-                  "linear-gradient(to left, var(--gu-bg), transparent)",
-              }}
-            />
-
-            {/* Horizontally Scrollable Container */}
-            <div
-              ref={containerRef}
-              onScroll={handleScroll}
-              onMouseDown={handleMouseDown}
-              onMouseLeave={handleMouseLeave}
-              onMouseEnter={handleMouseEnter}
-              onMouseUp={handleMouseUp}
-              onMouseMove={handleMouseMove}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              className="flex w-full overflow-x-auto scroll-smooth cursor-grab active:cursor-grabbing select-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className={`grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3.5 md:grid-cols-5 lg:gap-4 ${desktopGridClass}`}
             >
-              <div className="flex w-max items-center py-2">
-                {items.map((recruiter, idx) => {
-                  const logoUrl = recruiter.logo;
-                  const isExternal =
-                    logoUrl?.startsWith("http://") || logoUrl?.startsWith("https://");
-                  const isUpload =
-                    Boolean(logoUrl?.startsWith("/uploads/") || logoUrl?.startsWith("uploads/"));
-                  const normalizedLogo =
-                    isExternal || !logoUrl
-                      ? logoUrl
-                      : logoUrl.startsWith("/")
-                      ? logoUrl
-                      : `/${logoUrl}`;
+              {items.map((recruiter, idx) => {
+                let visibilityClass = "flex";
+                if (!showAll) {
+                  if (idx >= DESKTOP_VISIBLE_COUNT) {
+                    visibilityClass = "hidden";
+                  } else if (idx >= MOBILE_VISIBLE_COUNT) {
+                    visibilityClass = "hidden md:flex";
+                  }
+                }
 
-                  return (
-                    <div
-                      key={recruiter.id || `${recruiter.name}-${idx}`}
-                      className="group/card mx-3 flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:mx-4 sm:h-28 sm:w-60 md:h-32 md:w-64 pointer-events-auto"
-                      style={{
-                        borderColor: "rgba(6, 53, 95, 0.08)",
-                      }}
-                    >
-                      {normalizedLogo ? (
-                        <div className="relative h-16 sm:h-20 md:h-22 w-[85%]">
-                          <Image
-                            src={normalizedLogo}
-                            alt={`${recruiter.name} logo`}
-                            fill
-                            sizes="(max-width: 640px) 180px, 240px"
-                            className="object-contain transition-all duration-300 pointer-events-none"
-                            unoptimized={isExternal}
-                          />
-                        </div>
-                      ) : (
-                        <span className="font-serif text-sm font-bold text-[#0A1F44] truncate px-2 text-center">
-                          {recruiter.name}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                return (
+                  <RecruiterLogoCard
+                    key={recruiter.id || `${recruiter.name}-${idx}`}
+                    recruiter={recruiter}
+                    visibilityClass={visibilityClass}
+                  />
+                );
+              })}
             </div>
+
+            {(hasMobileOverflow || hasDesktopOverflow) && (
+              <div
+                className={`mt-6 flex justify-center ${
+                  hasDesktopOverflow ? "" : "md:hidden"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0A1F44] shadow-xs transition-all duration-200 hover:border-[#E8871A] hover:text-[#E8871A]"
+                >
+                  <span>
+                    {showAll
+                      ? "Show Less"
+                      : `View All Recruiters (${items.length})`}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      showAll ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       </div>

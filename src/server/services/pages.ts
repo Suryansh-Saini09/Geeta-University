@@ -570,10 +570,14 @@ export const getPublishedPlacementsPage = cache(async function getPublishedPlace
   return unstable_cache(
     async () => {
       try {
-    const [sections, pageRecord] = await Promise.all([
+    const [sections, recruiters, pageRecord] = await Promise.all([
       prisma.pageSection.findMany({
         where: { pageSlug: "placements", status: "PUBLISHED" },
         orderBy: { sortOrder: "asc" },
+      }),
+      prisma.recruiter.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
       }),
       prisma.page.findUnique({
         where: { slug: "placements" },
@@ -586,6 +590,11 @@ export const getPublishedPlacementsPage = cache(async function getPublishedPlace
       sectionMap[sec.sectionKey] = getLocalizedBody(sec.body, sec.translations, locale);
     });
 
+    const localizedRecruiters = recruiters.map((r: any) => ({
+      ...r,
+      name: getLocalizedField(r, "name", locale),
+    }));
+
     const localizedSeo = pageRecord?.seo
       ? {
           ...pageRecord.seo,
@@ -597,11 +606,12 @@ export const getPublishedPlacementsPage = cache(async function getPublishedPlace
 
     return {
       sections: sectionMap,
+      recruiters: localizedRecruiters,
       seo: localizedSeo,
     };
   } catch (err: any) {
     serverLogger.error("[CMS DB ERROR] getPublishedPlacementsPage failed", err, { module: "pages", action: "getPublishedPlacementsPage" });
-    return { sections: {}, seo: null };
+    return { sections: {}, recruiters: [], seo: null };
   }
     },
     ["placements-page", locale],

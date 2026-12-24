@@ -371,5 +371,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  // Ensure standalone SCSE landing page remains indexed in sitemap even during DB fallback
+  registerEntry({
+    url: `${baseUrl}/programs/school-of-computer-science-and-engineering`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  });
+
   return Array.from(urlMap.values());
 }

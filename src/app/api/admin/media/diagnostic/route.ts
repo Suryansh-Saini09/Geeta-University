@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { requireAdminSession } from "@/server/auth/session";
-import { assertPermission } from "@/server/auth/permissions";
+import { getAdminSession } from "@/server/auth/session";
+import { hasPermission } from "@/server/auth/permissions";
 import {
   runStorageDiagnostic,
   inspectAssetStorage,
@@ -11,9 +11,12 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   try {
-    // Restrict access strictly to authenticated administrators with manageContent authorization
-    const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    // Restrict access strictly to authenticated administrators with manageSettings authorization
+    const session = await getAdminSession();
+    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!hasPermission(session.user.role, "manageSettings")) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
 
     const { searchParams } = new URL(request.url);
     const assetQuery = searchParams.get("asset") || searchParams.get("key");
@@ -27,15 +30,8 @@ export async function GET(request: NextRequest) {
 
     const result = await runStorageDiagnostic();
     return NextResponse.json(result, { status: result.healthy ? 200 : 500 });
-  } catch (error: any) {
-    if (error?.digest?.startsWith?.("NEXT_REDIRECT")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-    const isForbidden = error?.message === "Forbidden";
-    return NextResponse.json(
-      { error: error?.message || "Unauthorized" },
-      { status: isForbidden ? 403 : 401 }
-    );
+  } catch {
+    return NextResponse.json({ error: "Diagnostic unavailable" }, { status: 500 });
   }
 }
 

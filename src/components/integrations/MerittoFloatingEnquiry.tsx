@@ -108,6 +108,7 @@ export default function MerittoFloatingEnquiry({
       <AnimatePresence>
         {isModalOpen && (
           <div
+            data-lenis-prevent
             className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"

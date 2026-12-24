@@ -78,7 +78,13 @@ async function auditContent() {
 
   // 1. HERO
   const heroBody: any = homeSecMap.get("hero") || {};
-  const heroMedia = [heroBody.heroImage, heroBody.posterImage, ...(heroBody.heroDroneShots || [])].filter(Boolean);
+  const heroMedia = [
+    heroBody.heroImage,
+    heroBody.posterImage,
+    heroBody.desktopHeroVideo,
+    heroBody.mobileHeroVideo,
+    ...(heroBody.heroDroneShots || []),
+  ].filter(Boolean);
   reports.push({
     section: "Home Hero",
     page: "home",

@@ -26,7 +26,7 @@ function SubmitButton() {
   );
 }
 
-export default function LoginForm() {
+export default function LoginForm({ showOtp }: { showOtp: boolean }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -107,7 +107,15 @@ export default function LoginForm() {
 
       {/* Submit Button */}
       <div className="pt-1">
-        <SubmitButton />
+        {showOtp && (
+        <label className="block text-sm text-slate-700">
+          Authenticator code
+          <input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code"
+            maxLength={6} pattern="[0-9]{6}" placeholder="6 digits if enrolled"
+            className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-slate-900" />
+        </label>
+      )}
+      <SubmitButton />
       </div>
     </form>
   );

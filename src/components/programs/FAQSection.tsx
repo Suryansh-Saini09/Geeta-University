@@ -9,6 +9,7 @@ interface FAQSectionProps {
   title?: string;
   subtitle?: string;
   faqs?: FAQ[];
+  standalone?: boolean;
 }
 
 export const DEFAULT_FAQS: FAQ[] = [
@@ -58,6 +59,7 @@ export default function FAQSection({
   title = "Frequently Asked Questions",
   subtitle = "Find answers to common questions about eligibility, courses, placements, and campus facilities.",
   faqs,
+  standalone = false,
 }: FAQSectionProps) {
   // Normalize FAQs
   const rawList = faqs && faqs.length > 0 ? faqs : DEFAULT_FAQS;
@@ -93,6 +95,324 @@ export default function FAQSection({
       faq.a.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  if (standalone) {
+    const isSearching = searchTerm.trim().length > 0;
+    const dynamicFaqCss = categories
+      .map((cat, cIdx) => {
+        const showSelector =
+          cIdx === 0
+            ? `#scse-faq-cat-0:checked ~ .scse-faq-list[data-searching="false"] .scse-faq-item`
+            : `#scse-faq-cat-${cIdx}:checked ~ .scse-faq-list[data-searching="false"] .scse-faq-item[data-cat-idx="${cIdx}"]`;
+        return `
+          ${showSelector} {
+            display: block;
+          }
+          #scse-faq-cat-${cIdx}:checked ~ .faq-categories-scroll label[for="scse-faq-cat-${cIdx}"] {
+            background: #0A1F44 !important;
+            color: #FFFFFF !important;
+            border-color: #0A1F44 !important;
+            box-shadow: 0 4px 12px rgba(10,31,68,0.15) !important;
+          }
+        `;
+      })
+      .join("\n");
+
+    return (
+      <section
+        id="FAQ"
+        style={{
+          background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
+          padding: "52px 0 48px",
+          position: "relative",
+          borderTop: "1px solid #E2E8F0",
+        }}
+      >
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
+            <h2
+              style={{
+                fontSize: 48,
+                fontWeight: 900,
+                color: "#0A1F44",
+                margin: 0,
+                lineHeight: 1.1,
+                letterSpacing: "-1.5px",
+              }}
+            >
+              {title}
+            </h2>
+            {subtitle && (
+              <p style={{ fontSize: 16, color: "#64748B", maxWidth: 640, margin: "14px auto 0", lineHeight: 1.6 }}>
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          {/* Search Bar */}
+          <div style={{ maxWidth: 600, margin: "0 auto 48px", position: "relative" }}>
+            <div style={{ position: "relative" }}>
+              <input
+                type="text"
+                placeholder="Search questions or keywords..."
+                aria-label="Search frequently asked questions"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="faq-search-input"
+                style={{
+                  width: "100%",
+                  padding: "16px 20px 16px 52px",
+                  borderRadius: "16px",
+                  border: "2px solid #E2E8F0",
+                  fontSize: "16px",
+                  fontWeight: 500,
+                  color: "#0A1F44",
+                  outline: "none",
+                  background: "#FFFFFF",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.02)",
+                  transition: "all 0.3s ease",
+                }}
+              />
+              <div style={{ position: "absolute", left: 18, top: "50%", transform: "translateY(-50%)", color: "#64748B" }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              {searchTerm && (
+                <button
+                  type="button"
+                  aria-label="Clear FAQ search"
+                  onClick={() => setSearchTerm("")}
+                  style={{
+                    position: "absolute",
+                    right: 18,
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    color: "#94A3B8",
+                    padding: 4,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="scse-faq-root">
+            {categories.map((cat, idx) => (
+              <input
+                key={`faq-radio-${cat}`}
+                type="radio"
+                name="scse-faq-cat"
+                id={`scse-faq-cat-${idx}`}
+                className="scse-faq-radio"
+                checked={activeCategory === cat}
+                onChange={() => setActiveCategory(cat)}
+              />
+            ))}
+
+            {categories.length > 2 && (
+              <div
+                role="tablist"
+                aria-label="FAQ Categories"
+                className="faq-categories-scroll hide-scroll"
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  marginBottom: 40,
+                  overflowX: "auto",
+                  paddingBottom: 12,
+                  justifyContent: "flex-start",
+                  flexWrap: "nowrap",
+                }}
+              >
+                {categories.map((cat, idx) => (
+                  <label
+                    key={cat}
+                    htmlFor={`scse-faq-cat-${idx}`}
+                    role="tab"
+                    aria-selected={activeCategory === cat}
+                    className="scse-faq-cat-label"
+                    style={{
+                      padding: "10px 20px",
+                      borderRadius: "100px",
+                      border: "1.5px solid",
+                      fontSize: "14px",
+                      fontWeight: 650,
+                      cursor: "pointer",
+                      whiteSpace: "nowrap",
+                      transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                    }}
+                  >
+                    {cat}
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {/* All FAQs rendered in SSR HTML using native <details>/<summary> for crawler & no-JS accessibility */}
+            <div
+              className="scse-faq-list"
+              data-searching={isSearching ? "true" : "false"}
+              style={{ maxWidth: 900, margin: "0 auto" }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                {normalizedFaqs.map((faq, idx) => {
+                  const catIdx = categories.indexOf(faq.category);
+                  const matchesCategory = activeCategory === "All" || faq.category === activeCategory;
+                  const matchesSearch =
+                    faq.q.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    faq.a.toLowerCase().includes(searchTerm.toLowerCase());
+                  const isHiddenBySearch = isSearching && (!matchesCategory || !matchesSearch);
+
+                  return (
+                    <details
+                      key={idx}
+                      data-cat-idx={catIdx}
+                      hidden={isHiddenBySearch}
+                      className="group scse-faq-item rounded-[16px] border border-[#E2E8F0] bg-white overflow-hidden transition-all duration-300 shadow-[0_2px_8px_rgba(0,0,0,0.01)] open:shadow-[0_10px_25px_rgba(10,31,68,0.05)]"
+                    >
+                      <summary
+                        className="scse-faq-summary list-none [&::-webkit-details-marker]:hidden"
+                        style={{
+                          width: "100%",
+                          padding: "24px 28px",
+                          cursor: "pointer",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 20,
+                          textAlign: "left",
+                          outline: "none",
+                        }}
+                      >
+                        <span className="text-[17px] font-bold leading-[1.4] text-[#0A1F44] group-open:text-[#E8871A] transition-colors duration-200">
+                          {faq.q}
+                        </span>
+                        <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 bg-[#F1F5F9] text-[#64748B] group-open:bg-[#E8871A]/10 group-open:text-[#E8871A]">
+                          <svg
+                            className="group-open:hidden"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                          </svg>
+                          <svg
+                            className="hidden group-open:block"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                          </svg>
+                        </div>
+                      </summary>
+
+                      <div
+                        style={{
+                          padding: "16px 28px 24px",
+                          fontSize: "15px",
+                          lineHeight: 1.7,
+                          color: "#475569",
+                          fontWeight: 450,
+                          borderTop: "1px solid #F1F5F9",
+                          whiteSpace: "pre-line",
+                        }}
+                      >
+                        {faq.a}
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+
+              {isSearching && filteredFaqs.length === 0 && (
+                <div
+                  style={{
+                    textAlign: "center",
+                    padding: "48px 24px",
+                    background: "#FFFFFF",
+                    borderRadius: "16px",
+                    border: "1px dashed #CBD5E1",
+                    marginTop: 16,
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
+                    <Search size={40} color="#94A3B8" />
+                  </div>
+                  <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#0A1F44", margin: "0 0 8px" }}>No Results Found</h3>
+                  <p style={{ color: "#64748B", fontSize: "14px", margin: 0 }}>
+                    We couldn&apos;t find any questions matching &ldquo;{searchTerm}&rdquo;. Try another search term or clear the filter.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <style>{`
+          .hide-scroll::-webkit-scrollbar {
+            display: none;
+          }
+          .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+          .scse-faq-radio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+          }
+          .scse-faq-list[data-searching="false"] .scse-faq-item {
+            display: none;
+          }
+          ${dynamicFaqCss}
+          .scse-faq-cat-label {
+            background: #FFFFFF;
+            color: #475569;
+            border-color: #E2E8F0;
+          }
+          .scse-faq-cat-label:hover {
+            border-color: #0A1F44;
+            color: #0A1F44;
+          }
+          .faq-search-input:focus {
+            border-color: #E8871A !important;
+            box-shadow: 0 4px 20px rgba(232,135,26,0.1) !important;
+          }
+          @media (max-width: 768px) {
+            .faq-categories-scroll {
+              justify-content: flex-start !important;
+              padding-left: 4px;
+            }
+          }
+        `}</style>
+      </section>
+    );
+  }
 
   return (
     <section

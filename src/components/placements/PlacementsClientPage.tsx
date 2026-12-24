@@ -17,14 +17,19 @@ import FAQSection from "@/components/programs/FAQSection";
 const VideoModal = dynamic(() => import("@/components/campus-life/VideoModal"), {
   ssr: false,
 });
-import { placementFaqs } from "@/data/placements";
+import { placementFaqs, allRecruiterCompanies } from "@/data/placements";
+import {
+  buildPlacementMarqueeRecruiters,
+  normalizeDirectoryCompanies,
+} from "@/lib/recruiters/placementLogos";
 
 interface PlacementsClientPageProps {
   sections: Record<string, any>;
+  recruiters?: Array<{ name?: string | null; logo?: string | null }>;
   seo: any;
 }
 
-export default function PlacementsClientPage({ sections }: PlacementsClientPageProps) {
+export default function PlacementsClientPage({ sections, recruiters }: PlacementsClientPageProps) {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [videoConfig, setVideoConfig] = useState({
     videoId: "LqKxm1hUDbQ",
@@ -52,12 +57,15 @@ export default function PlacementsClientPage({ sections }: PlacementsClientPageP
     category: faq.category || "Placements",
   }));
 
-  const recruitersList =
-    sections.recruiters?.companies && sections.recruiters.companies.length > 0
-      ? sections.recruiters.companies.map((c: any) =>
-          typeof c === "string" ? { name: c } : c
-        )
-      : undefined;
+  const marqueeRecruiters = buildPlacementMarqueeRecruiters({
+    dbRecruiters: recruiters,
+    sectionCompanies: sections.recruiters?.companies,
+  });
+
+  const directoryCompanies = normalizeDirectoryCompanies(
+    sections.recruiters?.companies,
+    allRecruiterCompanies
+  );
 
   return (
     <div className="min-w-0 overflow-x-clip bg-[#F7F9FC] text-[#0A1F44]">
@@ -71,7 +79,7 @@ export default function PlacementsClientPage({ sections }: PlacementsClientPageP
       <div id="recruiters" className="scroll-mt-[190px]">
         <TopRecruiters
           title={sections.recruiters?.title || "Top Recruiters"}
-          recruiters={recruitersList}
+          recruiters={marqueeRecruiters}
         />
       </div>
 
@@ -79,7 +87,10 @@ export default function PlacementsClientPage({ sections }: PlacementsClientPageP
       <CareerDevelopmentCell data={sections.cdc} />
 
       {/* 5. Placement Snapshot & Package Breakdown */}
-      <PlacementSnapshotSection data={sections.placement_snapshot} />
+      <PlacementSnapshotSection
+        data={sections.placement_snapshot}
+        companies={directoryCompanies}
+      />
 
       {/* 6. Student Success Stories */}
       <StudentSuccessStories data={sections.student_stories} />

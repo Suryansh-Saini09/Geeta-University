@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const errorMessages: Record<string, string> = {
   "invalid-input": "Enter a valid email and password.",
-  "invalid-credentials": "The email or password is incorrect.",
+  "invalid-credentials": "Check your email, password and authenticator code, then try again.",
   "too-many-attempts": "Too many failed sign-in attempts. Please wait 15 minutes before trying again.",
   "database-error": "Sign-in is temporarily unavailable. Please try again shortly.",
   "session-error": "Failed to create an active session. Please try again.",
@@ -87,7 +87,7 @@ export default async function AdminLoginPage({
             ) : null}
 
             {/* Form */}
-            <LoginForm />
+            <LoginForm showOtp={Boolean(process.env.ADMIN_TOTP_KEYS || process.env.ADMIN_MFA_REQUIRED === "true")} />
           </div>
 
           {/* Footer Copyright */}

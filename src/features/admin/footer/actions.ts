@@ -59,7 +59,7 @@ export async function updateFooterBannerAction(
 ): Promise<ActionResponse<FooterBanner>> {
   try {
     const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    assertPermission(session.user.role, "manageNavigation");
 
     const parsed = footerBannerSchema.safeParse(rawBanner);
     if (!parsed.success) {
@@ -114,7 +114,7 @@ export async function updateFooterBrandingAction(
 ): Promise<ActionResponse<FooterBranding>> {
   try {
     const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    assertPermission(session.user.role, "manageNavigation");
 
     const parsed = footerBrandingSchema.safeParse(rawBranding);
     if (!parsed.success) {
@@ -169,7 +169,7 @@ export async function updateFooterLegalAction(
 ): Promise<ActionResponse<FooterLegal>> {
   try {
     const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    assertPermission(session.user.role, "manageNavigation");
 
     const parsed = footerLegalSchema.safeParse(rawLegal);
     if (!parsed.success) {
@@ -627,7 +627,7 @@ export async function saveAllFooterSettingsAction(
 ): Promise<ActionResponse<FooterSettings>> {
   try {
     const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    assertPermission(session.user.role, "manageNavigation");
 
     const parsed = footerSettingsSchema.safeParse(rawSettings);
     if (!parsed.success) {
@@ -682,7 +682,7 @@ export async function uploadFooterDocumentAction(formData: FormData): Promise<
 > {
   try {
     const session = await requireAdminSession();
-    assertPermission(session.user.role, "manageContent");
+    assertPermission(session.user.role, "manageNavigation");
 
     const file = formData.get("file");
     if (!(file instanceof File) || file.size === 0) {

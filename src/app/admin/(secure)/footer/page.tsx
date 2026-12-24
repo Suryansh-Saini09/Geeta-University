@@ -16,7 +16,7 @@ export const metadata = {
 export default async function FooterAdminPage() {
   const session = await requireAdminSession();
 
-  if (!hasPermission(session.user.role, "manageContent")) {
+  if (!hasPermission(session.user.role, "manageNavigation")) {
     notFound();
   }
 

@@ -162,11 +162,11 @@ export default function SmartCampusSection({ data }: SmartCampusSectionProps) {
           {/* ENROLYX ENQUIRY FORM (Right column on desktop; right below intro on mobile) */}
           <motion.div
             variants={itemVariants}
-            className="flex w-full justify-center lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:justify-end"
+            className="static flex w-full justify-center lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:justify-end"
           >
             <div
               id="home-enquiry-form"
-              className="w-full max-w-[430px] overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.22),0_2px_6px_rgba(16,32,58,0.06)] transition-all duration-300 lg:max-w-none"
+              className="w-full max-w-[430px] overflow-clip rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(16,32,58,0.22),0_2px_6px_rgba(16,32,58,0.06)] transition-all duration-300 lg:max-w-none lg:overflow-hidden"
             >
               {activeSlot !== "inline" ? (
                 <div className="flex flex-col items-center justify-center px-6 py-16 text-center">

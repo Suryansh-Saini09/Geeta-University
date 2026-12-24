@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/security/requestJson";
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -94,22 +95,13 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  let body: Record<string, unknown>;
-  try {
-    const parsed: unknown = await request.json();
-    const record = asObjectRecord(parsed);
-    if (!record) {
-      return NextResponse.json(
-        { error: "Bad Request", message: "Request body must be a JSON object." },
-        { status: 400 }
-      );
-    }
-    body = record;
-  } catch {
-    return NextResponse.json(
-      { error: "Bad Request", message: "Invalid JSON payload." },
-      { status: 400 }
-    );
+  const input = await readJson(request, 2 * 1024 * 1024, true);
+  if (input.status !== 200) {
+    return NextResponse.json({ error: input.message }, { status: input.status });
+  }
+  const body = asObjectRecord(input.body);
+  if (!body) {
+    return NextResponse.json({ error: "Expected a JSON object." }, { status: 400 });
   }
 
   try {
@@ -269,7 +261,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json(
       {
         error: "Bad Request",
-        message: `Unsupported action or event '${rawAction}'. Supported: create, update, publish, unpublish, delete, reindex.`,
+        message: "Unsupported search operation.",
       },
       { status: 400 }
     );

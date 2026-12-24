@@ -118,7 +118,7 @@ export default async function AdminMediaPage({ searchParams }: AdminMediaPagePro
 
         {/* Action Controls & View Switcher */}
         <div className="flex items-center gap-3">
-          <StorageDiagnosticModal />
+          {hasPermission(session.user.role, "manageSettings") && <StorageDiagnosticModal />}
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
             <Link
               href={buildUrl({ view: "grid" })}

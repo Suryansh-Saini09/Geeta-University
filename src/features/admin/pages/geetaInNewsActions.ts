@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { CACHE_TAGS, invalidateCacheTag } from "@/server/cache/tags";
 import { prisma } from "@/server/db/client";
+import { assertPermission } from "@/server/auth/permissions";
 import { requireAdminSession } from "@/server/auth/session";
 import { recordAuditLog } from "@/server/services/auditLogs";
 import { safeActionError } from "@/lib/cms/errorSanitizer";
@@ -54,6 +55,7 @@ function normalizeStatus(
 export async function saveGeetaNewsItemAction(rawItem: any) {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
 
     // 1. Validation
     const validated = GeetaNewsItemSchema.parse(rawItem);
@@ -97,6 +99,11 @@ export async function saveGeetaNewsItemAction(rawItem: any) {
 
     // 4. Update or Insert
     const existingIndex = items.findIndex((it) => it.id === normalizedItem.id);
+    // Editors may save drafts, but cannot change the visibility of existing items.
+    if (canonicalStatus !== "DRAFT" ||
+        (existingIndex >= 0 && normalizeStatus(items[existingIndex].status) !== "DRAFT")) {
+      assertPermission(session.user.role, "publishContent");
+    }
     let beforeState: any = null;
     let isCreate = false;
 
@@ -196,6 +203,7 @@ export async function saveGeetaNewsItemAction(rawItem: any) {
 export async function deleteGeetaNewsItemAction(itemId: string) {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "deleteContent");
 
     const currentSection = await prisma.pageSection.findUnique({
       where: {
@@ -272,6 +280,7 @@ export async function updateGeetaNewsItemStatusAction(
 ) {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "publishContent");
 
     const currentSection = await prisma.pageSection.findUnique({
       where: {
@@ -294,6 +303,9 @@ export async function updateGeetaNewsItemStatusAction(
       return { success: false as const, error: "Item not found" };
     }
 
+    if (!["PUBLISHED", "DRAFT", "INACTIVE", "ARCHIVED"].includes(newStatus)) {
+      return { success: false as const, error: "Invalid news status." };
+    }
     const previousStatus = items[targetIndex].status;
     items[targetIndex] = {
       ...items[targetIndex],
@@ -350,6 +362,7 @@ export async function reorderGeetaNewsItemAction(
 ) {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "publishContent");
 
     const currentSection = await prisma.pageSection.findUnique({
       where: {
@@ -434,6 +447,7 @@ export async function reorderGeetaNewsItemAction(
 export async function updateGeetaInNewsHeroAction(rawHero: any) {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "publishContent");
     const validated = GeetaInNewsHeroSchema.parse(rawHero);
 
     const currentSection = await prisma.pageSection.findUnique({

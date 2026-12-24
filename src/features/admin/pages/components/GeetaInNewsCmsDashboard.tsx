@@ -47,6 +47,8 @@ import {
 import { slugify, sanitizeHtml } from "@/lib/cms/htmlSanitizer";
 
 interface GeetaInNewsCmsDashboardProps {
+  canPublish: boolean;
+  canDelete: boolean;
   initialData: {
     sections: Record<string, any>;
     seo: any;
@@ -69,7 +71,7 @@ function getTodayFormatted(): string {
   return `${d}-${m}-${y}`;
 }
 
-export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboardProps) {
+export function GeetaInNewsCmsDashboard({ initialData, canPublish, canDelete }: GeetaInNewsCmsDashboardProps) {
   const [activeTab, setActiveTab] = useState<"items" | "hero" | "seo">("items");
 
   // Section data from DB
@@ -160,7 +162,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
     category: "News",
     date: getTodayFormatted(),
     order: 0,
-    status: "PUBLISHED",
+    status: canPublish ? "PUBLISHED" : "DRAFT",
     image: "",
     fullImage: "",
     altText: "",
@@ -303,7 +305,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
       category: "News",
       date: getTodayFormatted(),
       order: 0,
-      status: "PUBLISHED",
+      status: canPublish ? "PUBLISHED" : "DRAFT",
       image: "",
       fullImage: "",
       altText: "",
@@ -829,7 +831,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                           <td className="py-3 px-4 text-slate-400 font-mono text-[11px] font-bold">
                             <div className="flex items-center gap-1">
                               <span>#{itemIndex + 1}</span>
-                              {sortBy === "order" && (
+                              {canPublish && sortBy === "order" && (
                                 <div className="flex flex-col">
                                   <button
                                     type="button"
@@ -914,7 +916,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                           <td className="py-3 px-4 whitespace-nowrap">
                             <select
                               value={(item.status || "PUBLISHED").toUpperCase()}
-                              disabled={isPending}
+                              disabled={isPending || !canPublish}
                               onChange={(e) =>
                                 handleQuickStatusChange(item.id, e.target.value as any)
                               }
@@ -935,6 +937,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                               <button
                                 type="button"
                                 title="Edit Item"
+                                disabled={!canPublish && item.status !== "DRAFT"}
                                 onClick={() => handleOpenEditModal(item)}
                                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100 transition shadow-2xs"
                               >
@@ -946,8 +949,9 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                               <button
                                 type="button"
                                 title="Delete Item"
+                                disabled={!canDelete}
                                 onClick={() => setDeleteTarget(item)}
-                                className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition"
+                                className="disabled:opacity-30 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1014,7 +1018,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
             </div>
             <button
               type="button"
-              disabled={isPending}
+              disabled={isPending || !canPublish}
               onClick={handleSaveHero}
               className="inline-flex items-center gap-2 rounded-xl bg-[#0A1F44] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1A3A6B] disabled:opacity-50 transition"
             >
@@ -1419,6 +1423,7 @@ export function GeetaInNewsCmsDashboard({ initialData }: GeetaInNewsCmsDashboard
                         Lifecycle Status <span className="text-rose-500">*</span>
                       </label>
                       <select
+                        disabled={!canPublish}
                         value={(formValues.status || "PUBLISHED").toUpperCase()}
                         onChange={(e) => updateFormField("status", e.target.value as any)}
                         className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0A1F44]"

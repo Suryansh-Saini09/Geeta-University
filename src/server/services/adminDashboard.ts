@@ -48,7 +48,7 @@ export interface DashboardStats {
   }>;
 }
 
-async function queryStatsBatch() {
+async function queryStatsBatch(canViewLogs: boolean) {
   const [
     pagesTotal,
     pagesPublished,
@@ -98,7 +98,7 @@ async function queryStatsBatch() {
     prisma.adminUser.count(),
   ]);
 
-  const recentLogs = await prisma.auditLog.findMany({
+  const recentLogs = canViewLogs ? await prisma.auditLog.findMany({
     take: 6,
     orderBy: { createdAt: "desc" },
     include: {
@@ -109,7 +109,7 @@ async function queryStatsBatch() {
         },
       },
     },
-  });
+  }) : [];
 
   const recentActivity = recentLogs.map((log) => ({
     id: log.id,
@@ -175,14 +175,14 @@ async function queryStatsBatch() {
 
 import { serverLogger } from "@/lib/security/logger";
 
-export async function getAdminDashboardStats(): Promise<DashboardStats> {
+export async function getAdminDashboardStats(canViewLogs = false): Promise<DashboardStats> {
   try {
     try {
-      return await queryStatsBatch();
+      return await queryStatsBatch(canViewLogs);
     } catch (firstError) {
       serverLogger.warn("First attempt to query admin dashboard stats failed, retrying", firstError, { module: "adminDashboard", action: "getAdminDashboardStats" });
       await new Promise((resolve) => setTimeout(resolve, 500));
-      return await queryStatsBatch();
+      return await queryStatsBatch(canViewLogs);
     }
   } catch (error) {
     serverLogger.error("Failed to query admin dashboard stats", error, { module: "adminDashboard", action: "getAdminDashboardStats" });

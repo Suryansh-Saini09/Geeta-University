@@ -9,10 +9,12 @@ import type { VisionMissionData } from "@/data/programs/types";
 interface VisionMissionSectionProps {
   data?: VisionMissionData;
   schoolName?: string;
+  standalone?: boolean;
 }
 
 export default function VisionMissionSection({
   data,
+  standalone = false,
 }: VisionMissionSectionProps = {}) {
   const [openSection, setOpenSection] = useState<"vision" | "mission" | null>(null);
 
@@ -32,6 +34,74 @@ export default function VisionMissionSection({
   const toggleSection = (section: "vision" | "mission") => {
     setOpenSection((prev) => (prev === section ? null : section));
   };
+
+  if (standalone) {
+    return (
+      <div id="vision-mission" className="w-full pt-4 pb-2">
+        <div id="VisionMission" className="w-full">
+          <div className="flex flex-col gap-3.5 sm:gap-4">
+            {/* ==================== OUR VISION ACCORDION ITEM (Native <details> for SSR + No-JS) ==================== */}
+            {cleanVision && (
+              <details className="group rounded-2xl border border-slate-200 bg-white text-[#0B1B3D] transition-all duration-300 overflow-hidden shadow-sm shadow-slate-200/40 hover:border-[#E8871A]/50 open:bg-[#0B1B3D] open:border-[#0B1B3D] open:text-white open:shadow-lg open:shadow-[#0B1B3D]/10">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 text-left transition-colors">
+                  <div className="flex flex-col">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-wide text-[#0B1B3D] group-open:text-[#E8871A]">
+                      Our Vision
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 line-clamp-1 mt-1 font-normal group-open:hidden">
+                      &ldquo;{cleanVision.substring(0, 90)}...&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-[#E8871A] group-open:bg-white/10 group-open:text-white group-open:rotate-180">
+                    <ChevronDown className="w-5 h-5 transition-transform duration-300" />
+                  </div>
+                </summary>
+
+                <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-white/10 relative">
+                  <div className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[#162A52] pointer-events-none opacity-80" />
+                  <p className="relative z-10 text-slate-200 text-base sm:text-lg leading-relaxed font-normal">
+                    &ldquo;{cleanVision}&rdquo;
+                  </p>
+                </div>
+              </details>
+            )}
+
+            {/* ==================== OUR MISSION ACCORDION ITEM (Native <details> for SSR + No-JS) ==================== */}
+            {missionItems.length > 0 && (
+              <details className="group rounded-2xl border border-slate-200 bg-white text-[#0B1B3D] transition-all duration-300 overflow-hidden shadow-sm shadow-slate-200/40 hover:border-[#E8871A]/50 open:bg-[#0B1B3D] open:border-[#0B1B3D] open:text-white open:shadow-lg open:shadow-[#0B1B3D]/10">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 text-left transition-colors">
+                  <div className="flex flex-col">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-wide text-[#0B1B3D] group-open:text-[#E8871A]">
+                      Our Mission
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 line-clamp-1 mt-1 font-normal group-open:hidden">
+                      {missionItems[0]}
+                    </p>
+                  </div>
+
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-[#E8871A] group-open:bg-white/10 group-open:text-white group-open:rotate-180">
+                    <ChevronDown className="w-5 h-5 transition-transform duration-300" />
+                  </div>
+                </summary>
+
+                <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-white/10 relative">
+                  <ul className="space-y-3.5 sm:space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed">
+                    {missionItems.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3.5">
+                        <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#E8871A]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div id="vision-mission" className="w-full pt-4 pb-2">

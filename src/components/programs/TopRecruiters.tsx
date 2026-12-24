@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import type { RecruiterItem } from "@/data/programs/types";
+import { resolveKnownRecruiterLogo } from "@/lib/recruiters/placementLogos";
 
 export const BRAND_DATA: Record<string, { src: string; width: number; height: number; label: string }> = {
   "Cincooni Systems": {
@@ -285,65 +286,100 @@ export const DEFAULT_BRAND_KEYS_ROW2 = [
 ];
 
 function RecruiterCard({ name, customLogo }: { name: string; customLogo?: string | null }) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const brand = BRAND_DATA[name];
-  const imageSrc = customLogo || brand?.src;
+  const resolvedSrc = customLogo || brand?.src || resolveKnownRecruiterLogo(name);
+  const imageSrc = resolvedSrc && failedSrc !== resolvedSrc ? resolvedSrc : undefined;
 
   return (
-    <div
-      style={{
-        display: "inline-flex",
-        flexShrink: 0,
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        width: 220,
-        height: 110,
-        margin: "0 12px",
-        padding: "0 28px",
-        borderRadius: 16,
-        background: "#FFFFFF",
-        boxShadow: "0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06)",
-        border: "1px solid rgba(0,0,0,0.04)",
-        position: "relative",
-        overflow: "hidden",
-        cursor: "default",
-        transition: "transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = "translateY(-6px) scale(1.03)";
-        e.currentTarget.style.boxShadow = "0 16px 40px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = "none";
-        e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06)";
-      }}
-    >
+    <div className="rec-card">
       {imageSrc ? (
-        <div className="relative flex items-center justify-center w-full h-[56px]">
+        <div className="relative flex items-center justify-center w-full h-[60px]">
           <Image
+            key={imageSrc}
             src={imageSrc}
             alt={brand?.label || name}
             fill
-            sizes="160px"
-            loading="lazy"
+            sizes="164px"
+            loading="eager"
+            decoding="async"
             className="object-contain pointer-events-none"
-            onError={(e) => {
-              const parent = e.currentTarget.parentElement;
-              const card = parent?.parentElement;
-              if (parent && card) {
-                parent.style.display = "none";
-                const span = document.createElement("span");
-                span.textContent = name;
-                span.style.cssText = "font-size:14px;font-weight:700;color:#1A1A2E;text-align:center;";
-                card.appendChild(span);
-              }
-            }}
+            onError={() => setFailedSrc(imageSrc)}
           />
         </div>
       ) : (
         <span style={{ fontSize: 14, fontWeight: 700, color: "#1A1A2E", textAlign: "center" }}>{name}</span>
       )}
+    </div>
+  );
+}
+
+interface MarqueeRowProps {
+  items: { name: string; logo?: string | null }[];
+  rowKey: string;
+  reverse?: boolean;
+  durationSec: number;
+  containerStyle?: React.CSSProperties;
+}
+
+function MarqueeRow({
+  items,
+  rowKey,
+  reverse = false,
+  durationSec,
+  containerStyle,
+}: MarqueeRowProps) {
+  return (
+    <div style={{ position: "relative", zIndex: 1, ...containerStyle }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: 180,
+          zIndex: 2,
+          pointerEvents: "none",
+          background: "linear-gradient(90deg, #D94E1A 0%, transparent 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          left: "auto",
+          right: 0,
+          width: 180,
+          zIndex: 2,
+          pointerEvents: "none",
+          background: "linear-gradient(-90deg, #D94E1A 0%, transparent 100%)",
+        }}
+      />
+      <div className="rec-marquee-viewport">
+        <div
+          className={`rec-marquee ${reverse ? "rec-marquee-r2" : "rec-marquee-r1"}`}
+          style={{ ["--rec-duration" as string]: `${durationSec}s` }}
+        >
+          <div className="flex shrink-0">
+            {items.map((item, i) => (
+              <RecruiterCard
+                key={`${rowKey}-a-${item.name}-${i}`}
+                name={item.name}
+                customLogo={item.logo}
+              />
+            ))}
+          </div>
+          <div className="flex shrink-0" aria-hidden="true">
+            {items.map((item, i) => (
+              <RecruiterCard
+                key={`${rowKey}-b-${item.name}-${i}`}
+                name={item.name}
+                customLogo={item.logo}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -372,6 +408,10 @@ export default function TopRecruiters({
     listRow2 = recruiters.slice(half).map((r) => ({ name: r.name, logo: r.logo }));
   }
 
+  // Scale loop duration by item count (~4s per 244px card slot ≈ 61 px/s; ~4.6s ≈ 53 px/s for row 2)
+  const row1DurationSec = Math.max(28, Math.round(listRow1.length * 4));
+  const row2DurationSec = Math.max(32, Math.round(listRow2.length * 4.6));
+
   return (
     <section
       id="TopRecruiters"
@@ -391,7 +431,68 @@ export default function TopRecruiters({
           0%   { transform: translateX(-50%); }
           100% { transform: translateX(0); }
         }
-        .rec-marquee:hover { animation-play-state: paused !important; }
+        .rec-marquee-viewport {
+          position: relative;
+          overflow: hidden;
+        }
+        .rec-marquee {
+          display: flex;
+          width: max-content;
+          padding: 10px 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .rec-marquee-r1 {
+            animation: marqueeLoop var(--rec-duration, 40s) linear infinite;
+          }
+          .rec-marquee-r2 {
+            animation: marqueeLoopRev var(--rec-duration, 44s) linear infinite;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .rec-marquee-viewport {
+            overflow-x: auto;
+            scrollbar-width: none;
+          }
+          .rec-marquee-viewport::-webkit-scrollbar {
+            display: none;
+          }
+        }
+        .rec-marquee-viewport:hover .rec-marquee,
+        .rec-marquee-viewport:focus-within .rec-marquee {
+          animation-play-state: paused !important;
+        }
+        .rec-card {
+          display: inline-flex;
+          flex-shrink: 0;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          width: 220px;
+          height: 110px;
+          margin: 0 12px;
+          padding: 0 24px;
+          border-radius: 16px;
+          background: #FFFFFF;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+          border: 1px solid rgba(0,0,0,0.04);
+          position: relative;
+          overflow: hidden;
+          cursor: default;
+          transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+        }
+        .rec-card:hover {
+          transform: translateY(-6px) scale(1.03);
+          box-shadow: 0 16px 40px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .rec-card {
+            transition: box-shadow 0.2s ease;
+          }
+          .rec-card:hover {
+            transform: none;
+          }
+        }
         @keyframes recFadeUp {
           from { opacity: 0; transform: translateY(22px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -452,83 +553,22 @@ export default function TopRecruiters({
         </h2>
       </div>
 
-      {/* Row 1 — scrolls left */}
-      <div style={{ position: "relative", overflow: "hidden", paddingBottom: 8, zIndex: 1 }}>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: 180,
-            zIndex: 2,
-            pointerEvents: "none",
-            background: "linear-gradient(90deg, #D94E1A 0%, transparent 100%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            left: "auto",
-            right: 0,
-            width: 180,
-            zIndex: 2,
-            pointerEvents: "none",
-            background: "linear-gradient(-90deg, #D94E1A 0%, transparent 100%)",
-          }}
-        />
-        <div
-          className="rec-marquee"
-          style={{
-            display: "flex",
-            width: "max-content",
-            padding: "10px 0",
-            animation: "marqueeLoop 30s linear infinite",
-          }}
-        >
-          {[...listRow1, ...listRow1].map((item, i) => (
-            <RecruiterCard key={`r1-${item.name}-${i}`} name={item.name} customLogo={item.logo} />
-          ))}
-        </div>
-      </div>
+      <MarqueeRow
+        items={listRow1}
+        rowKey="r1"
+        durationSec={row1DurationSec}
+        containerStyle={{ paddingBottom: 8 }}
+      />
 
-      {/* Row 2 — scrolls right */}
-      <div style={{ position: "relative", overflow: "hidden", marginTop: 16, zIndex: 1 }}>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: 180,
-            zIndex: 2,
-            pointerEvents: "none",
-            background: "linear-gradient(90deg, #D94E1A 0%, transparent 100%)",
-          }}
+      {listRow2.length > 0 && (
+        <MarqueeRow
+          items={listRow2}
+          rowKey="r2"
+          reverse
+          durationSec={row2DurationSec}
+          containerStyle={{ marginTop: 16 }}
         />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            left: "auto",
-            right: 0,
-            width: 180,
-            zIndex: 2,
-            pointerEvents: "none",
-            background: "linear-gradient(-90deg, #D94E1A 0%, transparent 100%)",
-          }}
-        />
-        <div
-          className="rec-marquee"
-          style={{
-            display: "flex",
-            width: "max-content",
-            padding: "10px 0",
-            animation: "marqueeLoopRev 36s linear infinite",
-          }}
-        >
-          {[...listRow2, ...listRow2].map((item, i) => (
-            <RecruiterCard key={`r2-${item.name}-${i}`} name={item.name} customLogo={item.logo} />
-          ))}
-        </div>
-      </div>
+      )}
     </section>
   );
 }

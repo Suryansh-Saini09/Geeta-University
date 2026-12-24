@@ -11,9 +11,10 @@ import {
   revokeCurrentAdminSession,
   setAdminSessionCookie,
 } from "@/server/auth/session";
+import { institutionalEmail, requiresCode, validSecondFactor } from "@/server/auth/adminPolicy";
 import { verifyPassword } from "@/server/auth/password";
 import { getClientIp } from "@/server/auth/clientIp";
-import { checkRateLimit, resetRateLimit } from "@/server/auth/rateLimiter";
+import { limitRequest, clearRequestLimit } from "@/server/auth/requestLimits";
 import { adminLoginSchema } from "@/validations/adminAuth";
 import { serverLogger } from "@/lib/security/logger";
 
@@ -22,7 +23,7 @@ export async function loginAction(formData: FormData) {
   const clientIp = getClientIp(headerList);
 
   // Check IP rate limit (max 5 attempts per 15 minutes)
-  const ipRateLimit = checkRateLimit(`login_ip_${clientIp}`, 5, 900);
+  const ipRateLimit = await limitRequest(`login_ip_${clientIp}`, 5, 900);
   if (!ipRateLimit.success) {
     redirect("/admin/login?error=too-many-attempts");
   }
@@ -39,7 +40,7 @@ export async function loginAction(formData: FormData) {
   const normalizedEmail = parsed.data.email.toLowerCase();
 
   // Check email-specific rate limit
-  const emailRateLimit = checkRateLimit(`login_email_${normalizedEmail}`, 5, 900);
+  const emailRateLimit = await limitRequest(`login_email_${normalizedEmail}`, 5, 900);
   if (!emailRateLimit.success) {
     redirect("/admin/login?error=too-many-attempts");
   }
@@ -71,17 +72,32 @@ export async function loginAction(formData: FormData) {
     redirect("/admin/login?error=invalid-credentials");
   }
 
+  const now = Date.now();
+  if ((process.env.ADMIN_ENFORCE_EMAIL === "true" && !institutionalEmail(user.email))
+      || !validSecondFactor(user.id, formData.get("otp"), now)) {
+    redirect("/admin/login?error=invalid-credentials");
+  }
+
+  // An atomic update allows only one successful use per authenticator period.
+  const claimed = await prisma.adminUser.updateMany({
+    where: {
+      id: user.id, status: AdminUserStatus.ACTIVE, passwordHash: user.passwordHash, email: user.email,
+      ...(requiresCode(user.id) ? { OR: [
+        { lastLoginAt: null },
+        { lastLoginAt: { lt: new Date(now - now % 30_000) } },
+      ] } : {}),
+    },
+    data: { lastLoginAt: new Date(now) },
+  }).catch(() => null);
+  if (!claimed) redirect("/admin/login?error=database-error");
+  if (!claimed.count) redirect("/admin/login?error=invalid-credentials");
+
   try {
     // Reset rate limit counters on successful authentication
-    resetRateLimit(`login_ip_${clientIp}`);
-    resetRateLimit(`login_email_${normalizedEmail}`);
+    await clearRequestLimit(`login_ip_${clientIp}`);
+    await clearRequestLimit(`login_email_${normalizedEmail}`);
 
     const session = await createAdminSession(user.id);
-
-    await prisma.adminUser.update({
-      where: { id: user.id },
-      data: { lastLoginAt: new Date() },
-    });
 
     await prisma.auditLog.create({
       data: {

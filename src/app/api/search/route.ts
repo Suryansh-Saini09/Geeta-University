@@ -1,3 +1,6 @@
+import { serverLogger } from "@/lib/security/logger";
+import { getClientIp } from "@/server/auth/clientIp";
+import { limitRequest } from "@/server/auth/requestLimits";
 import { NextRequest, NextResponse } from "next/server";
 import { searchWebsite } from "@/lib/search/searchEngine";
 import { getAuthoritativeSearchDocuments } from "@/lib/search/searchRepository";
@@ -20,8 +23,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   try {
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") || "";
-    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-    const pageSize = Math.min(50, Math.max(1, parseInt(searchParams.get("pageSize") || "10", 10)));
+    if (query.length > 500 || (searchParams.get("category")?.length ?? 0) > 100) {
+      return NextResponse.json({ error: "Search request too long." }, { status: 400 });
+    }
+    const page = Math.min(100000, Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1));
+    const pageSize = Math.min(50, Math.max(1, parseInt(searchParams.get("pageSize") || "10", 10) || 10));
     const categoryFilter = searchParams.get("category");
 
     if (!query.trim()) {
@@ -34,6 +40,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         totalPages: 0,
       };
       return NextResponse.json(emptyResponse);
+    }
+
+    const quota = await limitRequest("search_ip_" + getClientIp(request.headers), 120, 60);
+    if (!quota.success) {
+      return NextResponse.json({ error: "Please wait before searching again." }, {
+        status: 429, headers: { "Retry-After": String(quota.resetSeconds), "Cache-Control": "no-store" },
+      });
     }
 
     // 1. Fetch authoritative indexed documents from MySQL search_documents table
@@ -57,11 +70,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       },
     });
   } catch (error) {
-    console.error("[/api/search] Error executing search:", error);
+    serverLogger.error("Search failed", error, { module: "search", action: "GET" });
     return NextResponse.json(
       {
-        error: "Internal Server Error during search execution",
-        details: error instanceof Error ? error.message : "Unknown error",
+        error: "Search is temporarily unavailable.",
       },
       { status: 500 }
     );
