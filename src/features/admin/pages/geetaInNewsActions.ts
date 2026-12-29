@@ -509,5 +509,14 @@ export async function updateGeetaInNewsHeroAction(rawHero: any) {
  * Update Geeta in News SEO Metadata
  */
 export async function updateGeetaInNewsSeoAction(seoData: any) {
-  return updatePageSeoAction("geeta-in-news", seoData);
+  try {
+    const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
+    return updatePageSeoAction("geeta-in-news", seoData);
+  } catch (err: any) {
+    return safeActionError(err, "Failed to update SEO metadata", {
+      module: "CMS_GEETA_IN_NEWS",
+      action: "updateGeetaInNewsSeoAction",
+    });
+  }
 }

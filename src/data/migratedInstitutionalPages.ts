@@ -1,3 +1,5 @@
+import { SUSTAIN_AI_PAGE_RECORD } from "./sustainAiData";
+
 /**
  * Canonical scraped & media-migrated fallback + CMS seed data for the 9
  * Phase-2 migrated institutional pages.
@@ -1023,4 +1025,5 @@ export const MIGRATED_PAGES_DATA: MigratedPageRecord[] = [
       },
     ],
   },
+  SUSTAIN_AI_PAGE_RECORD,
 ];

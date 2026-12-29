@@ -180,7 +180,7 @@ export function CmsImageField({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf"
+        accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
         onChange={handleFileSelected}
         className="hidden"
       />

@@ -271,14 +271,14 @@ export function BlogMediaPickerModal({
                 <span className="text-sm font-bold text-[#0A1F44]">
                   {uploadFile
                     ? uploadFile.name
-                    : "Click to choose JPEG, PNG, WebP, GIF, or SVG"}
+                    : "Click to choose JPEG, PNG, WebP, or GIF"}
                 </span>
                 <span className="mt-1 text-xs text-slate-500">
                   Max 15 MB · Automatically converted &amp; compressed to WebP
                 </span>
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                   onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
                   className="sr-only"
                 />

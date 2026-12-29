@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { Source_Sans_3, Zilla_Slab } from "next/font/google";
 import LenisProvider from "@/components/providers/LenisProvider";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -35,16 +34,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const reqHeaders = await headers();
-  const isStandalone = reqHeaders.get("x-is-standalone-route") === "1";
-
-  const [footerData, socialData, navData] = isStandalone
-    ? [null, { success: true, data: undefined }, null]
-    : await Promise.all([
-        getFooterSettings(),
-        fetchSocialData(),
-        getHeaderNavigation(),
-      ]);
+  const [footerData, socialData, navData] = await Promise.all([
+    getFooterSettings(),
+    fetchSocialData(),
+    getHeaderNavigation(),
+  ]);
 
   return (
     <html
@@ -53,26 +47,22 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body>
-        {isStandalone ? (
-          children
-        ) : (
-          <LenisProvider>
-            <SiteChrome
-              navData={navData}
-              footer={
-                footerData ? (
-                  <Footer
-                    key="gu-footer"
-                    data={footerData}
-                    socialLinks={socialData.data?.links}
-                  />
-                ) : null
-              }
-            >
-              {children}
-            </SiteChrome>
-          </LenisProvider>
-        )}
+        <LenisProvider>
+          <SiteChrome
+            navData={navData}
+            footer={
+              footerData ? (
+                <Footer
+                  key="gu-footer"
+                  data={footerData}
+                  socialLinks={socialData.data?.links}
+                />
+              ) : null
+            }
+          >
+            {children}
+          </SiteChrome>
+        </LenisProvider>
       </body>
     </html>
   );

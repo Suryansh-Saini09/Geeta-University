@@ -42,16 +42,19 @@ export function proxy(request: NextRequest) {
   }
 
   const isPrivate = isAdminRoute || pathname.startsWith("/api/admin/") || pathname === "/api/db-health";
-  // Next reads the request policy to nonce framework and hydration scripts.
-  const policy = contentSecurityPolicy(Buffer.from(crypto.randomUUID()).toString("base64"));
-  requestHeaders.set("Content-Security-Policy", policy);
+  // Only inject per-request dynamic CSP nonces on /admin routes so public pages stay edge/ISR cacheable.
+  const policy = isAdminRoute
+    ? contentSecurityPolicy(Buffer.from(crypto.randomUUID()).toString("base64"))
+    : null;
+  if (policy) {
+    requestHeaders.set("Content-Security-Policy", policy);
+  }
   const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   });
-  // Preserve route-specific media policies, including the SVG sandbox.
-  if (!pathname.startsWith("/api/media/")) {
+  if (policy) {
     response.headers.set("Content-Security-Policy", policy);
   }
   if (isPrivate) {

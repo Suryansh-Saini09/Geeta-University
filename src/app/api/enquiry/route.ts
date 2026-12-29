@@ -5,8 +5,16 @@ import { limitRequest } from "@/server/auth/requestLimits";
 import { admissionEnquirySchema } from "@/validations/admissionEnquiry";
 import { createSafeApiResponse } from "@/lib/cms/errorSanitizer";
 import { processEnquirySubmission } from "@/server/services/enquirySubmission";
+import {
+  PUBLIC_POST_VARY_HEADERS,
+  verifyOptionalTurnstile,
+  verifyPublicPostCsrf,
+} from "@/lib/security/publicPostGuard";
 
 export async function POST(request: Request) {
+  const csrfRejection = verifyPublicPostCsrf(request);
+  if (csrfRejection) return csrfRejection;
+
   const clientIp = getClientIp(request.headers);
   const ipAddress = clientIp !== "unknown-ip" ? clientIp : null;
 
@@ -29,8 +37,14 @@ export async function POST(request: Request) {
 
   const input = await readJson(request, 10_000);
   if (input.status !== 200) {
-    return NextResponse.json({ success: false, message: input.message }, { status: input.status });
+    return NextResponse.json(
+      { success: false, message: input.message },
+      { status: input.status, headers: PUBLIC_POST_VARY_HEADERS }
+    );
   }
+
+  const turnstileRejection = await verifyOptionalTurnstile(input.body, clientIp);
+  if (turnstileRejection) return turnstileRejection;
 
   const parsed = admissionEnquirySchema.safeParse(input.body);
   if (!parsed.success) {

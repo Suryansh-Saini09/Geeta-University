@@ -1510,16 +1510,15 @@
   "/aiml5-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/btech-artificial-intelligence-and-machine-learning.ts"
   ],
-  "/ajay-sandhu-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/ajay-sandhu-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/ajay.webp": [
     "src/data/edge/gth.ts"
   ],
   "/Ajay.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/ajit-samachar-(1)-full.webp": [
@@ -1545,7 +1544,7 @@
   "/Akhil.webp": [
     "src/data/starPerformances.ts"
   ],
-  "/akshita-full.webp": [
+  "/akshita.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/alembic.svg": [
@@ -1579,7 +1578,8 @@
     "src/data/programs/courses/hospitality/bsc-hotel-management.ts"
   ],
   "/aman-testimonial.webp": [
-    "src/data/programs/courses/pharmacy/b-pharmacy.ts"
+    "src/data/programs/courses/pharmacy/b-pharmacy.ts",
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/amar-jala-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -1751,9 +1751,6 @@
     "src/data/programs/courses/forensic-sciences/phd-forensic-science.ts",
     "src/data/programs/schools/forensicSciences.ts"
   ],
-  "/Anil-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/anil.webp": [
     "src/data/programs/courses/commerce/bba-ai-data-analytics.ts",
     "src/data/programs/courses/commerce/bba-banking-and-finance.ts",
@@ -1768,6 +1765,7 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/Anil.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/Anjali-full.webp": [
@@ -1795,6 +1793,7 @@
     "src/data/programs/courses/commerce/mba-marketing.ts",
     "src/data/programs/courses/commerce/mba-pharmaceutical-management.ts",
     "src/data/programs/courses/commerce/mba-supply-chain-management-and-logistics.ts",
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/commerce.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
@@ -1808,10 +1807,8 @@
   "/ankita-kundu-testimonial.webp": [
     "src/data/programs/courses/commerce/bcom-international-accounting.ts"
   ],
-  "/ankur.png": [
-    "src/data/edge/gth.ts"
-  ],
   "/ankur.webp": [
+    "src/data/edge/gth.ts",
     "src/data/programs/courses/computer-science-and-engineering/btech-cse.ts",
     "src/data/programs/schools/computerScience.ts"
   ],
@@ -1821,13 +1818,11 @@
   "/Annexure-I.pdf": [
     "src/app/anti-ragging-committee/page.tsx"
   ],
-  "/annu-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
-  "/Annu-full.webp": [
+  "/annu-sharma.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/annu-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/anshul-saxena.webp": [
@@ -1840,7 +1835,10 @@
   "/anti-ragging.png": [
     "src/app/anti-ragging-committee/page.tsx"
   ],
-  "/Anuj-full.webp": [
+  "/anu.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
+  ],
+  "/Anuj-testimonial.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/Anupama.webp": [
@@ -1898,13 +1896,11 @@
     "src/data/programs/courses/commerce/bcom.ts",
     "src/data/programs/schools/commerce.ts"
   ],
-  "/arun-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/arun-sharma.png": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
   "/Arun.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/arvind-full.webp": [
@@ -1928,7 +1924,7 @@
   "/asees-kaur.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
-  "/Ashish-full.webp": [
+  "/Ashish-testimonial.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/Ashu-full.webp": [
@@ -1954,6 +1950,9 @@
     "src/data/edge/gth.ts",
     "src/data/programs/courses/computer-science-and-engineering/btech-cse.ts",
     "src/data/programs/schools/computerScience.ts"
+  ],
+  "/assoc-prof-isil-demirtas.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/auditorium.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -2187,10 +2186,8 @@
   "/bhaskar-1-09-2022.jpeg": [
     "src/data/geetaInNewsData.ts"
   ],
-  "/Bhavish-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/Bhavish-testimonial.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/bhawna_testimonial.webp": [
@@ -2286,6 +2283,7 @@
     "src/data/programs/schools/pharmacy.ts",
     "src/data/programs/schools/spBansalNew.ts",
     "src/data/scholarshipData.ts",
+    "src/data/sustainAiData.ts",
     "src/data/termsAndConditionsData.ts",
     "src/features/admin/pages/components/AboutCmsDashboard.tsx",
     "src/features/admin/pages/components/HomeCmsDashboard.tsx",
@@ -2356,6 +2354,7 @@
     "src/data/programs/courses/computer-science-and-engineering/mca.ts"
   ],
   "/Charit.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/chart.png": [
@@ -2444,6 +2443,12 @@
   "/computer-lab.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
+  "/conference-alerts.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/conference-photo.webp": [
+    "src/data/sustainAiData.ts"
+  ],
   "/conference-room.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
@@ -2463,6 +2468,9 @@
   ],
   "/corporate.jpg": [
     "src/components/programs/SPBLLifeGrid.tsx"
+  ],
+  "/costinela-fortea.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/coursera.svg": [
     "src/components/programs/TopRecruiters.tsx"
@@ -2628,7 +2636,7 @@
   "/cyril_amarchand.svg": [
     "src/data/programs/schools/law.ts"
   ],
-  "/D.Pharm.jpg": [
+  "/D.Pharm-Hero.jpg": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/dai-bharkar--full.webp": [
@@ -2901,6 +2909,7 @@
     "src/data/geetaInNewsData.ts"
   ],
   "/dokala_testimonial.webp": [
+    "src/data/programs/courses/agriculture/phd-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/dr_lal_pathlabs.svg": [
@@ -2912,24 +2921,69 @@
   "/dr-ajeet-kumar.jpeg": [
     "src/data/internationalAdmissions.ts"
   ],
-  "/Dr-Anu-(Custom)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
+  "/dr-amna-javed.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-bhawana-bhardwaj.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-bilal-ahmad-pandow.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/dr-chander-prakash.jpeg": [
     "src/data/icnfprData.ts",
     "src/data/leadership.ts"
   ],
+  "/dr-firdous-ahmad-malik.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-gulshan-chauhan.webp": [
+    "src/data/sustainAiData.ts"
+  ],
   "/dr-ilkay.jpeg": [
     "src/data/icnfprData.ts"
+  ],
+  "/dr-laeeq-razzak-janjua.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-manoj-manuja.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-neeraj-rana.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-nidhi-gehlawat.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/dr-nilufar.jpeg": [
     "src/data/icnfprData.ts"
   ],
+  "/dr-nisha-nujumudeen.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-poojha-chaturvedi-sharma.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-poonam.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-samriti-mahajan.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-shajara-ul-durar.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-sneha-kadyan.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-viana-hassan.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/dr-volha-rudkouskaya.webp": [
+    "src/data/sustainAiData.ts"
+  ],
   "/Dr.-Sarita-full.webp": [
     "src/data/icnfprData.ts"
-  ],
-  "/Dr.-Shiv-Kumar-Shivandu-(Custom)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
   ],
   "/drive-1.jpg": [
     "src/components/placements/PlacementDrivesSection.tsx",
@@ -3560,7 +3614,7 @@
   "/gwithgreen.webp": [
     "src/data/migratedInstitutionalPages.ts"
   ],
-  "/Gyan-full.webp": [
+  "/gyan-sirohi.webp": [
     "src/data/programs/courses/agriculture/bsc-agriculture.ts"
   ],
   "/Hands-on-workshop-event-perfoma.pdf": [
@@ -3758,7 +3812,7 @@
     "src/data/programs/courses/forensic-sciences/bsc-forensic-science.ts",
     "src/data/programs/schools/forensicSciences.ts"
   ],
-  "/himansu-full.webp": [
+  "/himanshu.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/himesh-1.webp": [
@@ -4059,10 +4113,8 @@
   "/itc_hotels.svg": [
     "src/data/programs/schools/hospitality.ts"
   ],
-  "/jagraj-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/jagraj-singh.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/courses/agriculture/msc-agriculture-agronomy.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
@@ -4180,6 +4232,7 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/Karan.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/kartavya.webp": [
@@ -4199,7 +4252,7 @@
   "/khaitan.svg": [
     "src/data/programs/schools/law.ts"
   ],
-  "/Khushan-sharma-full.webp": [
+  "/Khushan-sharma-testimonial.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/khushi_mehta_testimonial.webp": [
@@ -4282,7 +4335,7 @@
   "/library.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
   ],
-  "/LLM-Master-of-Laws.jpg": [
+  "/LLM-Master-of-Laws-Hero.jpg": [
     "src/data/programs/courses/law/llm.ts"
   ],
   "/logo-1.webp": [
@@ -4536,6 +4589,7 @@
     "src/data/programs/courses/pharmacy/phd-pharmacy.ts"
   ],
   "/Manita.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/mankind.svg": [
@@ -4685,7 +4739,7 @@
     "src/data/programs/courses/forensic-sciences/bsc-forensic-science.ts",
     "src/data/programs/schools/forensicSciences.ts"
   ],
-  "/Mohd-suel-full.webp": [
+  "/Mohd-suel-testimonial.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/Monty.jpg-full.webp": [
@@ -4733,11 +4787,8 @@
   "/MOU-of-gu-and-sarovar.jpeg": [
     "src/data/geetaInNewsData.ts"
   ],
-  "/Ms.-Manita-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/Ms.-Ranjna-Rani-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
+  "/ms-dimitra-skandali.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/msc_agri_hero.jpg": [
     "src/data/programs/courses/agriculture/msc-agriculture-agronomy.ts"
@@ -4813,6 +4864,7 @@
     "src/data/programs/schools/humanities.ts"
   ],
   "/Neelam.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/NeerajRana.webp": [
@@ -4837,6 +4889,7 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/neha-dahiya.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/courses/agriculture/msc-agriculture-agronomy.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
@@ -5474,13 +5527,11 @@
     "src/data/programs/schools/commerce.ts"
   ],
   "/Nikita.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/nikki-testimonial.webp": [
     "src/data/programs/courses/commerce/mba-human-resource-management.ts"
-  ],
-  "/nilam-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/nimhans.svg": [
     "src/data/programs/schools/humanities.ts"
@@ -5595,10 +5646,8 @@
   "/parmod-sharma.webp": [
     "src/data/programs/courses/commerce/phd-management.ts"
   ],
-  "/parul-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/parul-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/Parul.webp": [
@@ -5731,6 +5780,9 @@
   ],
   "/phd-forensic-hero.jpeg": [
     "src/data/programs/courses/forensic-sciences/phd-forensic-science.ts"
+  ],
+  "/phd-law-hero.jpg": [
+    "src/data/programs/courses/law/phd-law.ts"
   ],
   "/phd-management.webp": [
     "src/data/programs/courses/commerce/phd-management.ts"
@@ -5884,7 +5936,7 @@
     "src/data/programs/courses/commerce/bcom.ts",
     "src/data/programs/schools/commerce.ts"
   ],
-  "/pragati-full.webp": [
+  "/pragati.webp": [
     "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/pragrati-kumari-testimonial.webp": [
@@ -5929,6 +5981,7 @@
     "src/data/programs/courses/commerce/bcom-international-accounting.ts"
   ],
   "/Priyanka.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/problem-solve-actual.webp": [
@@ -5936,6 +5989,27 @@
   ],
   "/problem.webp": [
     "src/data/migratedInstitutionalPages.ts"
+  ],
+  "/prof-aniela-balacescu.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-chander-prakash.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-dr-sneha-rajput.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-hebatallah-adam.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-indira-bhardwaj.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-marco-de-sisto.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/prof-seda-yildirim.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/profunnel.svg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx",
@@ -6167,6 +6241,7 @@
     "src/data/programs/schools/spBansalNew.ts"
   ],
   "/Rahul.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/rajat-saini-full.webp": [
@@ -6186,6 +6261,7 @@
     "src/data/cuetData.ts"
   ],
   "/Rakesh.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/rakhi-chauhan.webp": [
@@ -6200,6 +6276,7 @@
     "src/data/programs/schools/computerScience.ts"
   ],
   "/Ranjna.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/ras-kha-full.webp": [
@@ -6253,10 +6330,8 @@
   "/rashtriya.jpeg": [
     "src/data/geetaInNewsData.ts"
   ],
-  "/ravinder-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/Ravinder.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/Reconstitution-of-Equal-Opportunity-Cell.pdf": [
@@ -6285,30 +6360,6 @@
   ],
   "/RED03470.JPG": [
     "src/data/sdgData.ts"
-  ],
-  "/RED06327-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06365-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
-  "/RED06386-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06391-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06393-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06397-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06413-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/RED06420-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/redhat-skill-centre-banner.webp": [
     "src/data/migratedInstitutionalPages.ts"
@@ -6377,10 +6428,8 @@
   "/riu.svg": [
     "src/data/programs/schools/hospitality.ts"
   ],
-  "/riya-devi-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/riya-devi-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/riya.jpg-full.webp": [
@@ -6438,10 +6487,8 @@
   "/sakshi-testimonial.webp": [
     "src/data/programs/courses/commerce/bcom-auditing-and-taxation.ts"
   ],
-  "/samarth.png": [
-    "src/data/edge/gth.ts"
-  ],
   "/samarth.webp": [
+    "src/data/edge/gth.ts",
     "src/data/programs/courses/computer-science-and-engineering/btech-cse.ts",
     "src/data/programs/schools/computerScience.ts"
   ],
@@ -6498,10 +6545,8 @@
   "/saransh.webp": [
     "src/data/programs/schools/computerScience.ts"
   ],
-  "/sarita-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/Sarita.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/sarovar.svg": [
@@ -6516,11 +6561,12 @@
     "src/data/programs/courses/forensic-sciences/phd-forensic-science.ts",
     "src/data/programs/schools/forensicSciences.ts"
   ],
-  "/sawan-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/sawan-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
+  ],
+  "/scbm.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/sch-kh-full.webp": [
     "src/data/geetaInNewsData.ts"
@@ -6592,10 +6638,8 @@
   "/SDG9_Activity_Report_Geeta_University.pdf": [
     "src/data/sdgData.ts"
   ],
-  "/seema-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/Seema.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/seminar-hall-1.jpeg": [
@@ -6603,6 +6647,15 @@
   ],
   "/seminar-hall-2.jpeg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
+  ],
+  "/sh-ankush-bansal.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/sh-nishant-bansal.webp": [
+    "src/data/sustainAiData.ts"
+  ],
+  "/sh-s-p-bansal.webp": [
+    "src/data/sustainAiData.ts"
   ],
   "/shaan-vats.jpg": [
     "src/app/programs/sp-bansal-school-of-business/page.old.tsx"
@@ -6613,10 +6666,8 @@
   "/shaksham-testimonial.webp": [
     "src/data/programs/courses/commerce/mba-finance.ts"
   ],
-  "/shamsher-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/Shamsher.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/shankar-seed.png": [
@@ -6634,6 +6685,7 @@
     "src/data/programs/schools/computerScience.ts"
   ],
   "/sharandeep-singh.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/courses/agriculture/msc-agriculture-agronomy.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
@@ -6663,6 +6715,7 @@
     "src/data/programs/schools/computerScience.ts"
   ],
   "/shiv-kumar.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/courses/agriculture/msc-agriculture-agronomy.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
@@ -6887,9 +6940,6 @@
   "/student_photo_20250822094346-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/phd-computer-science.ts"
   ],
-  "/student_photograph20240515121727-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/student_photograph20240814161752-full.webp": [
     "src/data/programs/courses/hospitality/bsc-hotel-management.ts"
   ],
@@ -6904,9 +6954,6 @@
   ],
   "/student_photograph20241112130903-full.webp": [
     "src/data/programs/courses/hospitality/bsc-hotel-management.ts"
-  ],
-  "/student_photograph20241214162528-full.webp": [
-    "src/data/programs/courses/agriculture/phd-agriculture.ts"
   ],
   "/student_photograph20250908144825-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/phd-computer-science.ts"
@@ -6933,13 +6980,11 @@
   "/sumaira-testimonial.jpg": [
     "src/data/programs/schools/forensicSciences.ts"
   ],
-  "/sumit-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
   "/Sumit-full.webp": [
     "src/data/programs/schools/hospitality.ts"
   ],
   "/sumit-testimonial.webp": [
+    "src/data/programs/courses/agriculture/bsc-agriculture.ts",
     "src/data/programs/schools/agriculture.ts"
   ],
   "/sun_pharma.png": [
@@ -7193,6 +7238,7 @@
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/Twinkle.webp": [
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts",
     "src/data/programs/schools/pharmacy.ts"
   ],
   "/ubiquiti.png": [
@@ -7284,14 +7330,12 @@
     "src/data/programs/courses/health-sciences/bsc-nutrition-and-dietetics.ts",
     "src/data/programs/schools/healthSciences.ts"
   ],
-  "/vanshika-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/vanshika-testimonial.webp": [
     "src/data/programs/courses/commerce/mba-finance.ts",
     "src/data/programs/courses/commerce/mba-marketing.ts",
     "src/data/programs/courses/commerce/mba-pharmaceutical-management.ts",
-    "src/data/programs/courses/commerce/mba-supply-chain-management-and-logistics.ts"
+    "src/data/programs/courses/commerce/mba-supply-chain-management-and-logistics.ts",
+    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
   ],
   "/vardhman.webp": [
     "src/data/recruiters.ts",
@@ -7379,9 +7423,6 @@
   ],
   "/vmware.svg": [
     "src/components/programs/TopRecruiters.tsx"
-  ],
-  "/web1.jpg": [
-    "src/data/programs/courses/law/phd-law.ts"
   ],
   "/westin.png": [
     "src/data/programs/schools/hospitality.ts"
@@ -7980,15 +8021,6 @@
   "/WhatsApp-Image-2026-05-02-at-3.01.05-PM-full.webp": [
     "src/data/programs/courses/computer-science-and-engineering/btech-cse.ts"
   ],
-  "/WhatsApp-Image-2026-06-18-at-12.55.11-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
-  "/WhatsApp-Image-2026-06-18-at-12.55.15-(1)-full.webp": [
-    "src/data/programs/courses/agriculture/bsc-agriculture.ts"
-  ],
-  "/WhatsApp-Image-2026-06-18-at-12.55.15-full.webp": [
-    "src/data/programs/courses/pharmacy/d-pharmacy.ts"
-  ],
   "/WhatsApp-Image-2026-06-18-at-12.55.16-(1)-full.webp": [
     "src/data/programs/courses/hospitality/bsc-hotel-management.ts"
   ],
@@ -8021,10 +8053,8 @@
     "src/data/programs/courses/commerce/mba-human-resource-management.ts",
     "src/data/programs/courses/commerce/mba-pharmaceutical-management.ts"
   ],
-  "/yash.png": [
-    "src/data/edge/gth.ts"
-  ],
   "/yash.webp": [
+    "src/data/edge/gth.ts",
     "src/data/programs/courses/computer-science-and-engineering/btech-cse.ts",
     "src/data/programs/schools/computerScience.ts"
   ],

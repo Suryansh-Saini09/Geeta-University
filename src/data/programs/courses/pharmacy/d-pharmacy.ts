@@ -6,154 +6,154 @@ export const dPharmacyFaculty = [
     "designation": "Professor, M.Pharm (Pharmaceutics), Ph.D.",
     "qualification": "Professor, M.Pharm (Pharmaceutics), Ph.D.",
     "description": "Expertise: Pharmaceutics Research Interest: Qbd, Cancer Award: Outstanding Researcher Award",
-    "image": "https://geetauniversity.edu.in/uploads/all/2857/conversions/seema-full.webp"
+    "image": "/programs/pharmacy/Seema.webp"
   },
   {
     "name": "Dr. Sarita",
     "designation": "Professor, Ph.D.",
     "qualification": "Professor, Ph.D.",
     "description": "Pharmacognosy and Phytochemistry, inslico design and novel extraction methods and biological evaluations. 32 publications in international journal with total impact factor more than 25 , 10 books , 18 book chapterspublished , 5 patents granted and 714 citations",
-    "image": "https://geetauniversity.edu.in/uploads/all/2855/conversions/sarita-full.webp"
+    "image": "/programs/pharmacy/Sarita.webp"
   },
   {
     "name": "Dr. Priyanka Rathee",
     "designation": "Associate Professor, Ph.D.",
     "qualification": "Associate Professor, Ph.D.",
     "description": "In silico screening, Phytochemical research, Medicinal Chemistry, Preservation &amp; Enzyme Inhibition, Nanotechnology",
-    "image": "https://geetauniversity.edu.in/uploads/all/2650/conversions/WhatsApp-Image-2026-06-18-at-12.55.15-full.webp"
+    "image": "/programs/pharmacy/Priyanka.webp"
   },
   {
     "name": "Mr. Rakesh Redhu",
     "designation": "Associate Professor, M.Pharmacy (Pharmaceutics)",
     "qualification": "Associate Professor, M.Pharmacy (Pharmaceutics)",
     "description": "Specialised in Solubility Enhancement, Nano-carriers, and Formulation Development; Skilled in Design of Experiment (DOE) methodology.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2684/conversions/RED06397-full.webp"
+    "image": "/programs/pharmacy/Rakesh.webp"
   },
   {
     "name": "Mr. Ajay",
     "designation": "Assistant Professor, M.Pharmacy",
     "qualification": "Assistant Professor, M.Pharmacy",
     "description": "Pharmaceutical educator and researcher with 5 years' experience specializing in pharmaceutics, pharmacology, medicinal chemistry, advanced formulation design for maximized activity, and patent filings.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2679/conversions/RED06420-full.webp"
+    "image": "/programs/pharmacy/Ajay.webp"
   },
   {
     "name": "Ms. Manita",
     "designation": "Assistant Professor, M.Pharmacy, Ph.D. (Pursuing)",
     "qualification": "Assistant Professor, M.Pharmacy, Ph.D. (Pursuing)",
     "description": "Ms. Manita, Assistant Professor in Geeta Institute of Pharmacy with 3.9 years of academic experience in pharmaceutical Sciences. I am currently pursuing PhD in pharmaceutical Sciences. I have published 11 articles in Scopus Q1 journal with international collaboration and 4 book chapters. I am a co-inventor of 3 patents which landscape my dedication to innovation and advancement in nanoformulations , Dermatology and advanced drug delivery system.",
-    "image": "https://geetauniversity.edu.in/uploads/all/1529/conversions/Ms.-Manita-full.webp"
+    "image": "/programs/pharmacy/Manita.webp"
   },
   {
     "name": "Ms. Ranjna Rani",
     "designation": "Assistant Professor, M.Pharm. (Industrial Pharmacy), Ph.D. (Pursuing)",
     "qualification": "Assistant Professor, M.Pharm. (Industrial Pharmacy), Ph.D. (Pursuing)",
     "description": "Academic and research professional in Pharmaceutics with expertise in pharmaceutical formulation, solubility and bioavailability enhancement, and advanced drug delivery systems.",
-    "image": "https://geetauniversity.edu.in/uploads/all/1528/conversions/Ms.-Ranjna-Rani-full.webp"
+    "image": "/programs/pharmacy/Ranjna.webp"
   },
   {
     "name": "Ms. Twinkle Chadda",
     "designation": "Assistant Professor, M. Pharm. (Pursuing Ph.D.)",
     "qualification": "Assistant Professor, M. Pharm. (Pursuing Ph.D.)",
     "description": "Masters in Pharmacology, File 10 patents, 3 Bentham and 1 Scopus",
-    "image": "https://geetauniversity.edu.in/uploads/all/2614/conversions/RED06327-full.webp"
+    "image": "/programs/pharmacy/Twinkle.webp"
   },
   {
     "name": "Dr. Charit Kumar",
     "designation": "Associate Professor, M.Pharm.",
     "qualification": "Associate Professor, M.Pharm.",
     "description": "Solid dispersions, Solubility enhancement, Microwave assisted techniques, DoE, Formulation design",
-    "image": "https://geetauniversity.edu.in/uploads/all/2686/conversions/RED06391-full.webp"
+    "image": "/programs/pharmacy/Charit.webp"
   },
   {
     "name": "Mr. Rahul Dhounchak",
     "designation": "Assistant Professor, M.Pharmacy",
     "qualification": "Assistant Professor, M.Pharmacy",
     "description": "Focused on Solubility Enhancement, Drug Development, and Formulation Development; Contributor to pharmaceutical academic research.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2680/conversions/RED06413-full.webp"
+    "image": "/programs/pharmacy/Rahul.webp"
   },
   {
     "name": "Ms. Anjali Saini",
     "designation": "Assistant Professor, Ph.D. (Pursuing)",
     "qualification": "Assistant Professor, Ph.D. (Pursuing)",
     "description": "Neurobiology, Neuroscience, Pathophysiology of neural disorder and their herbal and non herbal treatment",
-    "image": "https://geetauniversity.edu.in/uploads/all/2631/conversions/RED06386-full.webp"
+    "image": "/programs/pharmacy/Anjali.webp"
   },
   {
     "name": "Mr. Karan Jangra",
     "designation": "Assistant Professor, M.Pharmacy (Pharmaceutics)",
     "qualification": "Assistant Professor, M.Pharmacy (Pharmaceutics)",
     "description": "Published 1 research paper, and expert in Pharmacovigilance with hands-on experience in product development and research.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2685/conversions/RED06393-full.webp"
+    "image": "/programs/pharmacy/Karan.webp"
   },
   {
     "name": "Ms. Nikita Sharma",
     "designation": "Assistant Professor, M.Pharmacy (Pharmaceutical Chemistry)",
     "qualification": "Assistant Professor, M.Pharmacy (Pharmaceutical Chemistry)",
     "description": "Specializes in heterocyclic compound synthesis, molecular docking, and synthetic chemistry.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2639/conversions/WhatsApp-Image-2026-06-18-at-12.55.11-full.webp"
+    "image": "/programs/pharmacy/Nikita.webp"
   },
   {
     "name": "Mr. Arun",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "Drug Regulatory Affairs expert skilled in novel molecule synthesis and molecular docking, with 5+ Research &amp; Review Articles, 5+ Book chapters and 1 Book",
-    "image": "https://geetauniversity.edu.in/uploads/all/2853/conversions/arun-full.webp"
+    "image": "/programs/pharmacy/Arun.webp"
   },
   {
     "name": "Mr. Shamsher Singh",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "Interested in novel compound synthesis, I have all ready published in bentham publication of review/research article",
-    "image": "https://geetauniversity.edu.in/uploads/all/2574/conversions/shamsher-full.webp"
+    "image": "/programs/pharmacy/Shamsher.webp"
   },
   {
     "name": "Dr. Neelam Malik",
     "designation": "Professor",
     "qualification": "Professor",
     "description": "Area of expertise - Medicinal chemistry, Drug Design, Artificial intelligence, synthetic chemistry, Enzyme inhibition. Published more than 35 papers in indexed journal 15 book chapter, 3 books and patents. Got silver medal and best thesis award in PhD.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2852/conversions/nilam-full.webp"
+    "image": "/programs/pharmacy/Neelam.webp"
   },
   {
     "name": "Dr. Anil Kumar",
     "designation": "Associate Professor",
     "qualification": "Associate Professor",
     "description": "Ph.D in Pharmaceutics Nanoformulations and nanotechnology-based drug delivery Dermatological and topical drug delivery systems In-vitro cell line studies Translational pharmaceutical research",
-    "image": "https://geetauniversity.edu.in/uploads/all/2586/conversions/Anil-full.webp"
+    "image": "/programs/pharmacy/Anil.webp"
   },
   {
     "name": "Dr Ravinder",
     "designation": "Professor",
     "qualification": "Professor",
     "description": "M.Pharm Ph.D; Pharmacology Oral acute and sub-acute toxicity study Pharmacological Screening of Herbal and synthesized drug Design and Validation of animal models for drug screening Expertise in conducting various animal/experimental model for drug screening",
-    "image": "https://geetauniversity.edu.in/uploads/all/2585/conversions/ravinder-full.webp"
+    "image": "/programs/pharmacy/Ravinder.webp"
   },
   {
     "name": "Ms Pragati",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "Expertise in Pharmaceutics. Published 11 review papers and 2 Books. Holds 1 UK and 2 Indian Patents",
-    "image": "https://geetauniversity.edu.in/uploads/all/2854/conversions/pragati-full.webp"
+    "image": "/uploads/cms/programs/pharmacy/pragati.webp"
   },
   {
     "name": "Ms Annu Sharma",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "M .pharm , PhD ( Pursuing ) Pharmaceutics, 13 years of teaching experience Published Indian design patent on topic AI Enabled device for prediction of anti-inflammatory and antidiabetic activity, Published book on pharmaceutical engineering and General pharmacology as per NEP.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2850/conversions/Annu-full.webp"
+    "image": "/uploads/cms/programs/pharmacy/annu-sharma.webp"
   },
   {
     "name": "Mr Himanshu",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "M.pharm (Pharmaceutical Chemistry)",
-    "image": "https://geetauniversity.edu.in/uploads/all/2851/conversions/himansu-full.webp"
+    "image": "/uploads/cms/programs/pharmacy/himanshu.webp"
   },
   {
     "name": "Ms Akshita",
     "designation": "Assistant Professor",
     "qualification": "Assistant Professor",
     "description": "M Pharm (Pharmaceutical Chemistry) Area of interest includes Pharmaceutical chemistry, medicinal chemistry, drug discovery and pharmaceutical research, teaching, mentoring students, and contributing to academic and research excellence in the field of pharmaceutical sciences.",
-    "image": "https://geetauniversity.edu.in/uploads/all/2856/conversions/akshita-full.webp"
+    "image": "/uploads/cms/programs/pharmacy/akshita.webp"
   }
 ];
 
@@ -351,7 +351,7 @@ export const dPharmacy: CoursePageData = {
 
   hero: {
     title: "D. Pharm. (Diploma in Pharmacy)",
-    image: "https://geetauniversity.edu.in/uploads/all/1842/D.Pharm.jpg",
+    image: "/programs/pharmacy/d-pharmacy/D.Pharm-Hero.jpg",
   },
 
   quickInfo: {
@@ -452,50 +452,43 @@ export const dPharmacy: CoursePageData = {
       name: "Vanshika",
       role: "",
       text: "The D Pharma program has provided me with practical knowledge and industry exposure that have strengthened my understanding of pharmaceutical sciences.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2465/conversions/vanshika-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/vanshika-testimonial.webp",
     },
     {
       name: "Ashish",
       role: "",
       text: "My experience in D Pharma has been enriching, helping me improve both my technical skills and confidence in patient care.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2468/conversions/Ashish-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/Ashish-testimonial.webp",
     },
     {
       name: "Anuj",
       role: "",
       text: "The supportive faculty and practical learning environment made my journey in D Pharma highly valuable and career-oriented.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2469/conversions/Anuj-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/Anuj-testimonial.webp",
     },
     {
       name: "Mohd Suhel",
       role: "",
       text: "This program has helped me gain a deeper understanding of medicines, healthcare practices, and pharmaceutical management.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2470/conversions/Mohd-suel-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/Mohd-suel-testimonial.webp",
     },
     {
       name: "Khushaan Sharma",
       role: "",
       text: "D Pharma has given me the opportunity to develop professional skills while learning about the healthcare and pharmaceutical industry.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2467/conversions/Khushan-sharma-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/Khushan-sharma-testimonial.webp",
     },
     {
       name: "Aman",
       role: "",
       text: "The course curriculum and hands-on training have made my learning experience informative, engaging, and professionally rewarding.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2466/conversions/student_photograph20240515121727-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/aman-testimonial.webp",
     },
     {
       name: "Mr Bhavish",
       role: "Package: ₹50-60 LPA",
       text: "Ignite Passion, Impact Lives – Discover, Design, Deliver in Pharmacy, where knowledge becomes cares and pharmacist dreams turn Into 50-60LPA wholesale pharmaceutical business.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2582/conversions/Bhavish-full.webp",
+      image: "/programs/pharmacy/d-pharmacy/Bhavish-testimonial.webp",
     },
   ],
 
@@ -504,28 +497,23 @@ export const dPharmacy: CoursePageData = {
     spaces: [
       {
         title: "School of Pharmacy Campus & Labs",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2052/conversions/pharmacy-thumb.webp",
+        image: "/programs/pharmacy/pharmacy-thumb.webp",
       },
       {
         title: "Pharmaceutics Research Lab",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2051/conversions/pharmacy1-thumb.webp",
+        image: "/programs/pharmacy/pharmacy1-thumb.webp",
       },
       {
         title: "Central Instrumentation Facility",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2050/conversions/pharmacy2-thumb.webp",
+        image: "/programs/pharmacy/pharmacy2-thumb.webp",
       },
       {
         title: "Pharmacology & Anatomy Lab",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2048/conversions/pharmacy3-thumb.webp",
+        image: "/programs/pharmacy/pharmacy3-thumb.webp",
       },
       {
         title: "Pharmaceutical Chemistry Lab",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2049/conversions/pharmacy4-thumb.webp",
+        image: "/programs/pharmacy/pharmacy4-thumb.webp",
       },
     ],
   },

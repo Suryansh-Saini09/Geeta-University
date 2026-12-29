@@ -16,7 +16,10 @@ export async function buildMigratedPageMetadata(
   const path = `/${slug}`;
   const title = resolveStaticParityTitle(path, seo?.title || defaultSeo.title);
   const description = seo?.description || defaultSeo.description;
-  const canonical = seo?.canonical || defaultSeo.canonical;
+  const canonical =
+    seo?.canonical?.trim() ||
+    defaultSeo.canonical?.trim() ||
+    `https://geetauniversity.edu.in/${slug}`;
   const ogImage = seo?.ogImage || defaultSeo.ogImage;
 
   return {

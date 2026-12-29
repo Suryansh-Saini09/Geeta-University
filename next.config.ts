@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
 import { execSync } from "child_process";
+import { publicReportOnlyContentSecurityPolicy } from "./src/lib/security/csp";
 
 function resolveDeploymentId(): string | undefined {
   let id: string | undefined = undefined;
@@ -38,7 +39,13 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
     serverActions: {
+      // /admin/media uploadMediaAction & uploadCmsAssetAction submit up to 30 MB PDFs via Server Actions.
       bodySizeLimit: "30mb",
+      allowedOrigins: [
+        "geetauniversity.edu.in",
+        "www.geetauniversity.edu.in",
+        "mediumspringgreen-buffalo-633359.hostingersite.com",
+      ],
     },
     proxyClientMaxBodySize: "30mb",
     cpus: 1,
@@ -56,6 +63,11 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     minimumCacheTTL: 14400,
     contentDispositionType: "inline",
+    dangerouslyAllowLocalIP: false,
+    dangerouslyAllowSVG: false,
+    maximumRedirects: 0,
+    maximumResponseBody: 10_000_000,
+    maximumDiskCacheSize: 500_000_000,
     remotePatterns: [
       {
         protocol: "https",
@@ -65,25 +77,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "geetauniversity.edu.in",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
         hostname: "spbsb.vercel.app",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "mediumspringgreen-buffalo-633359.hostingersite.com",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.hostingersite.com",
         port: "",
         pathname: "/**",
       },
@@ -253,6 +247,27 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/uploads/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
+        source: "/api/media/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
+        source: "/((?!admin(?:/|$)|api/media(?:/|$)|uploads(?:/|$)).*)",
+        headers: [
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: publicReportOnlyContentSecurityPolicy(),
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -403,8 +418,28 @@ const nextConfig: NextConfig = {
         "/phd-psychology",
       ],
 
-      // 4. Other legacy shorthand redirects
+      // 4. Other legacy shorthand & migrated sitemap PDF redirects
       ["/career-guidance", "/edge/gfs"],
+      [
+        "/public/uploads/pdf/03-Soft-Copies-of-the-documents-in-support-of-the-information_compressed-compressed.pdf",
+        "/uploads/cms/documents/03-soft-copies-ugc-supporting-documents.pdf",
+      ],
+      [
+        "/uploads/all/1149/Academic-Calendar-2025-26-.pdf",
+        "/uploads/all/2805/Academic-Calendar-AY2026-27%281%29.pdf",
+      ],
+      [
+        "/uploads/all/1237/GEETA_UNIVERSITY_UGC_APPROVAL.pdf",
+        "/uploads/all/360/00-Geeta-University-UGC-Performa-2024-09.07.24.pdf",
+      ],
+      [
+        "/uploads/all/2254/Notification-Re-constitution-equal-opportunity-cell.pdf",
+        "/uploads/all/2717/Reconstitution-of-Equal-Opportunity-Cell.pdf",
+      ],
+      [
+        "/uploads/all/2079/Student-Grievance-Redressal-Committee.pdf",
+        "/uploads/all/2718/Reconstitution-of-Student-Grievance-Redressal-Committee.pdf",
+      ],
     ];
 
     return permanentRedirectPairs.map(([source, destination]) => ({

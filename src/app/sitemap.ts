@@ -70,6 +70,7 @@ const STATIC_ROUTE_SPECS: Array<{
   { path: "/edge/gth", changeFrequency: "monthly", priority: 0.8 },
   { path: "/edge/vocational-skills", changeFrequency: "monthly", priority: 0.8 },
   { path: "/icnfpr", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sustain-ai-international-conference", changeFrequency: "monthly", priority: 0.8 },
   { path: "/sdg", changeFrequency: "weekly", priority: 0.85 },
   { path: "/sitemap", changeFrequency: "monthly", priority: 0.5 },
 ];

@@ -7,7 +7,7 @@ import { uploadMediaAction } from "@/features/admin/media/actions";
 
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024; // 15 MB
 const MAX_DOCUMENT_BYTES = 30 * 1024 * 1024; // 30 MB
-const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "gif", "webp", "svg", "pdf"];
+const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "gif", "webp", "pdf"];
 
 export function MediaUploadForm() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export function MediaUploadForm() {
 
     if (!isAllowedExt) {
       setSelectedFile(file);
-      setClientValidationMsg("Unsupported file format. Please upload a JPEG, PNG, WebP, SVG, GIF, or PDF file.");
+      setClientValidationMsg("Unsupported file format. Please upload a JPEG, PNG, WebP, GIF, or PDF file.");
       return;
     }
 
@@ -182,7 +182,7 @@ export function MediaUploadForm() {
               ref={fileInputRef}
               name="file"
               type="file"
-              accept="image/jpeg,image/png,image/gif,image/webp,image/svg+xml,application/pdf"
+              accept="image/jpeg,image/png,image/gif,image/webp,application/pdf"
               disabled={isPending}
               onChange={handleFileChange}
               required
@@ -190,7 +190,7 @@ export function MediaUploadForm() {
             />
           </div>
           <p className="mt-1 text-[11px] text-slate-400">
-            JPEG, PNG, WebP, SVG, or PDF · Up to 10 MB (25 MB for PDF)
+            JPEG, PNG, WebP, GIF, or PDF · Up to 15 MB (30 MB for PDF)
           </p>
 
           {/* Selected File Details Badge */}

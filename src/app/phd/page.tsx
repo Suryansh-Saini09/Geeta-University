@@ -28,6 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
       seo?.description ||
       "Enroll in a UGC-compliant PhD at a leading private university with expert faculty, advanced labs, and interdisciplinary research opportunities. Apply Now!",
     keywords: (seo?.keywords as string[]) || ["PhD in Private University in India", "Best Research Programs at GU"],
+    alternates: {
+      canonical: seo?.canonical?.trim() || "https://geetauniversity.edu.in/phd",
+    },
     openGraph: {
       title: title.absolute,
       description:
