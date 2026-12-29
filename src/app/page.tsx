@@ -66,12 +66,12 @@ export default async function Home() {
 
       {isVisible("stats") && homeData.stats && <HomeStatsSection data={homeData.stats} />}
 
-      {isVisible("recruiters") && homeData.recruiters && homeData.recruiters.length > 0 && (
-        <TopRecruitersSection data={homeData.recruiters} />
-      )}
-
       {isVisible("testimonials") && homeData.testimonials && homeData.testimonials.length > 0 && (
         <HomeFeedbackSection data={homeData.testimonials} />
+      )}
+
+      {isVisible("recruiters") && homeData.recruiters && homeData.recruiters.length > 0 && (
+        <TopRecruitersSection data={homeData.recruiters} />
       )}
 
       {isVisible("programsOffered") && homeData.programsOffered && (
