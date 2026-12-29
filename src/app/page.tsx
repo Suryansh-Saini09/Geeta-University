@@ -1,5 +1,5 @@
 import { getPublishedHomePage } from "@/server/services/pages";
-import { getLocale } from "@/lib/i18n/getLocale";
+import { DEFAULT_LOCALE } from "@/lib/i18n/localization";
 import HomeHeroSection from "@/components/home/HomeHeroSection";
 import SmartCampusSection from "@/components/home/SmartCampusSection";
 import HomeStatsSection from "@/components/home/HomeStatsSection";
@@ -22,8 +22,7 @@ import { resolveStaticParityTitle } from "@/lib/seo/parityTitles";
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const homeData = await getPublishedHomePage(locale);
+  const homeData = await getPublishedHomePage(DEFAULT_LOCALE);
   const seo: any = homeData.seo || {};
 
   const keywords = typeof seo.keywords === "string"
@@ -54,8 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const locale = await getLocale();
-  const homeData = await getPublishedHomePage(locale);
+  const homeData = await getPublishedHomePage(DEFAULT_LOCALE);
   const isVisible = (key: string) => homeData.visibility?.[key] !== false;
 
   return (

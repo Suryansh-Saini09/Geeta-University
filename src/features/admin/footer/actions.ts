@@ -550,7 +550,16 @@ export async function toggleFooterLinkAction(
   linkId: string,
   enabled: boolean
 ): Promise<ActionResponse> {
-  return updateFooterLinkAction(columnId, linkId, { enabled });
+  try {
+    const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageNavigation");
+    return updateFooterLinkAction(columnId, linkId, { enabled });
+  } catch (err: any) {
+    return safeActionError(err, "Failed to update link visibility.", {
+      module: "CMS_FOOTER",
+      action: "toggleFooterLinkAction",
+    });
+  }
 }
 
 /**

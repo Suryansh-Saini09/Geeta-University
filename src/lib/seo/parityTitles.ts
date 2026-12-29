@@ -108,6 +108,7 @@ export const EXACT_PARITY_TITLES: Record<string, string> = {
   "/sitemap": "sitemap - Best Private University in Haryana Delhi NCR - Geeta University",
   "/spbsb": "Best MBA & Ph.D. Programs in Haryana | SP Bansal School of Business",
   "/spbschool": "Best MBA & Ph.D. Programs in Haryana | SP Bansal School of Business",
+  "/sustain-ai-international-conference": "SUSTAIN-AI 2026",
   "/teaching-learning-practices": "Teaching & Learning Practices - Geeta University",
   "/technical-events": "Technical Events at Geeta University | Innovate, Compete & Learn",
   "/vision-and-mission": "Vision & Mission of Geeta University | Shaping Future Leaders",

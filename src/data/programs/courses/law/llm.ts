@@ -140,7 +140,7 @@ export const llm: CoursePageData = {
   hero: {
     title: "LL.M. – Master of Laws",
     description: "",
-    image: "https://geetauniversity.edu.in/uploads/all/1197/LLM-Master-of-Laws.jpg",
+    image: "/programs/law/llm/LLM-Master-of-Laws-Hero.jpg",
   },
   quickInfo: {
     program: "LL.M. – Master of Laws",

@@ -5,6 +5,13 @@ if (typeof window !== "undefined") {
 import sharp, { type Metadata, type OutputInfo } from "sharp";
 import { serverLogger } from "@/lib/security/logger";
 
+// Disable unused native codecs in Sharp/libvips to reduce parser attack surface on uploaded media.
+sharp.block({
+  operation: ["VipsForeignLoadSvg", "VipsForeignLoadHeif", "VipsForeignLoadTiff"],
+});
+
+const ALLOWED_RASTER_METADATA_FORMATS = new Set(["jpeg", "png", "webp", "gif"]);
+
 /**
  * Supported profile types for contextual image optimization.
  */
@@ -273,40 +280,14 @@ export async function optimizeImageBuffer(
   const isPng = isPngBytes(inputBuffer);
   const isWebp = isWebpBytes(inputBuffer);
   const isGif = isGifBytes(inputBuffer);
-  const isSvg = isSvgBytes(inputBuffer);
 
-  if (!isJpeg && !isPng && !isWebp && !isGif && !isSvg) {
+  if (!isJpeg && !isPng && !isWebp && !isGif) {
     throw new Error(
-      "Unsupported file format. Please upload a valid JPEG, PNG, WebP, GIF, or SVG image."
+      "Unsupported file format. Please upload a valid JPEG, PNG, WebP, or GIF image."
     );
   }
 
-  // 2. Handle SVG: Prevent lossy raster conversion, sanitize scripts
-  if (isSvg) {
-    sanitizeSvgContent(inputBuffer);
-    const durationMs = Date.now() - startTime;
-    return {
-      buffer: inputBuffer,
-      format: "svg",
-      extension: "svg",
-      mimeType: "image/svg+xml",
-      originalSizeBytes,
-      optimizedSizeBytes: originalSizeBytes,
-      originalWidth: 0,
-      originalHeight: 0,
-      width: 0,
-      height: 0,
-      compressionRatio: 0,
-      targetAchieved: originalSizeBytes <= (options.targetSizeBytes ?? 100 * 1024),
-      qualityUsed: 100,
-      durationMs,
-      isConvertedToWebp: false,
-      isBypassed: true,
-      bypassReason: "Vector SVG preserved without lossy rasterization.",
-    };
-  }
-
-  // 3. Inspect image metadata via Sharp
+  // 2. Inspect image metadata via Sharp (SVG uploads disabled)
   let metadata: Metadata;
   try {
     metadata = await sharp(inputBuffer, {
@@ -319,6 +300,12 @@ export async function optimizeImageBuffer(
       action: "readMetadata",
     });
     throw new Error(`Corrupted or unreadable image data: ${err?.message || "Invalid image file."}`);
+  }
+
+  if (!metadata.format || !ALLOWED_RASTER_METADATA_FORMATS.has(metadata.format)) {
+    throw new Error(
+      `Unsupported decoded image format (${metadata.format || "unknown"}). Allowed formats: JPEG, PNG, WebP, GIF.`
+    );
   }
 
   const originalWidth = metadata.width || 0;

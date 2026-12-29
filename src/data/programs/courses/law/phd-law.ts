@@ -17,7 +17,7 @@ export const phdLaw: CoursePageData = {
   hero: {
     title: "Ph.D in Law",
     description: "",
-    image: "https://geetauniversity.edu.in/uploads/all/1721/web1.jpg",
+    image: "/programs/law/phd-law/phd-law-hero.jpg",
   },
   quickInfo: {
     program: "Ph.D in Law",

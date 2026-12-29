@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+import { serializeSafeJsonLd } from "@/lib/blog/blogStructuredData";
 import ScholarshipHeroBanner from "@/components/scholarship/ScholarshipHeroBanner";
 import { getPublishedScholarshipPage } from "@/server/services/pages";
 import {
@@ -179,7 +180,7 @@ export default async function ScholarshipPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(jsonLd) }}
       />
 
       <article className="min-h-screen bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#E8871A]/20 selection:text-[#0A1F44]">

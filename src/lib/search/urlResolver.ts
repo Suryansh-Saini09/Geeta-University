@@ -51,6 +51,7 @@ export const VALID_STATIC_ROUTES = new Set([
   "/scholarship-predictor",
   "/sdg",
   "/skill-centre",
+  "/sustain-ai-international-conference",
   "/teaching-learning-practices",
   "/technical-events",
   "/ugc",

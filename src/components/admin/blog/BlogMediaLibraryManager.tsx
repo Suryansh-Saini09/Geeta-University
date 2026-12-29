@@ -327,10 +327,10 @@ export function BlogMediaLibraryManager({
       >
         <div className="flex flex-wrap items-end gap-4">
           <label className="min-w-[230px] flex-1 space-y-1 text-xs font-semibold text-slate-700">
-            <span>Upload Blog Image (JPEG, PNG, WebP, GIF, SVG · Max 15 MB)</span>
+            <span>Upload Blog Image (JPEG, PNG, WebP, GIF · Max 15 MB)</span>
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+              accept="image/jpeg,image/png,image/webp,image/gif"
               onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
               className="block w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-[#0A1F44] file:px-3 file:py-1 file:text-xs file:font-bold file:text-white"
             />

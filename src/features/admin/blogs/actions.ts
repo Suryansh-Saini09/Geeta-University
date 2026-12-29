@@ -65,6 +65,7 @@ export async function createBlogPostAction(
 ): Promise<BlogActionResult> {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
     const res = await executeCreateBlogPost(prisma, session.user, rawInput);
     if (res.success && res.affectedSlugs) {
       invalidateAllBlogCaches(res.affectedSlugs);
@@ -90,6 +91,7 @@ export async function updateBlogPostAction(params: {
 }): Promise<BlogActionResult> {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
     const res = await executeUpdateBlogPost(prisma, session.user, params);
     if (res.success && res.affectedSlugs) {
       invalidateAllBlogCaches(res.affectedSlugs);
@@ -117,6 +119,7 @@ export async function transitionBlogStatusAction(rawInput: {
 }): Promise<BlogActionResult> {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
     const res = await executeTransitionBlogStatus(prisma, session.user, rawInput);
     if (res.success && res.affectedSlugs) {
       invalidateAllBlogCaches(res.affectedSlugs);
@@ -143,6 +146,7 @@ export async function restoreBlogRevisionAction(params: {
 }): Promise<BlogActionResult> {
   try {
     const session = await requireAdminSession();
+    assertPermission(session.user.role, "manageContent");
     const res = await executeRestoreBlogRevision(prisma, session.user, params);
     if (res.success && res.affectedSlugs) {
       invalidateAllBlogCaches(res.affectedSlugs);

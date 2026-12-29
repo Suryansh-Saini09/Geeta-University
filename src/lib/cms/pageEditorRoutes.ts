@@ -63,6 +63,7 @@ export const STANDARD_INSTITUTIONAL_PAGE_SLUGS = [
   "skill-centre",
   "technical-events",
   "vision-and-mission",
+  "sustain-ai-international-conference",
 ] as const;
 
 

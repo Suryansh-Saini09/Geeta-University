@@ -112,7 +112,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Ronak Duggar is a Technical Trainer at Geeta Technical Hub, Geeta University, with 6+ years of experience in technical training and full-stack development, having trained 1000+ students globally. He teaches Front End Development, Back End Development, and Seminar & Project classes, specializing in Full Stack Web Development, AI/ML, Geospatial GIS, IoT & Hardware Systems, and Academic Leadership. He serves as IEEE, Innovation, and IPR Cell Coordinator, and Session Chair at ICCSM-2025 & INCSTIC-2025. He holds 13 patents, 5 international book chapters, 7 conference papers, and 9 Scopus publications with 131 citations.",
-        image: "https://geetauniversity.edu.in/uploads/all/2890/ronak-duggar.webp",
+        image: "/programs/computer-science/faculty/ronak-duggar.webp",
       },
       {
         name: "Mr. Bhanu Kapoor",
@@ -120,7 +120,7 @@ export const gthPage: EdgePageData = {
         role: "Sr. Technical Trainer",
         description:
           "Bhanu Kapoor is an experienced and highly dedicated Senior Technical Trainer with over six years of professional and teaching experience in the field of computer science and technical education. Throughout his career, he has focused on empowering students and professionals by bridging the gap between theoretical computer science and practical software development. He is currently delivering a comprehensive course on programming and logic building, helping learners develop strong analytical skills and coding proficiency. His core area of specialization lies in advanced programming concepts and Data Structures and Algorithms (DSA), which are essential for modern technical problem-solving and an engineering career. He is committed to designing effective curriculum structures, mentoring aspiring developers, and fostering a robust environment for technical learning and skill development.",
-        image: "https://geetauniversity.edu.in/uploads/all/2875/bhanu-kapoor.webp",
+        image: "/programs/computer-science/faculty/bhanu-kapoor.webp",
       },
       {
         name: "Mr. Ankur",
@@ -128,7 +128,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Ankur specializes in Data Structures & Algorithms (DSA) and Problem Solving. He is an experienced Backend Developer proficient in Spring Boot, REST APIs, JPA/Hibernate, MySQL, and JWT authentication. He has conducted technical training sessions across 10+ premier engineering colleges, mentored students for placements through mock interviews, and served as a hackathon judge. He is certified in Full Stack Development through JSpiders and Problem Solving in C through NPTEL, IIT Kharagpur.",
-        image: "https://geetauniversity.edu.in/uploads/all/2913/ankur.png",
+        image: "/programs/computer-science/faculty/ankur.webp",
       },
       {
         name: "Mr. Anshul Saxena",
@@ -144,7 +144,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Himanshu Arora is a Technical Educator with around 5 years of experience in technical training and education across universities including Parul University, Dev Bhoomi Uttarakhand University, GLA University, and Geeta University. He has trained 2,000+ students in Artificial Intelligence, Machine Learning, Data Science, Python, R, DSA with C, MERN Stack, Data Visualization, Power BI, and Tableau. He contributes to academic coordination, practical training, student development, and industry-oriented learning initiatives. He holds certifications in Oracle Agentic AI, Data Science, and Data Analytics. His professional interests include Generative AI, Agentic AI, Prompt Engineering, emerging technologies, and practical, industry-focused technical education.",
-        image: "https://geetauniversity.edu.in/uploads/all/2898/himanshu-arora.webp",
+        image: "/programs/computer-science/faculty/himanshu-arora.webp",
       },
       {
         name: "Mr. Kishore",
@@ -160,7 +160,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Manikanta Kumar Thontepu is a Technical Trainer with 2.5+ years of experience in Data Analytics and technical education, including roles as Data Analyst at Aditya Innovation Centre and Axion Ray. He currently teaches AI, Machine Learning, Data Science, Scala for Data Science, AI for Business, AIML for Finance, AI-enabled HRM & People Analytics, and related laboratory courses. His expertise includes Python, SQL, Data Analytics, Machine Learning, Deep Learning, NLP, Power BI, Excel, Scala, and Vibe Coding. He has mentored 500+ students, developed AI/ML solutions, built Power BI dashboards, and worked on academic data analytics. His certifications include Pearson IT Specialist – Python, AWS Cloud Practitioner, Cloud & DevOps, GitHub Foundations, Azure AI Engineer, Google Cloud Architect, and Machine Learning & Data Analytics. He has also presented research at ICITSM 2025.",
-        image: "https://geetauniversity.edu.in/uploads/all/2900/manikanta.webp",
+        image: "/programs/computer-science/faculty/manikanta.webp",
       },
       {
         name: "Mr. Maninder Singh",
@@ -168,7 +168,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Maninder Singh is a Technical Trainer with over two years of combined professional experience, including one year of corporate industry experience and one year of academic teaching experience. He currently teaches C Programming, Python Programming, and Machine Learning, helping students build strong programming fundamentals and practical AI/ML skills. His primary area of specialization is Python and Artificial Intelligence/Machine Learning. He is also proficient in guiding students through real-world projects using tools such as Pandas, NumPy, Scikit-learn, and Matplotlib. He is currently pursuing his M.Tech in Artificial Intelligence & Data Science.",
-        image: "https://geetauniversity.edu.in/uploads/all/2903/maninder.webp",
+        image: "/programs/computer-science/faculty/maninder.webp",
       },
       {
         name: "Mr. Mohammad Aslam",
@@ -176,7 +176,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Mohammad Aslam is a Technical Trainer at Geeta University, Panipat, Haryana, with more than 11 years of professional and teaching experience in the field of software development and technical training. He has worked as a Java Developer and Java Corporate Trainer, and has conducted numerous technical training programs and workshops for universities and engineering colleges across India. He is also pursuing a Ph.D. in Computer Science with a research focus in the Cloud Computing domain. His professional interests include programming, cloud computing, artificial intelligence, and secure computing.",
-        image: "https://geetauniversity.edu.in/uploads/all/2881/aslam.webp",
+        image: "/programs/computer-science/faculty/aslam.webp",
       },
       {
         name: "Mr. Paras Jangid",
@@ -184,7 +184,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Paras Jangid is a Technical Trainer specializing in Cybersecurity at Geeta University, with 4+ years of experience in cybersecurity training, ethical hacking, digital forensics, OSINT, cyber threat intelligence, and network security. He is a Master Trainer associated with CDAC, MeitY, Government of India, and has trained students and professionals through hands-on, industry-oriented cybersecurity programs. His expertise includes DFIR, SOCMINT, online profiling, incident reporting, malware analysis, and cybercrime investigation. He holds certifications including CHFI, CDFA, CEH, MCYSA, and Google Cybersecurity.",
-        image: "https://geetauniversity.edu.in/uploads/all/2902/paras-jangid.webp",
+        image: "/programs/computer-science/faculty/paras-jangid.webp",
       },
       {
         name: "Mr. Pulkit Rajput",
@@ -192,7 +192,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Pulkit Rajput has experience in teaching and technical training, with a strong focus on Computer Science, Programming, Data Structures, Algorithms, and Mathematics. His areas of expertise include Data Structures and Algorithms, Competitive Programming, Object-Oriented Programming, Java, C++, Problem Solving, and Algorithmic Thinking. He also has professional experience in software development, including Java, Spring Boot, Python, React, REST APIs, backend API development, and automation scripting. He is passionate about helping students build strong programming fundamentals, develop logical problem-solving abilities, and apply concepts through practical coding and problem-solving.",
-        image: "https://geetauniversity.edu.in/uploads/all/2883/pulkit-rajput.webp",
+        image: "/programs/computer-science/faculty/pulkit-rajput.webp",
       },
       {
         name: "Mr. Ram Mohan Dixit",
@@ -208,7 +208,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Sri Sai Sateesh Chandra Ravula is a Technical Trainer specializing in Artificial Intelligence and Machine Learning. He has experience as a Generative AI Intern at ToriMinds and Technical Hub. His areas of expertise include Machine Learning, Natural Language Processing (NLP), OpenCV, AI for BBA, Statistical Modelling, and Data Reasoning. He holds several global certifications, including Microsoft Azure AI Engineer Associate, GitHub Administration, Oracle Certified Generative AI Professional, Oracle Certified Generative AI Associate, Oracle AI Foundations Associate, and Dell Technologies Generative AI Foundations. He is passionate about empowering students with practical, industry-relevant AI and data-driven skills.",
-        image: "https://geetauniversity.edu.in/uploads/all/2891/satheesh.webp",
+        image: "/programs/computer-science/faculty/satheesh.webp",
       },
       {
         name: "Mr. Shishupal",
@@ -216,7 +216,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Shishupal is a Technical Trainer and Full Stack Developer with 3+ years of experience in Full Stack (MERN) development, technical training, and industry-oriented education. He has delivered hands-on training in Python, Java, C/C++, MERN Stack, Flutter, and Android Development through practical, real-world projects. He previously worked at GLA University, where he contributed to technical training and student skill development. He is skilled in developing scalable applications, mentoring learners, and designing job-oriented training programs focused on practical implementation, problem-solving, and industry readiness.",
-        image: "https://geetauniversity.edu.in/uploads/all/2892/shishupal.webp",
+        image: "/programs/computer-science/faculty/shishupal.webp",
       },
       {
         name: "Mr. Shivam",
@@ -224,7 +224,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Shivam has experience in delivering practical, project-based training in Web Development and Full Stack technologies, with a focus on hands-on learning and industry-oriented development practices. He has 3 years of professional experience as an Associate Software Engineer at Commercev3, specializing in e-commerce web application development. His expertise includes Frontend Development, HTML, CSS, JavaScript, React, Full Stack Web Development, MERN Stack Development, Full Stack Web Applications, and E-commerce Web Applications. He is experienced in student mentoring, practical coding, project development, problem-solving, and placement-oriented technical training.",
-        image: "https://geetauniversity.edu.in/uploads/all/2893/shivam.webp",
+        image: "/programs/computer-science/faculty/shivam.webp",
       },
       {
         name: "Mr. Samarth Gautam",
@@ -232,7 +232,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Samarth Gautam is a Technical Project & Program Management professional with experience across government projects, EdTech, technical training, IoT, robotics, embedded systems, and software development. He specializes in project execution, team leadership, stakeholder management, technical training, and operational excellence. He managed government and IIT Mandi-associated initiatives, including MeitY and Skill India programs. His technical expertise includes C, C++, Java, Embedded C, DSA, IoT, Robotics, RPA, Arduino, Linux, and software development tools. He also brings experience in course development, public speaking, process optimization, and technology-event management, combining technical knowledge with strong leadership and execution capabilities.",
-        image: "https://geetauniversity.edu.in/uploads/all/2911/samarth.png",
+        image: "/programs/computer-science/faculty/samarth.webp",
       },
       {
         name: "Mr. Kartavya Baluja",
@@ -240,7 +240,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Kartavya Baluja has experience in AI engineering, Generative AI, Agentic AI, LLMs, RAG, and Machine Learning. He currently teaches and mentors students in Generative AI and Agentic AI. His areas of expertise include LLMs, RAG, Agentic AI, NLP, Machine Learning, LangChain, LangGraph, Azure AI, and AI application development. He has published research on Interpretable ML and holds Microsoft Certified Azure AI Engineer Associate and Oracle AI Vector Search Certified Professional certifications.",
-        image: "https://geetauniversity.edu.in/uploads/all/2895/kartavya.webp",
+        image: "/programs/computer-science/faculty/kartavya.webp",
       },
       {
         name: "Mr. Mohamad Jaid",
@@ -248,7 +248,7 @@ export const gthPage: EdgePageData = {
         role: "Technical Trainer",
         description:
           "Mohamad Jaid has experience in teaching and training in Artificial Intelligence, Machine Learning, Generative AI, and related technologies. He currently teaches Artificial Intelligence and has hands-on experience in AI/ML project development, Generative AI and Agentic AI applications, AI-enabled educational solutions, and practical training and workshops in emerging AI technologies.",
-        image: "https://geetauniversity.edu.in/uploads/all/2896/jaid.webp",
+        image: "/programs/computer-science/faculty/jaid.webp",
       },
       {
         name: "Mr. Yash",
@@ -256,7 +256,7 @@ export const gthPage: EdgePageData = {
         role: "IoT Trainer",
         description:
           "Yash is an IoT Trainer with hands-on experience in IoT, Robotics, Arduino, ESP32, Electronics, and Automation. He focuses on practical and project-based learning, helping students understand technology through real-world applications. He has conducted workshops, guided student projects, and contributed to innovation activities and technical events.",
-        image: "https://geetauniversity.edu.in/uploads/all/2907/yash.png",
+        image: "/programs/computer-science/faculty/yash.webp",
       },
       {
         name: "Mr. Ajay",
