@@ -6,18 +6,46 @@ interface BlogTableOfContentsProps {
   variant?: "mobile" | "desktop";
 }
 
+function buildNumberedHeadings(headings: BlogHeadingItem[]) {
+  let h2 = 0;
+  let h3 = 0;
+  let h4 = 0;
+
+  return headings.map((h) => {
+    if (h.level <= 2) {
+      h2 += 1;
+      h3 = 0;
+      h4 = 0;
+      return { ...h, number: `${h2}.` };
+    }
+    if (h.level === 3) {
+      if (h2 === 0) h2 = 1;
+      h3 += 1;
+      h4 = 0;
+      return { ...h, number: `${h2}.${h3}` };
+    }
+    if (h2 === 0) h2 = 1;
+    if (h3 === 0) h3 = 1;
+    h4 += 1;
+    return { ...h, number: `${h2}.${h3}.${h4}` };
+  });
+}
+
 function TocLinkList({ headings }: { headings: BlogHeadingItem[] }) {
+  const numberedHeadings = buildNumberedHeadings(headings);
+
   return (
-    <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#0066CC]">
-      {headings.map((h) => (
+    <ol className="list-none space-y-1.5 pl-1 text-sm leading-relaxed text-[#0066CC]">
+      {numberedHeadings.map((h) => (
         <li
           key={h.id}
-          className={h.level === 3 ? "ml-3.5" : h.level === 4 ? "ml-7" : ""}
+          className={h.level === 3 ? "ml-4" : h.level === 4 ? "ml-8" : ""}
         >
           <a
             href={`#${h.id}`}
             className="text-[#0066CC] transition-colors hover:text-[#004499] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]"
           >
+            <span className="mr-1.5 font-medium">{h.number}</span>
             {h.text}
           </a>
         </li>
