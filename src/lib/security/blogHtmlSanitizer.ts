@@ -297,10 +297,32 @@ function isSafeLinkHref(href: string | undefined): string | null {
     const proto = parsed.protocol.toLowerCase();
     if (
       proto === "http:" ||
-      proto === "https:" ||
-      proto === "mailto:" ||
-      proto === "tel:"
+      proto === "https:"
     ) {
+      const host = parsed.hostname.toLowerCase();
+      if (
+        TRUSTED_LEGACY_BLOG_HOSTS.has(host) &&
+        !parsed.username &&
+        !parsed.password &&
+        !parsed.port
+      ) {
+        if (parsed.pathname.includes("..")) {
+          return null;
+        }
+        if (host === "blog.geetauniversity.edu.in") {
+          const basePath =
+            parsed.pathname === "/blog" || parsed.pathname.startsWith("/blog/")
+              ? parsed.pathname
+              : parsed.pathname === "/"
+                ? "/blog"
+                : `/blog${parsed.pathname}`;
+          return `${basePath}${parsed.search}${parsed.hash}`;
+        }
+        return `${parsed.pathname || "/"}${parsed.search}${parsed.hash}`;
+      }
+      return trimmed;
+    }
+    if (proto === "mailto:" || proto === "tel:") {
       return trimmed;
     }
     return null;

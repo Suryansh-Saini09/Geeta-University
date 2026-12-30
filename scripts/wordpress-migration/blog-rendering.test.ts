@@ -106,12 +106,16 @@ function runTests(): void {
     assert.equal(sanitizedHtml.includes("onerror"), false);
   });
 
-  // 4. Safe links enforcement & malformed HTML recovery
-  test("4. Links force noopener noreferrer on external targets and reject javascript: URLs; malformed HTML fails safely", () => {
+  // 4. Safe links enforcement, GU internal path normalization & malformed HTML recovery
+  test("4. Links normalize trusted GU hosts to relative paths, force noopener noreferrer on external targets, and reject javascript: URLs", () => {
     const { sanitizedHtml } = sanitizeBlogHtml(
-      '<p><a href="https://external.example/guide" target="_blank">Guide</a> <a href="javascript:alert(1)">Bad</a> <b>Unclosed bold'
+      '<p><a href="https://geetauniversity.edu.in/spbsb">SPBSB</a> <a href="https://www.geetauniversity.edu.in/programs/sp-bansal-school-of-business?ref=blog#fees">MBA</a> <a href="https://blog.geetauniversity.edu.in/sample-post/">Sub</a> <a href="https://admissions.geetauniversity.edu.in/apply">Apply</a> <a href="https://external.example/guide" target="_blank">Guide</a> <a href="javascript:alert(1)">Bad</a> <b>Unclosed bold'
     );
-    assert.ok(sanitizedHtml.includes('rel="noopener noreferrer"'));
+    assert.ok(sanitizedHtml.includes('href="/spbsb"'));
+    assert.ok(sanitizedHtml.includes('href="/programs/sp-bansal-school-of-business?ref=blog#fees"'));
+    assert.ok(sanitizedHtml.includes('href="/blog/sample-post/"'));
+    assert.ok(sanitizedHtml.includes('href="https://admissions.geetauniversity.edu.in/apply" rel="noopener noreferrer"'));
+    assert.ok(sanitizedHtml.includes('href="https://external.example/guide" target="_blank" rel="noopener noreferrer"'));
     assert.equal(sanitizedHtml.includes("javascript:"), false);
     assert.ok(sanitizedHtml.includes("<b>Unclosed bold</b>"));
   });
@@ -168,6 +172,7 @@ function runTests(): void {
     assert.equal(valid.length, 1);
     assert.equal(valid[0].question, "What is the eligibility?");
     assert.equal(valid[0].answerHtml.includes("<script"), false);
+    assert.ok(valid[0].answerHtml.includes('href="/"'));
     assert.ok(valid[0].answerText.includes("Minimum 50% marks."));
     assert.deepEqual(extractValidBlogFaqs({ "@type": "Article" }), []);
   });

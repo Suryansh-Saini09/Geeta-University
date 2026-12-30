@@ -329,6 +329,7 @@ const nextConfig: NextConfig = {
     // 301 permanent redirects preserving legacy blog & discontinued program hyperlinks
     const permanentRedirectPairs: ReadonlyArray<readonly [string, string]> = [
       ["/about", "/about-us"],
+      ["/GUTS", "/guts"],
 
       // 1. Legacy blog redirects (301 parity with old site)
       [
