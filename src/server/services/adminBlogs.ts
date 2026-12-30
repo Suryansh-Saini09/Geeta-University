@@ -463,12 +463,14 @@ export function mapAdminBlogPostRow(
 export function isMissingBlogSchemaError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const err = error as { code?: unknown; message?: unknown; meta?: unknown };
-  if (err.code === "P2021" || err.code === "P2022") return true;
+  if (err.code === "P2021") return true;
+  if (err.code === "P2022") return false;
   const msg = typeof err.message === "string" ? err.message : "";
   return (
     msg.includes("doesn't exist") ||
-    msg.includes("does not exist in the current database") ||
-    msg.includes("ER_NO_SUCH_TABLE")
+    msg.includes("ER_NO_SUCH_TABLE") ||
+    (msg.includes("does not exist in the current database") &&
+      !msg.toLowerCase().includes("column"))
   );
 }
 
