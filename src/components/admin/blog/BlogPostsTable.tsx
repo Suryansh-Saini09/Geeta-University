@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Eye,
   FileText,
   Loader2,
@@ -41,7 +40,6 @@ import type {
   AdminBlogTaxonomyOption,
 } from "@/server/services/adminBlogs";
 import type { BlogBulkActionType } from "@/validations/blog";
-import { BlogQuickStatusButtons } from "./BlogQuickStatusButtons";
 
 interface BlogPostsTableProps {
   filters: AdminBlogFilters;
@@ -707,7 +705,7 @@ export function BlogPostsTable({
                   </Link>
                 </th>
                 <th className="px-4 py-3">Author</th>
-                <th className="px-4 py-3">Category</th>
+                <th className="whitespace-nowrap px-4 py-3">Category</th>
                 <th className="px-4 py-3">Tags</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="whitespace-nowrap px-4 py-3">
@@ -850,20 +848,21 @@ export function BlogPostsTable({
                     </td>
 
                     {/* Category */}
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       {primaryCategory ? (
-                        <div className="flex flex-wrap items-center gap-1">
+                        <div className="flex items-center gap-1.5 whitespace-nowrap">
                           <Link
                             href={buildAdminBlogsUrl(filters, {
                               category: primaryCategory.slug,
                               page: 1,
                             })}
-                            className="inline-flex rounded-full bg-[#0A1F44]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#1A3A6B] hover:bg-[#0A1F44]/15"
+                            title={primaryCategory.name}
+                            className="block max-w-[160px] truncate rounded-full border border-transparent bg-[#0A1F44]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#1A3A6B] transition hover:bg-[#0A1F44]/15"
                           >
                             {primaryCategory.name}
                           </Link>
                           {extraCategoriesCount > 0 ? (
-                            <span className="text-[11px] font-medium text-slate-500">
+                            <span className="shrink-0 text-[11px] font-medium text-slate-500">
                               +{extraCategoriesCount}
                             </span>
                           ) : null}
@@ -951,16 +950,6 @@ export function BlogPostsTable({
                             >
                               <Eye className="h-4 w-4" aria-hidden="true" />
                             </Link>
-
-                            <BlogQuickStatusButtons
-                              id={post.id}
-                              title={post.title}
-                              status={post.status}
-                              updatedAtIso={toIsoDate(post.updatedAt)}
-                              canPublish={canPublish}
-                              canDelete={canDelete}
-                              isCmsOnlyPost={Boolean(post.isCmsOnlyPost)}
-                            />
                           </>
                         ) : (
                           <span
@@ -970,19 +959,6 @@ export function BlogPostsTable({
                             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                         )}
-
-                        {post.isPubliclyVisible ? (
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View live article: ${post.title}`}
-                            title="View live blog post"
-                            className="inline-flex items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50/60 p-1.5 text-emerald-700 transition hover:bg-emerald-100"
-                          >
-                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        ) : null}
                       </div>
                     </td>
                   </tr>
