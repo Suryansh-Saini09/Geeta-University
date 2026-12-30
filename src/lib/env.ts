@@ -87,6 +87,14 @@ const envSchema = z.object({
     emptyStringToUndefined,
     z.enum(["cloudflare", "hostinger", "vercel", "none"]).optional()
   ),
+  TURNSTILE_SECRET_KEY: z.preprocess(
+    emptyStringToUndefined,
+    z.string().optional()
+  ),
+  NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: z.preprocess(
+    emptyStringToUndefined,
+    z.string().optional()
+  ),
 });
 
 export const env = envSchema.parse({
@@ -111,6 +119,8 @@ export const env = envSchema.parse({
   MEDIA_MAX_IMAGE_BYTES: process.env.MEDIA_MAX_IMAGE_BYTES,
   MEDIA_MAX_DOCUMENT_BYTES: process.env.MEDIA_MAX_DOCUMENT_BYTES,
   TRUSTED_PROXY_PROVIDER: process.env.TRUSTED_PROXY_PROVIDER,
+  TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
+  NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY,
 });
 
 export function requireDatabaseUrl(): string {

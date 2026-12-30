@@ -23,6 +23,7 @@ import {
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
 import { getPublishedDisclaimerPage } from "@/server/services/pages";
 import { resolveSafeCanonicalUrl } from "@/lib/seo/urlSafety";
+import { serializeSafeJsonLd } from "@/lib/blog/blogStructuredData";
 import {
   defaultDisclaimerHero,
   defaultDisclaimerStatement,
@@ -169,7 +170,7 @@ export default async function DisclaimerPage() {
       {/* Search Engine JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(jsonLd) }}
       />
 
       <article className="min-h-screen bg-[#F8FAFC] text-slate-800">

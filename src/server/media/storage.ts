@@ -45,14 +45,6 @@ const formats = [
     extension: "pdf",
     matches: (bytes: Buffer) => bytes.length >= 5 && bytes.toString("ascii", 0, 5) === "%PDF-",
   },
-  {
-    mimeType: "image/svg+xml",
-    extension: "svg",
-    matches: (bytes: Buffer) => {
-      const text = bytes.toString("utf8", 0, Math.min(bytes.length, 1024)).trim();
-      return text.startsWith("<svg") || text.startsWith("<?xml");
-    },
-  },
 ] as const;
 
 export function detectMediaFormat(bytes: Buffer) {

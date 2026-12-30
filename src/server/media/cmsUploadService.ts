@@ -67,16 +67,6 @@ const formats = [
     isDocument: true,
     matches: (b: Buffer) => b.length >= 5 && b.toString("ascii", 0, 5) === "%PDF-",
   },
-  {
-    mimeType: "image/svg+xml",
-    extension: "svg",
-    isImage: true,
-    isDocument: false,
-    matches: (b: Buffer) => {
-      const text = b.toString("utf8", 0, Math.min(b.length, 1024)).trim();
-      return text.startsWith("<svg") || text.startsWith("<?xml");
-    },
-  },
 ] as const;
 
 /**
@@ -85,19 +75,6 @@ const formats = [
 export function detectFormat(bytes: Buffer): DetectedFormat | null {
   for (const f of formats) {
     if (f.matches(bytes)) {
-      if (f.extension === "svg") {
-        // SVG Sanitization check: disallow active scripting
-        const content = bytes.toString("utf8").toLowerCase();
-        if (
-          content.includes("<script") ||
-          content.includes("onload=") ||
-          content.includes("onerror=") ||
-          content.includes("javascript:") ||
-          content.includes("<iframe")
-        ) {
-          throw new Error("SVG file contains potentially unsafe executable script content and was rejected.");
-        }
-      }
       return {
         mimeType: f.mimeType,
         extension: f.extension,

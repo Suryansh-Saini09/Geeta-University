@@ -9,6 +9,7 @@ import CourseMainSection from "./CourseMainSection";
 import CourseSharedSections from "./CourseSharedSections";
 import { NiatExternalEmbed } from "./NiatExternalEmbed";
 import LegacyEcosystem from "@/components/about/LegacyEcosystem";
+import { serializeSafeJsonLd } from "@/lib/blog/blogStructuredData";
 
 interface CoursePageProps {
   course: CoursePageData;
@@ -41,7 +42,7 @@ export default function CoursePage({ course, school }: CoursePageProps) {
         {faqJsonLd ? (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+            dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(faqJsonLd) }}
           />
         ) : null}
 

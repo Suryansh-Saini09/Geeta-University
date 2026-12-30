@@ -5,8 +5,16 @@ import { getClientIp } from "@/server/auth/clientIp";
 import { limitRequest } from "@/server/auth/requestLimits";
 import { careerApplicationSchema } from "@/validations/careerApplication";
 import { serverLogger } from "@/lib/security/logger";
+import {
+  PUBLIC_POST_VARY_HEADERS,
+  verifyOptionalTurnstile,
+  verifyPublicPostCsrf,
+} from "@/lib/security/publicPostGuard";
 
 export async function POST(request: Request) {
+  const csrfRejection = verifyPublicPostCsrf(request);
+  if (csrfRejection) return csrfRejection;
+
   const clientIp = getClientIp(request.headers);
   const ipAddress = clientIp !== "unknown-ip" ? clientIp : null;
 
@@ -29,8 +37,14 @@ export async function POST(request: Request) {
 
   const input = await readJson(request, 50_000);
   if (input.status !== 200) {
-    return NextResponse.json({ success: false, message: input.message }, { status: input.status });
+    return NextResponse.json(
+      { success: false, message: input.message },
+      { status: input.status, headers: PUBLIC_POST_VARY_HEADERS }
+    );
   }
+
+  const turnstileRejection = await verifyOptionalTurnstile(input.body, clientIp);
+  if (turnstileRejection) return turnstileRejection;
 
   const parsed = careerApplicationSchema.safeParse(input.body);
   if (!parsed.success) {

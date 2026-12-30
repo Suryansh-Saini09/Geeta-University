@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 
 interface WhyJoinItem {
   id: number;
@@ -179,6 +179,21 @@ function getSliceFontSize(lines: string[], sliceCount: number, wedgeDeg: number)
 export default function WhyJoinGeetaSection({ data }: WhyJoinGeetaSectionProps) {
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
+  const interactiveAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activeItem === null) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest("[data-why-join-keep-open]")
+      ) {
+        setActiveItem(null);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [activeItem]);
 
   const headingText = data?.heading || "Why Join Geeta University?";
   const itemList = data?.items && data.items.length > 0 ? data.items : [];
@@ -258,6 +273,8 @@ export default function WhyJoinGeetaSection({ data }: WhyJoinGeetaSectionProps) 
 
           <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#F28C18]" />
         </div>
+
+        <div ref={interactiveAreaRef}>
 
         {/* Main content */}
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
@@ -401,6 +418,7 @@ export default function WhyJoinGeetaSection({ data }: WhyJoinGeetaSectionProps) 
                       style={{ zIndex: layerZIndex }}
                     >
                       <svg
+                        data-why-join-keep-open="true"
                         viewBox={`0 0 ${CHART_SIZE} ${CHART_SIZE}`}
                         className="pointer-events-none h-full w-full overflow-visible"
                       >
@@ -470,6 +488,7 @@ export default function WhyJoinGeetaSection({ data }: WhyJoinGeetaSectionProps) 
 
                 {/* Dedicated Flat 2D Hit-Test SVG Overlay (guarantees every slice is always clickable) */}
                 <svg
+                  data-why-join-keep-open="true"
                   viewBox={`0 0 ${CHART_SIZE} ${CHART_SIZE}`}
                   className="pointer-events-none absolute inset-0 z-[35] h-full w-full overflow-visible"
                 >
@@ -512,52 +531,17 @@ export default function WhyJoinGeetaSection({ data }: WhyJoinGeetaSectionProps) 
                     }}
                     className="flex h-full w-full items-center justify-center rounded-full border-4 border-white bg-white p-3 text-center shadow-[0_14px_34px_rgba(6,53,95,0.18)] will-change-transform sm:p-4"
                   >
-                    <AnimatePresence mode="wait">
-                      {activeSlice ? (
-                        <motion.div
-                          key={`hub-${activeSlice.item.id}`}
-                          initial={{ opacity: 0, scale: 0.92 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.92 }}
-                          transition={{ duration: 0.16 }}
-                          className="flex flex-col items-center justify-center"
-                        >
-                          <span
-                            className="mb-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
-                            style={{ backgroundColor: activeSlice.palette.fill }}
-                          >
-                            Pillar {String(activeSlice.index + 1).padStart(2, "0")}
-                          </span>
-                          <p className="line-clamp-3 font-serif text-xs font-bold leading-snug text-[#06355F] sm:text-sm">
-                            {activeSlice.item.title}
-                          </p>
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="hub-default"
-                          initial={{ opacity: 0, scale: 0.94 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.94 }}
-                          transition={{ duration: 0.16 }}
-                          className="flex flex-col items-center justify-center"
-                        >
-                          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F28C18]">
-                            Why Join GU
-                          </span>
-                          <p className="mt-0.5 font-serif text-base font-bold leading-tight text-[#06355F] sm:text-lg">
-                            {itemList.length} Key Pillars
-                          </p>
-                          <span className="mt-1 text-[10px] font-medium leading-tight text-[#64748B] sm:text-[11px]">
-                            Click any slice
-                          </span>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <div className="flex flex-col items-center justify-center">
+                      <span className="font-serif text-sm font-bold leading-tight text-[#06355F] sm:text-base">
+                        Why Join GU
+                      </span>
+                    </div>
                   </motion.div>
                 </div>
               </div>
             </motion.div>
           </div>
+        </div>
         </div>
       </div>
     </section>

@@ -18,13 +18,13 @@ export const phdAgriculture: CoursePageData = {
       "Geeta University PhD Agriculture",
     ],
     canonical: "https://geetauniversity.edu.in/phd-agriculture",
-    ogImage: "https://geetauniversity.edu.in/uploads/all/1731/phd-agri.jpeg",
+    ogImage: "/programs/agriculture/phd-agriculture/phd-agri.jpeg",
   },
 
   hero: {
     title: "PhD in Agriculture",
     description: "",
-    image: "https://geetauniversity.edu.in/uploads/all/1731/phd-agri.jpeg",
+    image: "/programs/agriculture/phd-agriculture/phd-agri.jpeg",
   },
 
   quickInfo: {
@@ -352,7 +352,7 @@ export const phdAgriculture: CoursePageData = {
         "Sports Performance",
       ],
       linkText: "Know More",
-      linkUrl: "https://geetauniversity.edu.in/scholarship",
+      linkUrl: "/scholarship",
     },
     guts: {
       title: "GUTS",
@@ -360,7 +360,7 @@ export const phdAgriculture: CoursePageData = {
       description:
         "Geeta University (GU) strongly believes that monetary constraints should not be an obstacle for a student to have access to quality education. Geeta University Test of Scholarship (GUTS) provides students with an opportunity to reduce the financial burden and get up to 100% off on tuition fees based on their performance.",
       linkText: "Apply Now",
-      linkUrl: "https://geetauniversity.edu.in/guts",
+      linkUrl: "/guts",
     },
   },
 
@@ -370,7 +370,7 @@ export const phdAgriculture: CoursePageData = {
       role: "Ph.D. Agriculture Scholar",
       text: "Pursuing my Ph.D. in Agriculture at Geeta University has been a highly enriching experience. The university offers a strong research-oriented environment with experienced faculty support and modern agricultural learning resources. The practical exposure and academic guidance helped me develop a deeper understanding of sustainable farming practices, crop management, and agricultural research",
       image:
-        "https://geetauniversity.edu.in/uploads/all/2513/conversions/student_photograph20241214162528-full.webp",
+        "/programs/agriculture/phd-agriculture/dokala_testimonial.webp",
       quote:
         "The practical exposure and academic guidance helped me develop a deeper understanding of sustainable farming practices, crop management, and agricultural research",
     },

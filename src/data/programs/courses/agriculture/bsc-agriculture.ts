@@ -17,7 +17,7 @@ export const bscAgriculture: CoursePageData = {
 
   hero: {
     title: "B.Sc. (Hons.) Agriculture",
-    image: "https://geetauniversity.edu.in/uploads/all/1184/B.Sc.-Agri.jpg",
+    image: "/programs/agriculture/bsc-agriculture/B.Sc.-Agri.jpg",
   },
 
   quickInfo: {
@@ -149,38 +149,31 @@ export const bscAgriculture: CoursePageData = {
     spaces: [
       {
         title: "Agronomy Experimental Farmlands",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2030/conversions/agri-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri-thumb.webp",
       },
       {
         title: "Crop Research & Field Units",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2031/conversions/agri1-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri1-thumb.webp",
       },
       {
         title: "Protected Cultivation & Polyhouses",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2032/conversions/agri2-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri2-thumb.webp",
       },
       {
         title: "Soil & Agronomy Testing Facilities",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2033/conversions/agri3-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri3-thumb.webp",
       },
       {
         title: "Educational & Field Exposure Visits",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2034/conversions/agri4-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri4-thumb.webp",
       },
       {
         title: "Krishi Mela & Farmer Interface",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2036/conversions/agri5-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri5-thumb.webp",
       },
       {
         title: "Agronomy Research Lab",
-        image:
-          "https://geetauniversity.edu.in/uploads/all/2035/conversions/agri6-thumb.webp",
+        image: "/programs/agriculture/msc-agriculture-agronomy/agri6-thumb.webp",
       },
     ],
   },
@@ -197,7 +190,7 @@ export const bscAgriculture: CoursePageData = {
         "Sports Performance",
       ],
       linkText: "Know More",
-      linkUrl: "https://geetauniversity.edu.in/scholarship",
+      linkUrl: "/scholarship",
     },
     guts: {
       title: "GUTS",
@@ -205,7 +198,7 @@ export const bscAgriculture: CoursePageData = {
       description:
         "Geeta University (GU) strongly believes that monetary constraints should not be an obstacle for a student to have access to quality education. Geeta University Test of Scholarship (GUTS) provides students with an opportunity to reduce the financial burden and get up to 100% off on tuition fees based on their performance.",
       linkText: "Apply Now",
-      linkUrl: "https://geetauniversity.edu.in/guts",
+      linkUrl: "/guts",
     },
   },
 
@@ -217,8 +210,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "Ph.D. (Vegetable Science)",
       description:
         "Horticulture Vegetable Science, Vegetable Production, Vegetable Breeding, Nutrient Management and Protected Cultivation.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2910/conversions/jagraj-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/jagraj-singh.webp",
     },
     {
       name: "Dr. Anu",
@@ -227,8 +219,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "Ph.D. (Agronomy)",
       description:
         "Published 10 research papers, 6 Book Chapters, 8+ Articles. 4 oral presentations. Recognised for advancing in drip fertigation and irrigation for higher productivity and sustainability.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/1464/conversions/Dr-Anu-(Custom)-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/anu.webp",
     },
     {
       name: "Dr. Neha Dahiya",
@@ -237,8 +228,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "Ph.D. (Genetics & Plant Breeding)",
       description:
         "Published 20+ research papers, holds 2 Published Patents and 1 Granted Patent; Recognized for significant contributions in Plant Breeding.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2624/conversions/RED06365-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/neha-dahiya.webp",
     },
     {
       name: "Mr. Sharandeep Singh Cheema",
@@ -247,8 +237,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "M.Sc. (Soil Science & Agricultural Chemistry)",
       description:
         "Expertise in Soil Science and Agricultural Chemistry, More than 10 articles, 4 research papers, 1 Book chapter, 2 Books published",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2648/conversions/WhatsApp-Image-2026-06-18-at-12.55.15-(1)-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/sharandeep-singh.webp",
     },
     {
       name: "Dr. Shiv Kumar Shivandu",
@@ -257,8 +246,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "Ph.D. (Fruit Science)",
       description:
         "Published 25+ Research Papers with 100+ Citations, Holds Patents on Orchard Tools, Known for Research in Litchi and Citrus Post-Harvest Technology.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/1466/conversions/Dr.-Shiv-Kumar-Shivandu-(Custom)-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/shiv-kumar.webp",
     },
     {
       name: "Dr. Gyan Sirohi",
@@ -267,8 +255,7 @@ export const bscAgriculture: CoursePageData = {
       qualification: "Ph.D. (Entomology)",
       description:
         "Ph.D. in Entomology, specializes in Insect Pest Management, particularly in rice ecosystems. His research focuses on biopesticides, botanicals and sustainable Integrated Pest Management (IPM) for major rice insect pests. He has 2+ research papers and 5+ book chapters and 1 Patent to his credit with research interests centered on eco-friendly and sustainable crop protection",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2859/conversions/Gyan-full.webp",
+      image: "/programs/agriculture/msc-agriculture-agronomy/gyan-sirohi.webp",
     },
   ],
 
@@ -298,43 +285,37 @@ export const bscAgriculture: CoursePageData = {
       name: "Riya devi",
       role: "B.Sc. Agriculture Student",
       text: "The industry-focused education and practical training at Geeta University helped me build a strong foundation in agriculture. The experiences and learning opportunities shaped my personality and prepared me for professional success.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2428/conversions/riya-devi-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/riya-devi-testimonial.webp",
     },
     {
       name: "sawan",
       role: "B.Sc. Agriculture Student",
       text: "Through Geeta University’s agriculture department, I developed strong technical skills and a deeper understanding of sustainable farming practices. The positive campus environment encouraged me to achieve my goals with confidence.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2427/conversions/sawan-(1)-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/sawan-testimonial.webp",
     },
     {
       name: "Sumit",
       role: "B.Sc. Agriculture Student",
       text: "Geeta University provided me with the perfect platform to improve my agricultural knowledge and communication skills. The practical sessions and supportive faculty helped me overcome challenges and prepare for future opportunities.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2426/conversions/sumit-(1)-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/sumit-testimonial.webp",
     },
     {
       name: "Parul",
       role: "B.Sc. Agriculture Student",
       text: "Studying agriculture at Geeta University gave me valuable industry exposure and practical understanding of modern farming techniques. The university’s learning culture inspired me to stay focused, confident, and career-oriented.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2425/conversions/parul-(1)-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/parul-testimonial.webp",
     },
     {
       name: "Annu",
       role: "B.Sc. Agriculture Student",
       text: "Geeta University’s agriculture program helped me gain practical knowledge, confidence, and leadership skills. The supportive learning environment and field-based training prepared me to handle real agricultural challenges and work towards a successful future.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2424/conversions/annu-(1)-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/annu-testimonial.webp",
     },
     {
       name: "Ajay Sandhu",
       role: "B.Sc. Agriculture Student",
       text: "The campus life and advanced agricultural learning at Geeta University motivated me to grow both personally and professionally. The hands-on experience and expert guidance strengthened my skills and career vision in the agriculture sector.",
-      image:
-        "https://geetauniversity.edu.in/uploads/all/2423/conversions/ajay-sandhu-(1)-full.webp",
+      image: "/programs/agriculture/bsc-agriculture/ajay-sandhu-testimonial.webp",
     },
   ],
 

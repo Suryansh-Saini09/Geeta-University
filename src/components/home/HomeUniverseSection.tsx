@@ -168,7 +168,7 @@ export default function HomeUniverseSection({ data }: HomeUniverseSectionProps) 
 
         {/* Global image strip */}
         <div className="mt-12">
-          <div className="group relative overflow-hidden rounded-2xl border border-[#DCE5ED] bg-white py-5 shadow-sm">
+          <div className="group relative overflow-hidden py-5">
             {/* Left navigation arrow */}
             {maxIndex > 0 && (
               <button
@@ -217,7 +217,7 @@ export default function HomeUniverseSection({ data }: HomeUniverseSectionProps) 
                 {flags.map((item, index) => (
                   <div
                     key={`flag-${item.name}-${index}`}
-                    className="group/flag flex h-20 w-36 sm:h-24 sm:w-44 shrink-0 items-center justify-center rounded-xl border border-[#E4EAF0] bg-white p-3 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F28C18]/40 hover:shadow-md"
+                    className="group/flag flex h-20 w-36 sm:h-24 sm:w-44 shrink-0 items-center justify-center p-3 transition-transform duration-300 hover:-translate-y-0.5"
                   >
                     <div className="relative h-12 w-full sm:h-14">
                       <Image
