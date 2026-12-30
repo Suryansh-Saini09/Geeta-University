@@ -797,9 +797,20 @@ export function BlogPostsTable({
 
                     {/* Title & Slug */}
                     <td className="max-w-xs px-4 py-3">
-                      <p className="line-clamp-2 text-sm font-bold leading-snug text-[#0A1F44]">
-                        {post.title}
-                      </p>
+                      {post.slug ? (
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="line-clamp-2 text-sm font-bold leading-snug text-[#0A1F44] transition-colors hover:text-[#E8871A] hover:underline"
+                        >
+                          {post.title}
+                        </Link>
+                      ) : (
+                        <p className="line-clamp-2 text-sm font-bold leading-snug text-[#0A1F44]">
+                          {post.title}
+                        </p>
+                      )}
                       <p className="mt-1 truncate font-mono text-[11px] text-slate-500">
                         /blog/{post.slug || "(empty-slug)"}
                       </p>

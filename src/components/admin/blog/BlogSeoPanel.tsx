@@ -5,6 +5,7 @@ import { Globe } from "lucide-react";
 import { CmsImageField } from "@/components/admin/CmsImageField";
 
 export interface BlogSeoFormValues {
+  focusKeyword: string;
   seoTitle: string;
   seoDescription: string;
   canonicalUrl: string;
@@ -85,6 +86,29 @@ export function BlogSeoPanel({
 
       {/* Core SEO Fields */}
       <div className="grid gap-4">
+        <div>
+          <div className="mb-1 flex items-center justify-between">
+            <label
+              htmlFor="focusKeyword"
+              className="text-xs font-bold text-[#0A1F44]"
+            >
+              Focus Keyword
+            </label>
+            <span className="text-[11px] text-slate-400">
+              Primary target keyword
+            </span>
+          </div>
+          <input
+            id="focusKeyword"
+            type="text"
+            maxLength={255}
+            value={values.focusKeyword}
+            onChange={(e) => onChange({ focusKeyword: e.target.value })}
+            placeholder="e.g. best private university in haryana"
+            className={inputClass}
+          />
+        </div>
+
         <div>
           <div className="mb-1 flex items-center justify-between">
             <label

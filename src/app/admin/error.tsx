@@ -23,6 +23,9 @@ export default function AdminError({
   }, [error]);
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "development") {
+      console.error(error);
+    }
     // Safely record error reference without dumping raw stack or database details to browser console
     if (isVersionMismatch) {
       console.warn(`[Notice] Admin portal deployment version mismatch detected (Ref: ${error.digest || "action-skew"})`);

@@ -14,6 +14,7 @@ import {
   History,
   Image as ImageIcon,
   Loader2,
+  Plus,
   RefreshCw,
   RotateCcw,
   Save,
@@ -38,6 +39,10 @@ import type {
   AdminBlogTermOption,
 } from "@/server/services/adminBlogEditor";
 import { BLOG_ALLOWED_STATUS_TRANSITIONS } from "@/validations/blog";
+import {
+  deleteBlogTagAction,
+  saveBlogTagAction,
+} from "@/features/admin/blogs/taxonomyActions";
 import {
   BlogMediaPickerModal,
   type SelectedBlogMediaPayload,
@@ -144,6 +149,7 @@ export function BlogPostForm({
 
   // SEO & FAQs
   const [seoValues, setSeoValues] = useState<BlogSeoFormValues>({
+    focusKeyword: (initialPost as { focusKeyword?: string | null } | undefined)?.focusKeyword ?? "",
     seoTitle: initialPost?.seoTitle ?? "",
     seoDescription: initialPost?.seoDescription ?? "",
     canonicalUrl: initialPost?.canonicalUrl ?? "",
@@ -279,23 +285,93 @@ export function BlogPostForm({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const [availableTags, setAvailableTags] = useState<AdminBlogTermOption[]>(tags);
+  const [creatingTag, setCreatingTag] = useState(false);
+  const [deletingTagId, setDeletingTagId] = useState<string | null>(null);
+
   const filteredTags = useMemo(() => {
     const q = tagSearch.trim().toLowerCase();
-    if (!q) return tags.slice(0, 40);
-    return tags
+    if (!q) return availableTags.slice(0, 40);
+    return availableTags
       .filter(
         (t) =>
           t.name.toLowerCase().includes(q) || t.slug.toLowerCase().includes(q)
       )
       .slice(0, 40);
-  }, [tags, tagSearch]);
+  }, [availableTags, tagSearch]);
 
   const selectedTagsList = useMemo(() => {
-    const map = new Map(tags.map((t) => [t.id, t]));
+    const map = new Map(availableTags.map((t) => [t.id, t]));
     return selectedTagIds
       .map((id) => map.get(id))
       .filter((t): t is AdminBlogTermOption => Boolean(t));
-  }, [tags, selectedTagIds]);
+  }, [availableTags, selectedTagIds]);
+
+  const trimmedTagQuery = tagSearch.trim();
+  const canCreateTag =
+    trimmedTagQuery.length > 0 &&
+    !availableTags.some(
+      (t) => t.name.toLowerCase() === trimmedTagQuery.toLowerCase()
+    );
+
+  const handleCreateTag = async () => {
+    if (!canCreateTag || creatingTag) return;
+    setCreatingTag(true);
+    try {
+      const slug = trimmedTagQuery
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const res = await saveBlogTagAction({
+        name: trimmedTagQuery,
+        slug,
+        description: null,
+        seoTitle: null,
+        seoDescription: null,
+      });
+      if (res.success && res.id) {
+        const newTag: AdminBlogTermOption = {
+          id: res.id,
+          name: trimmedTagQuery,
+          slug: res.affectedSlugs?.[0] || slug,
+          postCount: 0,
+        };
+        setAvailableTags((prev) =>
+          prev.some((t) => t.id === newTag.id) ? prev : [newTag, ...prev]
+        );
+        setSelectedTagIds((prev) =>
+          prev.includes(newTag.id) ? prev : [...prev, newTag.id]
+        );
+        setTagSearch("");
+      } else {
+        setFeedback({
+          type: "error",
+          message: res.error || "Failed to create tag.",
+        });
+      }
+    } finally {
+      setCreatingTag(false);
+    }
+  };
+
+  const handleDeleteTag = async (tag: AdminBlogTermOption) => {
+    if (deletingTagId) return;
+    setDeletingTagId(tag.id);
+    try {
+      const res = await deleteBlogTagAction(tag.id);
+      if (res.success) {
+        setAvailableTags((prev) => prev.filter((t) => t.id !== tag.id));
+        setSelectedTagIds((prev) => prev.filter((id) => id !== tag.id));
+      } else {
+        setFeedback({
+          type: "error",
+          message: res.error || "Failed to delete tag.",
+        });
+      }
+    } finally {
+      setDeletingTagId(null);
+    }
+  };
 
   const allowedStatusOptions = useMemo(() => {
     const current = initialPost?.status ?? BlogPostStatus.DRAFT;
@@ -428,6 +504,7 @@ export function BlogPostForm({
         categoryIds: selectedCategoryIds,
         primaryCategoryId: primaryCategoryId || selectedCategoryIds[0] || null,
         tagIds: selectedTagIds,
+        focusKeyword: seoValues.focusKeyword || null,
         seoTitle: seoValues.seoTitle || null,
         seoDescription: seoValues.seoDescription || null,
         canonicalUrl: seoValues.canonicalUrl || null,
@@ -1134,7 +1211,7 @@ export function BlogPostForm({
               <option value="">Default / Unassigned</option>
               {authors.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.displayName}
+                  {a.displayName === "GU" ? "Geeta University" : a.displayName}
                 </option>
               ))}
             </select>
@@ -1241,10 +1318,30 @@ export function BlogPostForm({
                 type="search"
                 value={tagSearch}
                 onChange={(e) => setTagSearch(e.target.value)}
-                placeholder="Search existing tags..."
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && canCreateTag) {
+                    e.preventDefault();
+                    void handleCreateTag();
+                  }
+                }}
+                placeholder="Search or create tag..."
                 className="w-full rounded-lg border border-slate-200 py-1.5 pl-8 pr-3 text-xs outline-none focus:border-[#0A1F44]"
               />
             </div>
+
+            {canCreateTag && (
+              <button
+                type="button"
+                disabled={creatingTag}
+                onClick={() => void handleCreateTag()}
+                className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#0A1F44]/40 bg-[#0A1F44]/5 px-3 py-1.5 text-xs font-semibold text-[#0A1F44] transition-colors hover:bg-[#0A1F44]/10 disabled:opacity-60"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                {creatingTag
+                  ? `Creating "#${trimmedTagQuery}"...`
+                  : `Create "#${trimmedTagQuery}"`}
+              </button>
+            )}
 
             <div className="max-h-44 space-y-1 overflow-y-auto pr-1 text-xs">
               {filteredTags.map((tag) => {
@@ -1263,8 +1360,24 @@ export function BlogPostForm({
                       />
                       <span className="truncate text-slate-700">#{tag.name}</span>
                     </span>
-                    <span className="text-[10px] text-slate-400">
-                      {tag.postCount}
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-[10px] text-slate-400">
+                        {tag.postCount}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={deletingTagId === tag.id}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          void handleDeleteTag(tag);
+                        }}
+                        title={`Delete #${tag.name}`}
+                        aria-label={`Delete #${tag.name}`}
+                        className="cursor-pointer rounded p-0.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
                     </span>
                   </label>
                 );
