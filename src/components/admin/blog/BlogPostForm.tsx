@@ -334,6 +334,7 @@ export function BlogPostForm({
           id: res.id,
           name: trimmedTagQuery,
           slug: res.affectedSlugs?.[0] || slug,
+          parentId: null,
           postCount: 0,
         };
         setAvailableTags((prev) =>
