@@ -1,22 +1,22 @@
-import { ChevronDown, List } from "lucide-react";
+import { List } from "lucide-react";
 import type { BlogHeadingItem } from "@/lib/security/blogHtmlSanitizer";
 
 interface BlogTableOfContentsProps {
   headings: BlogHeadingItem[];
-  variant: "mobile" | "desktop";
+  variant?: "mobile" | "desktop";
 }
 
 function TocLinkList({ headings }: { headings: BlogHeadingItem[] }) {
   return (
-    <ol className="space-y-2 text-sm leading-snug">
+    <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#0066CC]">
       {headings.map((h) => (
         <li
           key={h.id}
-          className={h.level === 3 ? "pl-3.5" : h.level === 4 ? "pl-7" : ""}
+          className={h.level === 3 ? "ml-3.5" : h.level === 4 ? "ml-7" : ""}
         >
           <a
             href={`#${h.id}`}
-            className="block rounded-md py-1 text-[#1A1A2E] transition-colors hover:text-[#E8871A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1F44]"
+            className="text-[#0066CC] transition-colors hover:text-[#004499] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]"
           >
             {h.text}
           </a>
@@ -28,43 +28,26 @@ function TocLinkList({ headings }: { headings: BlogHeadingItem[] }) {
 
 export default function BlogTableOfContents({
   headings,
-  variant,
 }: BlogTableOfContentsProps) {
   if (headings.length < 2) return null;
 
-  if (variant === "mobile") {
-    return (
-      <details className="mb-8 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-serif text-base font-bold text-[#0A1F44]">
-          <span className="inline-flex items-center gap-2">
-            <List className="h-4 w-4 text-[#E8871A]" aria-hidden="true" />
-            Table of Contents
-          </span>
-          <ChevronDown className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
-        </summary>
-        <nav aria-label="Table of contents" className="mt-4 border-t border-[#E2E8F0] pt-3">
-          <TocLinkList headings={headings} />
-        </nav>
-      </details>
-    );
-  }
-
   return (
-    <aside
-      aria-label="Table of contents"
-      className="hidden lg:sticky lg:top-32 lg:block lg:self-start"
+    <details
+      open
+      className="mb-8 rounded-lg border border-slate-300 bg-white p-4 shadow-xs"
     >
-      <div className="max-h-[calc(100vh-160px)] overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
-        <div className="mb-3 flex items-center gap-2 border-b border-[#E2E8F0] pb-3">
-          <List className="h-4 w-4 text-[#E8871A]" aria-hidden="true" />
-          <h2 className="font-serif text-base font-bold text-[#0A1F44]">
-            On This Page
-          </h2>
-        </div>
-        <nav aria-label="Table of contents">
-          <TocLinkList headings={headings} />
-        </nav>
-      </div>
-    </aside>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-lg font-bold text-[#0A1F44]">
+        <span>Table of Content</span>
+        <span
+          className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100"
+          aria-hidden="true"
+        >
+          <List className="h-4 w-4" />
+        </span>
+      </summary>
+      <nav aria-label="Table of Content" className="mt-3 pt-1">
+        <TocLinkList headings={headings} />
+      </nav>
+    </details>
   );
 }

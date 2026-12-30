@@ -155,55 +155,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 </div>
               )}
 
-              {showToc && <BlogTableOfContents headings={headings} variant="mobile" />}
+              {showToc && <BlogTableOfContents headings={headings} />}
 
               <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 lg:p-10">
                 <BlogArticleContent sanitizedHtml={sanitizedHtml} />
               </div>
-
-              {(post.categories.length > 0 || post.tags.length > 0) && (
-                <footer className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6">
-                  {post.categories.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
-                        <FolderOpen className="h-3.5 w-3.5 text-[#E8871A]" aria-hidden="true" />
-                        Categories:
-                      </span>
-                      {post.categories.map((cat) => (
-                        <Link
-                          key={cat.slug}
-                          href={`/blog/category/${cat.slug}`}
-                          className="rounded-full bg-[#0A1F44]/8 px-3 py-1 text-xs font-semibold text-[#1A3A6B] transition-colors hover:bg-[#0A1F44] hover:text-white"
-                        >
-                          {cat.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-
-                  {post.tags.length > 0 && (
-                    <div
-                      className={`flex flex-wrap items-center gap-2 ${
-                        post.categories.length > 0 ? "mt-4 border-t border-[#E2E8F0] pt-4" : ""
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
-                        <Tag className="h-3.5 w-3.5 text-[#E8871A]" aria-hidden="true" />
-                        Tags:
-                      </span>
-                      {post.tags.map((tag) => (
-                        <Link
-                          key={tag.slug}
-                          href={`/blog/tag/${tag.slug}`}
-                          className="rounded-full border border-[#E2E8F0] bg-[#F7F9FC] px-3 py-1 text-xs font-medium text-[#475569] transition-colors hover:border-[#0A1F44] hover:text-[#0A1F44]"
-                        >
-                          #{tag.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </footer>
-              )}
 
               <BlogFAQ faqs={faqs} />
 
@@ -218,7 +174,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               </div>
             </div>
 
-            {showToc && <BlogTableOfContents headings={headings} variant="desktop" />}
+
           </div>
         </div>
       </section>

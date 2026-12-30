@@ -952,6 +952,7 @@ model BlogPost {
   menuOrder          Int            @default(0)
   seoTitle           String?        @db.VarChar(512)
   seoDescription     String?        @db.Text
+  focusKeyword       String?        @db.VarChar(255)
   canonicalUrl       String?        @db.VarChar(512)
   noIndex            Boolean        @default(false)
   noFollow           Boolean        @default(false)
