@@ -122,6 +122,56 @@ const ADMIN_EDIT_AUTHOR_SELECT = {
 } satisfies Prisma.BlogAuthorSelect;
 
 /**
+ * Explicit scalar select matching deployed `BlogPost` columns so editor and
+ * workflow queries do not fail with `P2022` when optional future schema columns
+ * (such as `focusKeyword`) have not been altered into a target database yet.
+ */
+export const BLOG_POST_BASE_SELECT = {
+  id: true,
+  wpPostId: true,
+  wpParentId: true,
+  wpGuid: true,
+  wpOriginalSlug: true,
+  slug: true,
+  postType: true,
+  title: true,
+  excerpt: true,
+  contentHtml: true,
+  contentFormat: true,
+  hasShortcodes: true,
+  detectedShortcodes: true,
+  detectedBlocks: true,
+  wpStatusRaw: true,
+  status: true,
+  authorId: true,
+  featuredMediaId: true,
+  publishedAt: true,
+  wpModifiedAt: true,
+  scheduledFor: true,
+  commentStatus: true,
+  pingStatus: true,
+  menuOrder: true,
+  seoTitle: true,
+  seoDescription: true,
+  canonicalUrl: true,
+  noIndex: true,
+  noFollow: true,
+  ogTitle: true,
+  ogDescription: true,
+  ogImageUrl: true,
+  ogType: true,
+  twitterTitle: true,
+  twitterDescription: true,
+  twitterImageUrl: true,
+  twitterCard: true,
+  structuredData: true,
+  seoPluginSource: true,
+  legacySource: true,
+  createdAt: true,
+  updatedAt: true,
+} satisfies Prisma.BlogPostSelect;
+
+/**
  * Pure server-side RBAC check for blog creation and editing transitions.
  * Throws `Error("Forbidden")` or a descriptive domain error on unauthorized actions.
  */
@@ -446,7 +496,8 @@ export async function getAdminBlogPostForEdit(id: string): Promise<{
   try {
     const row = await prisma.blogPost.findUnique({
       where: { id },
-      include: {
+      select: {
+        ...BLOG_POST_BASE_SELECT,
         featuredMedia: {
           select: {
             id: true,

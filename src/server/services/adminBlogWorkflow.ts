@@ -9,6 +9,7 @@ import {
   extractValidBlogFaqs,
 } from "@/lib/blog/blogContent";
 import {
+  BLOG_POST_BASE_SELECT,
   assertBlogMutationPermissions,
   buildPreEditRevisionData,
   computeBlogPublishDates,
@@ -297,6 +298,7 @@ export async function executeCreateBlogPost(
           seoPluginSource: "cms",
           legacySource: "nextjs-cms",
         },
+        select: BLOG_POST_BASE_SELECT,
       });
 
       if (taxSelection.taxonomyRows.length > 0) {
@@ -411,7 +413,8 @@ export async function executeUpdateBlogPost(
     const txResult = await db.$transaction(async (tx) => {
       const existing = await tx.blogPost.findUnique({
         where: { id },
-        include: {
+        select: {
+          ...BLOG_POST_BASE_SELECT,
           taxonomies: {
             select: {
               termTaxonomyId: true,
@@ -706,7 +709,10 @@ export async function executeTransitionBlogStatus(
     const txResult = await db.$transaction(async (tx) => {
       const existing = await tx.blogPost.findUnique({
         where: { id },
-        include: { taxonomies: { select: { termTaxonomyId: true } } },
+        select: {
+          ...BLOG_POST_BASE_SELECT,
+          taxonomies: { select: { termTaxonomyId: true } },
+        },
       });
 
       if (!existing || existing.postType !== "post") {
@@ -837,7 +843,8 @@ export async function executeRestoreBlogRevision(
       const [existing, revision, latestRev] = await Promise.all([
         tx.blogPost.findUnique({
           where: { id: params.postId },
-          include: {
+          select: {
+            ...BLOG_POST_BASE_SELECT,
             taxonomies: {
               select: {
                 termTaxonomyId: true,
@@ -1542,7 +1549,8 @@ export async function executeDuplicateBlogPost(
     const duplicated = await db.$transaction(async (tx) => {
       const existing = await tx.blogPost.findUnique({
         where: { id: sourceId },
-        include: {
+        select: {
+          ...BLOG_POST_BASE_SELECT,
           taxonomies: {
             orderBy: [{ isPrimary: "desc" }, { termOrder: "asc" }],
             select: {
@@ -1648,6 +1656,7 @@ export async function executeDuplicateBlogPost(
           seoPluginSource: "cms",
           legacySource: "nextjs-cms",
         },
+        select: BLOG_POST_BASE_SELECT,
       });
 
       const taxonomyIds: string[] = [];
