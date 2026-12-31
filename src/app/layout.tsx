@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSafeSiteOrigin()),
   title: "Geeta University | Panipat, Delhi NCR",
   description: "Welcome to Geeta University, a premier state university in Panipat, Haryana.",
+  verification: {
+    google: "SGDc20KY2QhXiclLstxLgRfGEFpMbmH30rwvt3B_5ZM",
+  },
 };
 
 export default async function RootLayout({

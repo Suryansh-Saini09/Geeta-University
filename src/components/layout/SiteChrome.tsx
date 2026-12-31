@@ -6,7 +6,9 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import FloatingSocialBar from "@/components/layout/FloatingSocialBar";
 import MerittoFloatingEnquiry from "@/components/integrations/MerittoFloatingEnquiry";
-import SiteIntegrations from "@/components/integrations/SiteIntegrations";
+import SiteIntegrations, {
+  GoogleAnalyticsScripts,
+} from "@/components/integrations/SiteIntegrations";
 
 import type { HeaderNavigationData } from "@/server/services/navigation";
 
@@ -22,11 +24,18 @@ export default function SiteChrome({
   navData,
 }: SiteChromeProps) {
   const pathname = usePathname();
+  const isAdminRoute =
+    pathname === "/admin" || pathname?.startsWith("/admin/");
   const isStandaloneRoute =
-    pathname?.startsWith("/admin") || pathname?.startsWith("/social-links");
+    isAdminRoute || pathname?.startsWith("/social-links");
 
   if (isStandaloneRoute) {
-    return <>{children}</>;
+    return (
+      <>
+        {children}
+        {!isAdminRoute ? <GoogleAnalyticsScripts /> : null}
+      </>
+    );
   }
 
   return (
